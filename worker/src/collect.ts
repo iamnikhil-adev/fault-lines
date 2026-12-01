@@ -30,6 +30,7 @@ export type Listed = {
   message: string;
   impact: string;
   timestamp: string;
+  month: number; // 0 = the newest month on the page
 };
 
 export type ShardResult = {
@@ -61,7 +62,7 @@ export function listIncidents(text: string): Listed[] {
   const months = (JSON.parse(text) as { months?: { incidents?: Listed[] }[] }).months;
   if (!Array.isArray(months)) throw new Error("no months in history.json");
   return months
-    .flatMap((month) => month.incidents ?? [])
+    .flatMap((month, index) => (month.incidents ?? []).map((entry) => ({ ...entry, month: index })))
     .filter((entry) => /^[A-Za-z0-9]+$/.test(String(entry.code)) && entry.impact !== "maintenance");
 }
 
@@ -105,6 +106,12 @@ export async function runShard(shard: number, services: Service[], deps: Deps): 
       const listed = listIncidents(await reply.text());
       const prints = new Map<string, string>();
       for (const entry of listed) prints.set(entry.code, await fingerprint(entry));
+      // First sight of a host: older months are history, which the Neon seed and the VM backfill
+      // supply, so they are marked seen without fetching. Only the newest month is fetched.
+      const firstSight = Object.keys(host.seen).length === 0 && host.etag === undefined;
+      if (firstSight) {
+        for (const entry of listed) if (entry.month > 0) host.seen[entry.code] = prints.get(entry.code)!;
+      }
       const todo = listed.filter((entry) => host.seen[entry.code] !== prints.get(entry.code));
       let deferred = 0;
       for (const entry of todo) {

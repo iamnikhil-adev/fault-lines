@@ -133,6 +133,28 @@ describe("runShard", () => {
     expect(first.changed.length + second.changed.length).toBe(60);
   });
 
+  test("on first sight only the newest month is fetched; older incidents are marked seen", async () => {
+    const page = JSON.stringify({
+      months: [
+        { incidents: [{ code: "new1", impact: "minor", message: "m", name: "n", timestamp: "t" }] },
+        { incidents: [{ code: "old1", impact: "minor", message: "m", name: "n", timestamp: "t" }] },
+        { incidents: [{ code: "old2", impact: "minor", message: "m", name: "n", timestamp: "t" }] },
+      ],
+    });
+    const w = world({
+      "https://a.test/history.json?page=1": () => ok(page),
+      "https://a.test/incidents/new1.json": () => ok(incident("new1")),
+    });
+    const first = await runShard(0, [A], w.deps);
+    expect(first.changed.map((i) => i.external_id)).toEqual(["new1"]);
+    expect(first.subrequests).toBe(2);
+    expect(Object.keys(JSON.parse(w.store.get("state:0")!).hosts.a.seen).sort()).toEqual([
+      "new1",
+      "old1",
+      "old2",
+    ]);
+  });
+
   test("scheduled maintenance and odd codes are never fetched", async () => {
     const w = world({
       "https://a.test/history.json?page=1": () =>

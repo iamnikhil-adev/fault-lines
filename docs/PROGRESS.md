@@ -35,7 +35,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
 - [!] 2.9 Bare site — deployed 12-02 04:39 to https://fault-lines-eight.vercel.app and reads the live API; Lighthouse (mobile, simulated) saved in docs/results/lighthouse-home.report.html: performance 87, accessibility 100, best practices 96, SEO 100, LCP 3.3 s; real data appears after the first full sweep
 - [ ] 2.10 Scroll test page + design direction
-- [!] 2.11 Terraform — applied 12-02 04:39: 7 created, repository settings changed, 0 destroyed; Vercel project has no git link; a clean `terraform plan` after the Vercel state refresh is still to be confirmed
+- [x] 2.11 Terraform — start 12-02 04:15, finish 12-02 04:51: applied (7 created, 0 destroyed), Vercel state re-imported, `terraform plan` clean (exit code 0) after a Worker update
 - [!] 2.12 Daily Actions job — start ~12-02 03:58, workflow built and run once by hand 12-02 03:56: green, release asset data-20261201 (snapshot, sha256, slo.json) published; the p95 number reads no_data until the Worker writes ingest_run rows
 
 ## Phase 3. Labels and extraction
