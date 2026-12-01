@@ -140,7 +140,9 @@ const SpIncident = z.object({
       status: z.string(),
       body: z.string().nullish(),
       created_at: time,
-      affected_components: z.array(z.object({ name: z.string() })).nullish(),
+      affected_components: z
+        .union([z.array(z.object({ name: z.string() })), z.record(z.string())])
+        .nullish(),
     }),
   ),
 });
@@ -256,12 +258,18 @@ function adapter<S extends z.ZodTypeAny>(
 
 const SEVERITIES = ["none", "minor", "major", "critical"];
 
+const NO_COMPONENT = "No components were affected by this update.";
+
+/** Old records give [{name}], some give {component id: name}; a placeholder sentence means none. */
+function componentNames(listed: { name: string }[] | Record<string, string> | null | undefined): string[] {
+  const names = Array.isArray(listed) ? listed.map((c) => c.name) : Object.values(listed ?? {});
+  return names.filter((name) => name !== NO_COMPONENT);
+}
+
 export const statuspage = adapter("statuspage", SpIncident, async (service, raw) => {
   if (raw.scheduled_for != null || raw.impact === "maintenance") return null;
   if (!SEVERITIES.includes(raw.impact)) return `impact ${raw.impact}`;
-  const components = new Map(
-    raw.incident_updates.map((u) => [u.id, (u.affected_components ?? []).map((c) => c.name)]),
-  );
+  const components = new Map(raw.incident_updates.map((u) => [u.id, componentNames(u.affected_components)]));
   return build(
     service,
     raw.id,

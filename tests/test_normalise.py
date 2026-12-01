@@ -36,7 +36,8 @@ def test_golden_output(path: Path) -> None:
 
 def test_statuspage_rules() -> None:
     result = run(FIXTURES / "statuspage_basic.json")
-    first, late, open_ = result.incidents  # maintenance is dropped, not quarantined
+    first, late, open_, old = result.incidents  # maintenance is dropped, not quarantined
+    assert old["components"] == ["Analytics", "Management Services"]  # map form, sorted
     assert result.quarantine == []
     assert first["created_at"] == "2025-03-04T04:45:00.123Z"
     assert [u["external_id"] for u in first["updates"]] == ["u1", "u2"]

@@ -53,6 +53,29 @@
       "incident_updates": []
     },
     {
+      "id": "eee555",
+      "name": "Old record shapes",
+      "impact": "minor",
+      "created_at": "2016-06-01T08:28:30.322-07:00",
+      "resolved_at": "2016-06-01T09:00:00Z",
+      "incident_updates": [
+        {
+          "id": "o1",
+          "status": "investigating",
+          "body": "x",
+          "created_at": "2016-06-01T08:30:00Z",
+          "affected_components": { "c9": "Management Services", "c1": "Analytics" }
+        },
+        {
+          "id": "o2",
+          "status": "resolved",
+          "body": "y",
+          "created_at": "2016-06-01T09:00:00Z",
+          "affected_components": [{ "name": "No components were affected by this update." }]
+        }
+      ]
+    },
+    {
       "id": "ddd444",
       "name": "Planned database upgrade",
       "impact": "maintenance",

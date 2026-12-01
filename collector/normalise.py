@@ -61,7 +61,7 @@ class _SpUpdate(BaseModel):
     status: str
     body: str | None = None
     created_at: Time
-    affected_components: list[_Component] | None = None
+    affected_components: list[_Component] | dict[str, str] | None = None
 
 
 class _SpIncident(BaseModel):
@@ -204,6 +204,16 @@ def _quarantined(result: Result, source: str, service: str, reason: str, payload
 # --- adapters ------------------------------------------------------------------
 
 
+NO_COMPONENT = "No components were affected by this update."
+
+
+def component_names(listed: list[_Component] | dict[str, str] | None) -> list[str]:
+    """Old Statuspage records give a list of {name}, some give {component id: name}; a few use a
+    placeholder sentence for "none". Both shapes are read, the placeholder is dropped."""
+    names = list(listed.values()) if isinstance(listed, dict) else [c.name for c in listed or []]
+    return [name for name in names if name != NO_COMPONENT]
+
+
 def statuspage(service: str, payloads: list[object]) -> Result:
     """Statuspage `incidents/{id}.json` bodies, or entries of a compatible `incidents.json`."""
     result = Result()
@@ -218,9 +228,7 @@ def statuspage(service: str, payloads: list[object]) -> Result:
         if raw.impact not in ("none", "minor", "major", "critical"):
             _quarantined(result, "statuspage", service, f"impact {raw.impact!r}", payload)
             continue
-        components = {
-            u.id: [c.name for c in u.affected_components or []] for u in raw.incident_updates
-        }
+        components = {u.id: component_names(u.affected_components) for u in raw.incident_updates}
         result.incidents.append(
             _build(
                 service,
