@@ -4,6 +4,8 @@
 resolution after `as_of` as still open, so a later outcome can never leak into a feature.
 """
 
+from bisect import bisect_right
+from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import datetime
 from statistics import median
@@ -39,6 +41,32 @@ class FirstUpdate:
     posted_at: datetime
     body: str
     components: tuple[str, ...]
+
+
+class InMemoryHistory:
+    """The same answer as `history_as_of`, for building a whole table without one query per row.
+
+    Checked against the SQL version in tests/test_history_db.py; features must still read other
+    incidents only through one of the two.
+    """
+
+    def __init__(self, rows: Iterable[Past]) -> None:
+        self._by_service: dict[str, list[Past]] = {}
+        for past in sorted(rows, key=lambda p: (p.available_at, p.created_at, p.uid)):
+            self._by_service.setdefault(past.service, []).append(past)
+        self._keys = {s: [p.available_at for p in ps] for s, ps in self._by_service.items()}
+
+    def as_of(self, service: str, as_of: datetime, exclude: str | None = None) -> list[Past]:
+        known = self._by_service.get(service, [])
+        visible = known[: bisect_right(self._keys.get(service, []), as_of)]
+        return [
+            Past(
+                p.uid, p.service, p.impact, p.created_at, p.available_at,
+                p.resolved_at if p.resolved_at is not None and p.resolved_at <= as_of else None,
+            )
+            for p in sorted(visible, key=lambda p: (p.created_at, p.uid))
+            if p.uid != exclude
+        ]  # fmt: skip
 
 
 def history_as_of(connection: psycopg.Connection[Any], service: str, as_of: datetime) -> list[Past]:
