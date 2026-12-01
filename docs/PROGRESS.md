@@ -35,7 +35,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
 - [!] 2.9 Bare site — start 12-02 04:08, site builds (static export, TypeScript strict) 12-02 04:07; deploy to Vercel needs H4, then the Lighthouse report
 - [ ] 2.10 Scroll test page + design direction
-- [ ] 2.11 Terraform
+- [!] 2.11 Terraform — start 12-02 04:15, configuration written and `terraform validate` passes 12-02 04:11; `plan`/`apply`/imports change the builder's GitHub, Cloudflare and Vercel accounts, so they wait for approval together with H4
 - [!] 2.12 Daily Actions job — start ~12-02 03:58, workflow built and run once by hand 12-02 03:56: green, release asset data-20261201 (snapshot, sha256, slo.json) published; the p95 number reads no_data until the Worker writes ingest_run rows
 
 ## Phase 3. Labels and extraction

@@ -36,3 +36,7 @@ docs/h1-h2.md
 
 web/out/
 next-env.d.ts
+
+.terraform/
+*.tfstate*
+infra/terraform/.terraform.lock.hcl.bak
