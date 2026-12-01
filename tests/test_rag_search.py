@@ -21,7 +21,8 @@ def test_fusion_rewards_agreement_and_breaks_ties_by_id() -> None:
 
 def test_a_question_becomes_an_or_query_of_its_longer_words() -> None:
     assert (
-        or_query("Why did the S3 and EC2 APIs fail?") == "Why or did or the or and or APIs or fail"
+        or_query("Why did the S3 and EC2 APIs fail?")
+        == "Why or did or the or and or EC2 or APIs or fail"
     )
 
 
