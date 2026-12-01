@@ -1,0 +1,39 @@
+{
+  "adapter": "aws",
+  "service": "amazon-web-services",
+  "payloads": [
+    {
+      "summary": "[RESOLVED] Increased API error rates",
+      "arn": "arn:aws:health:us-east-1::event/EXAMPLE/1",
+      "status": "1",
+      "date": "1780000000",
+      "event_log": [
+        { "message": "Resolved. エラーは解消しました。", "status": "0", "timestamp": 1780003600 },
+        { "message": "We are investigating.", "status": "2", "timestamp": 1780000000 }
+      ],
+      "impacted_services": { "ec2-us-east-1": { "service_name": "Amazon EC2", "max": "2" } }
+    },
+    {
+      "summary": "Ongoing connectivity issues",
+      "arn": "arn:aws:health:eu-west-1::event/EXAMPLE/2",
+      "status": "3",
+      "date": "1780100000",
+      "event_log": [{ "message": "Investigating.", "status": "3", "timestamp": 1780100000 }]
+    },
+    { "summary": "No log", "arn": "a", "status": "1", "date": "1780100000", "event_log": [] },
+    {
+      "summary": "Unknown code",
+      "arn": "b",
+      "status": "9",
+      "date": "1780100000",
+      "event_log": [{ "message": "m", "status": "9", "timestamp": 1780100000 }]
+    },
+    {
+      "summary": "Impossible time",
+      "arn": "c",
+      "status": "1",
+      "date": "99999999999999999",
+      "event_log": [{ "message": "m", "status": "1", "timestamp": 1780100000 }]
+    }
+  ]
+}

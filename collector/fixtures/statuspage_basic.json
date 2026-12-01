@@ -1,0 +1,64 @@
+{
+  "adapter": "statuspage",
+  "service": "example-host",
+  "payloads": [
+    {
+      "id": "aaa111",
+      "name": "Elevated errors – API “gateway” 🚧",
+      "status": "resolved",
+      "impact": "major",
+      "created_at": "2025-03-04T10:15:00.123+05:30",
+      "resolved_at": "2025-03-04T07:00:00.000Z",
+      "scheduled_for": null,
+      "shortlink": "https://example.test/x",
+      "incident_updates": [
+        {
+          "id": "u2",
+          "status": "resolved",
+          "body": "Fixed.\r\nA tab\there, a nul\u0000here, a separator here, bell\u0007.",
+          "created_at": "2025-03-04T07:00:00Z",
+          "affected_components": null
+        },
+        {
+          "id": "u1",
+          "status": "investigating",
+          "body": "We are seeing errors from our upstream CDN. Broken surrogate: \ud800.",
+          "created_at": "2025-03-04T04:46:00.5Z",
+          "affected_components": [
+            { "code": "c2", "name": "Web" },
+            { "code": "c1", "name": "API" },
+            { "code": "c3", "name": "API" },
+            { "code": "c4", "name": "𝔸 astral" },
+            { "code": "c5", "name": "Ａ fullwidth" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bbb222",
+      "name": "Posted after the fact",
+      "impact": "none",
+      "created_at": "2025-05-01T12:00:00Z",
+      "resolved_at": "2025-05-01T12:00:00Z",
+      "incident_updates": [
+        { "id": "u3", "status": "resolved", "body": null, "created_at": "2025-05-01T12:00:00Z" }
+      ]
+    },
+    {
+      "id": "ccc333",
+      "name": "Still open, no updates yet",
+      "impact": "critical",
+      "created_at": "2026-11-30T23:59:59.999999Z",
+      "resolved_at": null,
+      "incident_updates": []
+    },
+    {
+      "id": "ddd444",
+      "name": "Planned database upgrade",
+      "impact": "maintenance",
+      "created_at": "2025-01-01T00:00:00Z",
+      "scheduled_for": "2025-01-02T00:00:00Z",
+      "incident_updates": []
+    }
+  ]
+}
