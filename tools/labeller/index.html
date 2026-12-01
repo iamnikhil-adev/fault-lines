@@ -1,52 +1,84 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fault Lines labelling</title>
 <style>
-  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
-  #body { white-space: pre-wrap; border: 1px solid #888; border-radius: 6px; padding: 1rem; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 52rem; margin: 1.5rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.3rem; margin: 0 0 .25rem; }
+  #body { white-space: pre-wrap; border: 1px solid #888; border-radius: 6px; padding: 1rem; max-height: 22rem; overflow: auto; }
   label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
   input { font: inherit; width: 100%; box-sizing: border-box; padding: .4rem; }
-  button { font: inherit; padding: .4rem .9rem; margin: 1rem .5rem 0 0; }
-  #error { color: #b00020; }
-  kbd { border: 1px solid #888; border-radius: 3px; padding: 0 .3rem; }
+  button { font: inherit; padding: .35rem .8rem; margin: .2rem .3rem .2rem 0; cursor: pointer; }
+  #providers { display: flex; flex-wrap: wrap; max-height: 9rem; overflow: auto; border: 1px solid #aaa; border-radius: 6px; padding: .3rem; }
+  #providers button { margin: .15rem; padding: .15rem .55rem; font-size: .9rem; }
+  #providers button.picked { outline: 2px solid currentColor; font-weight: 700; }
+  #error { color: #b00020; min-height: 1.5rem; }
+  .row { margin-top: .6rem; }
+  kbd { border: 1px solid #888; border-radius: 3px; padding: 0 .3rem; font-size: .85em; }
+  .meta { opacity: .8; }
 </style>
 <h1>Label one update</h1>
-<p id="progress" aria-live="polite"></p>
+<p id="progress" class="meta" aria-live="polite"></p>
 <main id="item" hidden>
-  <p><strong id="poster"></strong> · <span id="meta"></span></p>
-  <div id="body"></div>
+  <p><strong id="poster"></strong> <span class="meta" id="meta"></span></p>
+  <div id="body" tabindex="0"></div>
   <form id="form">
-    <label for="provider">upstream_named: type to search, or use the buttons</label>
-    <input id="provider" list="providers" autocomplete="off" required>
-    <datalist id="providers"></datalist>
-    <label for="start">stated_start_at (UTC, YYYY-MM-DD HH:MM; empty if not stated)</label>
+    <label for="provider">1. Which other provider does this text name? Type to filter, or click one.</label>
+    <input id="provider" autocomplete="off" required placeholder="type here, e.g. cloud">
+    <div id="providers" role="listbox" aria-label="Providers"></div>
+    <div class="row">
+      <button type="button" data-value="none">None (<kbd>Alt+N</kbd>)</button>
+      <button type="button" data-value="unknown">Unknown outside party (<kbd>Alt+U</kbd>)</button>
+      <button type="button" data-value="unclear">Unclear, can't decide (<kbd>Alt+C</kbd>)</button>
+    </div>
+    <label for="start">2. Stated start time, UTC as YYYY-MM-DD HH:MM (leave empty if the text states none)</label>
     <input id="start" autocomplete="off" placeholder="empty">
-    <button type="button" data-value="none">none (<kbd>Alt+N</kbd>)</button>
-    <button type="button" data-value="unknown">unknown (<kbd>Alt+U</kbd>)</button>
-    <button>Save (<kbd>Enter</kbd>)</button>
+    <div class="row">
+      <button>Save and next (<kbd>Enter</kbd>)</button>
+      <button type="button" id="skip">Skip for now (<kbd>Alt+S</kbd>)</button>
+    </div>
     <p id="error" role="alert"></p>
   </form>
 </main>
 <script>
   const $ = (id) => document.getElementById(id);
   let current = null;
+  let choices = [];
+  const skipped = [];
 
   async function next() {
-    const data = await (await fetch("/api/next")).json();
+    const query = skipped.length ? `?skip=${encodeURIComponent(skipped.join(","))}` : "";
+    const data = await (await fetch("/api/next" + query)).json();
     $("progress").textContent = data.item
-      ? `${data.total - data.left} of ${data.total} done`
+      ? `${data.total - data.left} of ${data.total} done, ${data.left} to go`
       : `All ${data.total} done. You can close this tab.`;
     current = data.item;
     $("item").hidden = !current;
     if (!current) return;
     // textContent only: status-page text is untrusted
     $("poster").textContent = current.poster;
-    $("meta").textContent = `${current.status}, posted ${current.posted_at}`;
+    $("meta").textContent = `${current.status}, posted ${current.posted_at.replace("T", " ").slice(0, 16)} UTC`;
     $("body").textContent = current.body;
     $("form").reset();
     $("error").textContent = "";
+    render();
     $("provider").focus();
+  }
+
+  function render() {
+    const needle = $("provider").value.trim().toLowerCase();
+    const box = $("providers");
+    box.replaceChildren(...choices
+      .filter((c) => !needle || c.name.toLowerCase().includes(needle) || c.slug.includes(needle))
+      .map((c) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.textContent = c.name;
+        b.className = c.slug === needle ? "picked" : "";
+        b.addEventListener("click", () => { $("provider").value = c.slug; render(); $("start").focus(); });
+        return b;
+      }));
   }
 
   async function save(event) {
@@ -69,16 +101,23 @@
     save();
   }
 
+  function skip() {
+    skipped.push(current.update_uid);
+    next();
+  }
+
   $("form").addEventListener("submit", save);
+  $("provider").addEventListener("input", render);
+  $("skip").addEventListener("click", skip);
   document.querySelectorAll("[data-value]").forEach((b) =>
     b.addEventListener("click", () => choose(b.dataset.value)));
   document.addEventListener("keydown", (e) => {
-    const value = e.altKey && { KeyN: "none", KeyU: "unknown" }[e.code];
-    if (value && current) { e.preventDefault(); choose(value); }
+    if (!current || !e.altKey) return;
+    const value = { KeyN: "none", KeyU: "unknown", KeyC: "unclear" }[e.code];
+    if (value) { e.preventDefault(); choose(value); }
+    if (e.code === "KeyS") { e.preventDefault(); skip(); }
   });
-  fetch("/api/providers").then((r) => r.json()).then((list) => {
-    for (const p of list) $("providers").append(new Option(p.name, p.slug));
-  });
+  fetch("/api/providers").then((r) => r.json()).then((list) => { choices = list; render(); });
   next();
 </script>
 </html>

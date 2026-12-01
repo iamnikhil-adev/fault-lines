@@ -39,8 +39,9 @@ def keyword_pass(rows: Iterable[tuple[str, str, str, str]]) -> dict[str, Any]:
 
 
 def precision(queue: list[str], labels: dict[str, str]) -> dict[str, Any]:
-    """A hit is correct when the human says it names a provider (not `none` or `unknown`)."""
-    judged = [labels[uid] for uid in queue if uid in labels]
+    """A hit is correct when the human says it names a provider (not `none` or `unknown`).
+    `unclear` and unlabelled items are left out of the denominator."""
+    judged = [labels[uid] for uid in queue if labels.get(uid, "unclear") != "unclear"]
     correct = sum(value not in ("none", "unknown") for value in judged)
     return {
         "queued": len(queue),

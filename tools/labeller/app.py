@@ -49,7 +49,7 @@ def create_app(
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
     # refuse DNS-rebinding requests that reach localhost under another host name
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
-    allowed = {c["slug"] for c in choices} | {"unknown", "none"}
+    allowed = {c["slug"] for c in choices} | {"unknown", "none", "unclear"}
     items: list[str] = queue["items"]
     key = (labeller, queue["round"])
 
@@ -65,7 +65,7 @@ def create_app(
         return choices
 
     @app.get("/api/next")
-    def next_item() -> dict[str, Any]:
+    def next_item(skip: str = "") -> dict[str, Any]:
         with connect() as connection:
             done = {
                 row[0]
@@ -75,6 +75,8 @@ def create_app(
             }
             remaining = [uid for uid in items if uid not in done]
             progress = {"total": len(items), "left": len(remaining)}
+            skipped = set(skip.split(","))  # skipped in this browser session; they come back later
+            remaining = [u for u in remaining if u not in skipped] or remaining
             if not remaining:
                 return progress | {"item": None}
             row = connection.execute(

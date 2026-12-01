@@ -31,6 +31,15 @@ Rules, applied in this order:
 7. **Several providers:** pick the one the text calls the root cause; if none is singled out, the
    first one named as involved.
 
+## Unclear and skip
+
+- **Unclear** is for an update where, after applying the rules above, you still cannot choose
+  between two values (for example, the text is cut off mid-sentence or is unreadable). It is stored
+  as a label, left out of the scores, and the number of unclear items is reported.
+- **Skip** is not a label: it moves the update to the end of your queue for this session. Use it
+  when you want to think or look at the guide, then come back. Do not use it to avoid hard cases;
+  a hard case that stays hard is "unclear".
+
 ## `stated_start_at`
 
 The time the text says the **problem started**, converted to UTC (`YYYY-MM-DD HH:MM`).

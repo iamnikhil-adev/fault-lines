@@ -38,10 +38,10 @@ def test_queue_is_seeded_one_per_incident_and_precision_counts_named() -> None:
     assert result["incidents_with_hit"] == 40 and len(result["queue"]) == 30
     assert len({int(u[1:]) % 40 for u in result["queue"]}) == 30
     assert result == keyword_pass(rows[::-1])
-    queue = ["a", "b", "c"]
-    assert precision(queue, {"a": "fastly", "b": "none"}) == {
-        "queued": 3,
-        "labelled": 2,
+    queue = ["a", "b", "c", "d"]
+    assert precision(queue, {"a": "fastly", "b": "none", "c": "unclear"}) == {
+        "queued": 4,
+        "labelled": 2,  # unclear and unlabelled items are left out
         "naming_a_provider": 1,
         "precision": 0.5,
     }
@@ -81,7 +81,11 @@ def test_labelling_flow_validates_and_stores() -> None:
         ):
             assert client.post("/api/label", json=bad).status_code == 400
         assert client.get("/", headers={"host": "evil.test"}).status_code == 400
+        assert client.get("/api/next?skip=" + uid).json()["item"]["update_uid"] == uid  # last one
         assert client.post("/api/label", content='{"a":1}').status_code == 422
+        assert client.post("/api/label", json=good | {"upstream_named": "unclear"}).json() == {
+            "saved": True
+        }
         assert client.post("/api/label", json=good).json() == {"saved": True}
         assert client.get("/api/next").json() == {"total": 1, "left": 0, "item": None}
         assert db.execute("select split, round, fields_jsonb from label").fetchall() == [
