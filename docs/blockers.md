@@ -7,9 +7,6 @@
 - Tried: nothing; human-only step.
 - Needed: `h1-h2.md`.
 
-### 0.4 CI: waiting for H1
-- `make check` is green locally. "CI green on GitHub" needs the repository.
-- `make` was unpacked from the Ubuntu package into `~/.local` (no root); provisioning installs it
   properly.
 
 ### 1.4 Pilot backfill, 1.5 labelling tool, 1.6 G3 run: waiting for 0.3

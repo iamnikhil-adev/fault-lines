@@ -6,9 +6,9 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 
 ## Phase 0. Setup
 - [x] 0.1 Project root and repository — start 12-01 23:07, finish 12-01 23:10
-- [!] 0.2 Accounts (H1) — start 12-01 23:10, blocked on H1
+- [!] 0.2 Accounts (H1) — start 12-01 23:10, repos, Neon, Cloudflare, Vercel verified 12-02 03:32 (gh repo view, wrangler whoami, vercel whoami, SELECT 1); G6 (was a card asked?) still unanswered
 - [x] 0.3 VM provisioning — start 12-01 23:10, script done 12-01 23:18, VM provisioned by the lead session; I re-checked pgvector, redis and GPU; run 2 "changes: 0" is the lead's report, not re-run by me, finish 12-02 01:47
-- [!] 0.4 Python and CI scaffold — start 12-01 23:18, local checks 12-01 23:24, blocked on H1
+- [x] 0.4 Python and CI scaffold — start 12-01 23:18, local checks 12-01 23:24; CI green on GitHub (all four jobs), finish 12-02 03:32
 - [x] 0.5 G5 toolchain test — start 12-01 23:25 (downloads in background), finish 12-02 01:07
 
 ## Phase 1. Week-1 gate
