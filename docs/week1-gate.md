@@ -54,3 +54,7 @@ VirtualBox is not installed (checked 2026-12-02). G9 skipped, WSL2 default.
 | 8 | 24.5 | 78% (spills to CPU) |
 
 Use 4 parallel requests. At about 145 per minute, 10,000 updates take about 1.2 GPU-hours, far under the 60-hour budget; real updates are longer than the synthetic ones, so re-measure in step 3.6. Extraction accuracy is G4, not measured here.
+
+## G6 Sign-ups: pass (reported by the builder)
+
+GitHub, Neon, Cloudflare and Vercel completed with no card requested. Cloudflare Workers Free needing no card (PLAN 20) is confirmed by the same report.
