@@ -59,14 +59,9 @@ resource "cloudflare_workers_cron_trigger" "collector" {
 }
 
 resource "vercel_project" "web" {
-  name           = "fault-lines"
-  framework      = "nextjs"
-  root_directory = "web"
-
-  git_repository = {
-    type = "github"
-    repo = "${var.github_owner}/${var.repository}"
-  }
+  name      = "fault-lines"
+  framework = "nextjs"
+  # No git link and no root directory: Vercel's GitHub app is not installed, so `vercel deploy` runs from web/ with a token.
 }
 
 resource "vercel_project_environment_variable" "api_url" {

@@ -45,3 +45,4 @@ worker/dist/
 worker/.wrangler/
 *.tfplan
 infra/terraform/tfplan
+infra/terraform/tfplan*
