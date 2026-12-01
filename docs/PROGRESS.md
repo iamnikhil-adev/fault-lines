@@ -12,7 +12,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 0.5 G5 toolchain test — start 12-01 23:25 (downloads in background), finish 12-02 01:07
 
 ## Phase 1. Week-1 gate
-- [x] 1.0 Pre-registration (commit 99fce21d419816a8e1c368e622c9be5479d22b22) — start 12-01 23:24, finish 12-01 23:25
+- [x] 1.0 Pre-registration (commit b4df4fb705ca943a07c3f4c7302c8b37af2ef070) — start 12-01 23:24, finish 12-01 23:25
 - [x] 1.1 Candidate service list — start 12-01 23:30, finish 12-01 23:51
 - [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:06
 - [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
