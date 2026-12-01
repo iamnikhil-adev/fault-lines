@@ -40,3 +40,8 @@ next-env.d.ts
 .terraform/
 *.tfstate*
 infra/terraform/.terraform.lock.hcl.bak
+
+worker/dist/
+worker/.wrangler/
+*.tfplan
+infra/terraform/tfplan

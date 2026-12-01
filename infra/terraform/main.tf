@@ -38,6 +38,11 @@ resource "cloudflare_workers_script" "collector" {
       namespace_id = cloudflare_workers_kv_namespace.state.id
     },
     {
+      type = "secret_text"
+      name = "NEON_COLLECTOR_URL"
+      text = var.neon_collector_url
+    },
+    {
       type = "plain_text"
       name = "USER_AGENT"
       text = "FaultLinesResearch/0.1 (+https://github.com/${var.github_owner}/${var.repository})"
@@ -68,6 +73,20 @@ resource "vercel_project_environment_variable" "api_url" {
   project_id = vercel_project.web.id
   key        = "NEXT_PUBLIC_API_URL"
   sensitive  = false
-  value      = var.api_url
+  value      = local.api_url
   target     = ["production", "preview"]
+}
+
+resource "cloudflare_workers_script_subdomain" "collector" {
+  account_id  = var.cloudflare_account_id
+  script_name = cloudflare_workers_script.collector.script_name
+  enabled     = true
+}
+
+locals {
+  api_url = "https://${cloudflare_workers_script.collector.script_name}.${var.workers_subdomain}.workers.dev"
+}
+
+output "api_url" {
+  value = local.api_url
 }

@@ -19,9 +19,16 @@ variable "neon_readonly_url" {
   description = "Read-only Neon URL for the daily workflow; set with TF_VAR_neon_readonly_url."
 }
 
-variable "api_url" {
+variable "neon_collector_url" {
   type        = string
-  description = "Public URL of the deployed Worker, for the site's NEXT_PUBLIC_API_URL."
+  sensitive   = true
+  description = "Collector-role Neon URL for the Worker; set with TF_VAR_neon_collector_url."
+}
+
+variable "workers_subdomain" {
+  type        = string
+  default     = "faultlines"
+  description = "The account's workers.dev subdomain (created once through the API)."
 }
 
 variable "worker_bundle" {
