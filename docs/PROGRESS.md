@@ -2,7 +2,7 @@
 
 `[x]` done (all acceptance checks pass) · `[ ]` not done · `[!]` blocked (see blockers.md)
 
-Times are IST wall-clock. Up to 12-02 00:03 they are reconstructed from commit timestamps, so starts are approximate. Steps overlap because downloads and probes run in the background.
+Times are IST wall-clock. Finish times come from commit timestamps; start times are approximate (reconstructed, not logged live). Steps overlap because downloads and probes run in the background.
 
 ## Phase 0. Setup
 - [x] 0.1 Project root and repository — start 12-01 23:07, finish 12-01 23:10
@@ -39,10 +39,10 @@ Times are IST wall-clock. Up to 12-02 00:03 they are reconstructed from commit t
 - [ ] 2.12 Daily Actions job
 
 ## Phase 3. Labels and extraction
-- [x] 3.1 Labelling guide — start 12-02 00:18, finish 12-02 00:19
+- [x] 3.1 Labelling guide — start ~12-02 00:15, finish 12-02 00:19
 - [ ] 3.2 Samples
 - [ ] 3.3 Human labelling round 1 (H7)
-- [x] 3.4 Job queue — start 12-02 00:20, finish 12-02 00:19 (tested on a scratch database)
+- [x] 3.4 Job queue — start ~12-02 00:17, finish 12-02 00:19 (tested on a scratch database)
 - [ ] 3.5 Prompt + G4
 - [ ] 3.6 Distillation set via the queue
 - [ ] 3.7 PyTorch classifier (component 1)
