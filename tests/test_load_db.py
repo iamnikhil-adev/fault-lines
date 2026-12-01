@@ -61,7 +61,7 @@ def test_loading_twice_changes_nothing_and_an_edit_is_seen(
 ) -> None:
     payloads = json.loads(FIXTURE.read_text(encoding="utf-8"))["payloads"]
     write_raw(tmp_path, [*payloads, {"id": "broken"}])
-    assert load(db, [SERVICE], tmp_path) == {"example-host": (3, 1)}
+    assert load(db, [SERVICE], tmp_path) == {"example-host": (4, 1)}
     first = snapshot(db)
     load(db, [SERVICE], tmp_path)
     assert snapshot(db) == first
@@ -73,4 +73,4 @@ def test_loading_twice_changes_nothing_and_an_edit_is_seen(
     moved = [row for row in first[0] if changed[row[0]][2] > row[2]]
     assert len(moved) == 1
     assert changed[moved[0][0]][3] == moved[0][3]  # first_seen_at is kept
-    assert snapshot(db)[2] == [(4,)]  # a new version only for the edited incident
+    assert snapshot(db)[2] == [(5,)]  # a new version only for the edited incident

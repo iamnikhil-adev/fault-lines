@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test
+.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed
 
 setup:
 	uv sync --locked
@@ -64,3 +64,10 @@ backup:
 
 restore-test:
 	bash infra/restore_test.sh
+
+# Chunks, then embeddings on the GPU through the job queue (step 5.1). Needs `uv sync --group ml`.
+chunks:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -c "import os, psycopg; from rag.chunk import build_chunks; c = psycopg.connect(os.environ['DATABASE_URL'], autocommit=True); print(build_chunks(c), 'chunks added')"
+
+embed: chunks
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.run_embed
