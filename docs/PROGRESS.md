@@ -1,0 +1,79 @@
+# Progress
+
+`[x]` done (all acceptance checks pass) · `[ ]` not done · `[!]` blocked (see blockers.md)
+
+## Phase 0. Setup
+- [ ] 0.1 Project root and repository
+- [ ] 0.2 Accounts (H1)
+- [ ] 0.3 VM provisioning
+- [ ] 0.4 Python and CI scaffold
+- [ ] 0.5 G5 toolchain test
+
+## Phase 1. Week-1 gate
+- [ ] 1.0 Pre-registration
+- [ ] 1.1 Candidate service list
+- [ ] 1.2 History depth probe (G1)
+- [ ] 1.3 Cloud sources (G1)
+- [ ] 1.4 Pilot backfill
+- [ ] 1.5 Labelling tool v0 + G2
+- [ ] 1.6 G3 signal test
+- [ ] 1.7 G8 prior work
+- [ ] 1.8 G9 VirtualBox
+- [ ] 1.9 G10 Worker CPU test
+- [ ] 1.10 Gate decision
+
+## Phase 2. Foundation
+- [ ] 2.1 Final service list + aliases
+- [ ] 2.2 Schema and migrations
+- [ ] 2.3 Python adapters and normaliser
+- [ ] 2.4 Full backfill
+- [ ] 2.5 Worker collector
+- [ ] 2.6 Neon seed
+- [ ] 2.7 `sync` skeleton and scheduling
+- [ ] 2.8 Backups and restore
+- [ ] 2.9 Bare site
+- [ ] 2.10 Scroll test page + design direction
+- [ ] 2.11 Terraform
+- [ ] 2.12 Daily Actions job
+
+## Phase 3. Labels and extraction
+- [ ] 3.1 Labelling guide
+- [ ] 3.2 Samples
+- [ ] 3.3 Human labelling round 1 (H7)
+- [ ] 3.4 Job queue
+- [ ] 3.5 Prompt + G4
+- [ ] 3.6 Distillation set via the queue
+- [ ] 3.7 PyTorch classifier (component 1)
+- [ ] 3.8 Relabel round 2 (H7)
+
+## Phase 4. Analysis
+- [ ] 4.1 Event clustering + shock bins
+- [ ] 4.2 Window choice
+- [ ] 4.3 Dependency map
+- [ ] 4.4 Duration features + leakage tests
+- [ ] 4.5 Duration models
+- [ ] 4.6 Serving export
+- [ ] 4.7 Materialised views + release publish
+
+## Phase 5. RAG and backend essentials
+- [ ] 5.1 Corpus and indexes
+- [ ] 5.2 Retrieval + eval set
+- [ ] 5.3 Generation + Redis cache
+- [ ] 5.4 Security + faithfulness
+- [ ] 5.5 Live assistant default
+- [ ] 5.6 Observability, SLO, capacity, ADRs
+
+## Phase 6. Frontend build-out
+- [ ] 6.1 Home story
+- [ ] 6.2 Live map, assistant, methods, service pages
+- [ ] 6.3 Performance and tiers
+- [ ] 6.4 Accessibility
+
+## Phase 7. Hardening and release
+- [ ] 7.1 Sealed test scoring
+- [ ] 7.2 Prospective duration test
+- [ ] 7.3 Results page and README
+- [ ] 7.4 `make reproduce`
+- [ ] 7.5 Demo video and write-up
+- [ ] 7.6 Feedback (H10)
+- [ ] 7.7 Final audit

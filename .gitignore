@@ -1,0 +1,31 @@
+# secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+*.age.key
+*.tfstate*
+.terraform/
+
+# data: only the committed inputs and small outputs named in the guide
+data/*
+!data/.gitkeep
+!data/services.candidates.csv
+!data/services.csv
+!data/provider_alias.csv
+!data/history_depth.csv
+!data/test_ids.sha256
+
+models/
+backups/
+logs/
+
+node_modules/
+.next/
+.wrangler/
+.vercel/
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
