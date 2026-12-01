@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3
+.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync
 
 setup:
 	uv sync --locked
@@ -53,3 +53,7 @@ label:
 
 g3:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.g3
+
+# Pull from Neon, run the later stages, write a release (step 2.7). Needs NEON_READONLY_URL.
+sync:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.sync
