@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load
+.PHONY: setup check lint types test migrate test-db backfill load jobs-status
 
 setup:
 	uv sync --locked
@@ -39,3 +39,6 @@ backfill:
 
 load:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m collector.load
+
+jobs-status:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.jobs status
