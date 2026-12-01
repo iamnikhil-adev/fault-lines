@@ -52,7 +52,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 4.1 Event clustering + shock bins
 - [ ] 4.2 Window choice
 - [ ] 4.3 Dependency map
-- [ ] 4.4 Duration features + leakage tests
+- [ ] 4.4 Duration features + leakage tests — part done 12-02 03:52: history_as_of, first-update-only feature input and leakage tests (random as_of, planted future resolution) pass; embeddings and the feature table need the extraction data
 - [ ] 4.5 Duration models
 - [ ] 4.6 Serving export
 - [ ] 4.7 Materialised views + release publish
