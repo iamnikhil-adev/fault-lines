@@ -1,0 +1,35 @@
+{
+  "model": "qwen3:8b",
+  "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+  "quantization": "Q4_K_M",
+  "licence_first_lines": "Apache License Version 2.0, January 2004 http://www.apache.org/licenses/ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND",
+  "ollama": "0.40.19",
+  "updates": 200,
+  "num_ctx": 2048,
+  "runs": [
+    {
+      "parallel": 1,
+      "seconds": 119.6,
+      "updates_per_minute": 100.3,
+      "output_tokens": 5457,
+      "valid_json": 200,
+      "share_on_gpu": 1.0
+    },
+    {
+      "parallel": 4,
+      "seconds": 82.9,
+      "updates_per_minute": 144.8,
+      "output_tokens": 5460,
+      "valid_json": 200,
+      "share_on_gpu": 1.0
+    },
+    {
+      "parallel": 8,
+      "seconds": 489.9,
+      "updates_per_minute": 24.5,
+      "output_tokens": 5459,
+      "valid_json": 200,
+      "share_on_gpu": 0.779
+    }
+  ]
+}

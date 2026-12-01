@@ -38,3 +38,19 @@ status pages was found; StatusGator offers undocumented "relationships" in its p
 ## G9 VirtualBox: skipped
 
 VirtualBox is not installed (checked 2026-12-02). G9 skipped, WSL2 default.
+
+## G5 Toolchain: pass (2026-12-02)
+
+`scripts/g5_torch.py` → `results/g5_torch.json`; `scripts/g5_llm_bench.py` → `results/g5_llm.json`.
+
+- **torch** 2.11.0+cu128 inside WSL2 trains a 100-step model on device `cuda` (RTX 5070 Laptop, sm_120): loss 0.965 → 0.146.
+- **Local LLM:** `qwen3:8b` (Q4_K_M, Ollama 0.40.19, digest in the JSON). Licence: Apache 2.0, which permits this use (the licence text is in the model's metadata).
+- **Throughput** on 200 synthetic status updates (short texts, JSON-schema output, 2,048-token context), all 200 outputs valid JSON:
+
+| Parallel requests | Updates per minute | Model on GPU |
+|---|---|---|
+| 1 | 100.3 | 100% |
+| 4 | **144.8** | 100% |
+| 8 | 24.5 | 78% (spills to CPU) |
+
+Use 4 parallel requests. At about 145 per minute, 10,000 updates take about 1.2 GPU-hours, far under the 60-hour budget; real updates are longer than the synthetic ones, so re-measure in step 3.6. Extraction accuracy is G4, not measured here.

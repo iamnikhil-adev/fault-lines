@@ -9,7 +9,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [!] 0.2 Accounts (H1) — start 12-01 23:10, blocked on H1
 - [!] 0.3 VM provisioning — start 12-01 23:10, script done 12-01 23:18, blocked on H2
 - [!] 0.4 Python and CI scaffold — start 12-01 23:18, local checks 12-01 23:24, blocked on H1
-- [ ] 0.5 G5 toolchain test — start 12-01 23:25
+- [x] 0.5 G5 toolchain test — start 12-01 23:25 (downloads in background), finish 12-02 01:07
 
 ## Phase 1. Week-1 gate
 - [x] 1.0 Pre-registration (commit 99fce21d419816a8e1c368e622c9be5479d22b22) — start 12-01 23:24, finish 12-01 23:25
