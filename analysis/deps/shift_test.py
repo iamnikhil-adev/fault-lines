@@ -42,13 +42,25 @@ def count_hits(upstream: Times, downstream: Times, window: int) -> int:
     return int(np.count_nonzero(after > first))
 
 
-def shift_test(
+@dataclass(frozen=True)
+class Counts:
+    """Observed and per-shift hit counts; counts from separate groups of trials add up."""
+
+    n: int
+    hits: int
+    by_shift: NDArray[np.float64]
+
+    def __add__(self, other: "Counts") -> "Counts":
+        return Counts(self.n + other.n, self.hits + other.hits, self.by_shift + other.by_shift)
+
+
+def shift_counts(
     upstream: Times,
     downstreams: Sequence[Times],
     period_start: int,
     weeks: int,
     window: int,
-) -> ShiftTest:
+) -> Counts:
     """All series are shifted together, circularly, by every whole week at least 4 from zero.
 
     The period must be a whole number of weeks and hold every time passed in.
@@ -59,9 +71,8 @@ def shift_test(
             series.min() >= period_start and series.max() < period_start + span
         ):
             raise ValueError("time outside the test period")
-    n = upstream.size * len(downstreams)
-    if n == 0 or weeks < 2 * MIN_SHIFT_WEEKS:
-        raise ValueError("nothing to test")
+    if weeks < 2 * MIN_SHIFT_WEEKS:
+        raise ValueError("period too short to shift")
     shifts = range(MIN_SHIFT_WEEKS, weeks - MIN_SHIFT_WEEKS + 1)
     observed = 0
     counts = np.zeros(len(shifts))
@@ -70,12 +81,19 @@ def shift_test(
         for index, k in enumerate(shifts):
             moved = np.sort((series - period_start + k * WEEK) % span + period_start)
             counts[index] += count_hits(upstream, moved, window)
+    return Counts(upstream.size * len(downstreams), observed, counts)
+
+
+def evaluate(total: Counts) -> ShiftTest:
+    n, observed, counts = total.n, total.hits, total.by_shift
+    if n == 0:
+        raise ValueError("nothing to test")
     p = float(counts.mean()) / n
     if p <= 0.0 or p >= 1.0:  # no variation under the null
-        return ShiftTest(n, observed, p, 1.0 if observed <= n * p else 0.0, False, len(shifts))
+        return ShiftTest(n, observed, p, 1.0 if observed <= n * p else 0.0, False, counts.size)
     binomial_var = n * p * (1 - p)
     chi2 = float(((counts - n * p) ** 2).sum()) / binomial_var
-    overdispersed = n > 1 and bool(stats.chi2.sf(chi2, len(shifts) - 1) < DISPERSION_ALPHA)
+    overdispersed = n > 1 and bool(stats.chi2.sf(chi2, counts.size - 1) < DISPERSION_ALPHA)
     if overdispersed:
         # method of moments: var = n p (1-p) (1 + (n-1) rho)
         rho = (float(counts.var(ddof=1)) / binomial_var - 1) / (n - 1)
@@ -84,4 +102,14 @@ def shift_test(
         p_value = float(stats.betabinom.sf(observed - 1, n, p * scale, (1 - p) * scale))
     else:
         p_value = float(stats.binom.sf(observed - 1, n, p))
-    return ShiftTest(n, observed, p, p_value, overdispersed, len(shifts))
+    return ShiftTest(n, observed, p, p_value, overdispersed, counts.size)
+
+
+def shift_test(
+    upstream: Times,
+    downstreams: Sequence[Times],
+    period_start: int,
+    weeks: int,
+    window: int,
+) -> ShiftTest:
+    return evaluate(shift_counts(upstream, downstreams, period_start, weeks, window))

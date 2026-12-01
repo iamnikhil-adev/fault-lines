@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load jobs-status
+.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3
 
 setup:
 	uv sync --locked
@@ -42,3 +42,14 @@ load:
 
 jobs-status:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.jobs status
+
+# G2 queue (once), then the localhost labelling tool, then the G3 test.
+g2:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m tools.labeller.g2
+
+QUEUE ?= g2
+label:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m tools.labeller.app $(QUEUE)
+
+g3:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.g3

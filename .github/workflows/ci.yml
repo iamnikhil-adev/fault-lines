@@ -49,7 +49,7 @@ jobs:
       - name: Loader tests against the migrated database
         env:
           TEST_DATABASE_URL: postgres://postgres@127.0.0.1:5432/scratch?sslmode=disable
-        run: uv run --locked pytest -q tests/test_load_db.py tests/test_jobs_db.py
+        run: uv run --locked pytest -q tests/test_load_db.py tests/test_jobs_db.py tests/test_labeller_db.py
 
   gitleaks:
     runs-on: ubuntu-24.04

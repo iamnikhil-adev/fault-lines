@@ -17,8 +17,8 @@ Times are IST wall-clock. Up to 12-02 00:03 they are reconstructed from commit t
 - [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:06
 - [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
 - [!] 1.4 Pilot backfill — blocked on H1 (user agent, terms) and H2
-- [ ] 1.5 Labelling tool v0 + G2
-- [ ] 1.6 G3 signal test — code 12-01 23:55 to 12-02 00:01
+- [!] 1.5 Labelling tool v0 + G2 — tool built and checked on made-up data 12-02 00:23; G2 blocked on H1, H2, H3
+- [!] 1.6 G3 signal test — code and synthetic tests 12-01 23:55 to 12-02 00:01, G3 runner 12-02 00:23; run blocked on H1, H2
 - [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
 - [x] 1.8 G9 VirtualBox — skipped (no VirtualBox), checked 12-02 00:06
 - [ ] 1.9 G10 Worker CPU test

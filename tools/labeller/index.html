@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Fault Lines labelling</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+  #body { white-space: pre-wrap; border: 1px solid #888; border-radius: 6px; padding: 1rem; }
+  label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+  input { font: inherit; width: 100%; box-sizing: border-box; padding: .4rem; }
+  button { font: inherit; padding: .4rem .9rem; margin: 1rem .5rem 0 0; }
+  #error { color: #b00020; }
+  kbd { border: 1px solid #888; border-radius: 3px; padding: 0 .3rem; }
+</style>
+<h1>Label one update</h1>
+<p id="progress" aria-live="polite"></p>
+<main id="item" hidden>
+  <p><strong id="poster"></strong> · <span id="meta"></span></p>
+  <div id="body"></div>
+  <form id="form">
+    <label for="provider">upstream_named: type to search, or use the buttons</label>
+    <input id="provider" list="providers" autocomplete="off" required>
+    <datalist id="providers"></datalist>
+    <label for="start">stated_start_at (UTC, YYYY-MM-DD HH:MM; empty if not stated)</label>
+    <input id="start" autocomplete="off" placeholder="empty">
+    <button type="button" data-value="none">none (<kbd>Alt+N</kbd>)</button>
+    <button type="button" data-value="unknown">unknown (<kbd>Alt+U</kbd>)</button>
+    <button>Save (<kbd>Enter</kbd>)</button>
+    <p id="error" role="alert"></p>
+  </form>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  let current = null;
+
+  async function next() {
+    const data = await (await fetch("/api/next")).json();
+    $("progress").textContent = data.item
+      ? `${data.total - data.left} of ${data.total} done`
+      : `All ${data.total} done. You can close this tab.`;
+    current = data.item;
+    $("item").hidden = !current;
+    if (!current) return;
+    // textContent only: status-page text is untrusted
+    $("poster").textContent = current.poster;
+    $("meta").textContent = `${current.status}, posted ${current.posted_at}`;
+    $("body").textContent = current.body;
+    $("form").reset();
+    $("error").textContent = "";
+    $("provider").focus();
+  }
+
+  async function save(event) {
+    event?.preventDefault();
+    const reply = await fetch("/api/label", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        update_uid: current.update_uid,
+        upstream_named: $("provider").value.trim(),
+        stated_start_at: $("start").value.trim() || null,
+      }),
+    });
+    if (reply.ok) return next();
+    $("error").textContent = (await reply.json()).detail;
+  }
+
+  function choose(value) {
+    $("provider").value = value;
+    save();
+  }
+
+  $("form").addEventListener("submit", save);
+  document.querySelectorAll("[data-value]").forEach((b) =>
+    b.addEventListener("click", () => choose(b.dataset.value)));
+  document.addEventListener("keydown", (e) => {
+    const value = e.altKey && { KeyN: "none", KeyU: "unknown" }[e.code];
+    if (value && current) { e.preventDefault(); choose(value); }
+  });
+  fetch("/api/providers").then((r) => r.json()).then((list) => {
+    for (const p of list) $("providers").append(new Option(p.name, p.slug));
+  });
+  next();
+</script>
+</html>
