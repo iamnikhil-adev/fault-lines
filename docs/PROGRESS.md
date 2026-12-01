@@ -59,8 +59,8 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 
 ## Phase 5. RAG and backend essentials
 - [x] 5.1 Corpus and indexes — start 12-02 05:00, finish 12-02 04:56: 21,142 chunks and embeddings from the 44 services loaded so far (GPU, 90 s); sizes in capacity.md; re-run after the full load
-- [ ] 5.2 Retrieval + eval set
-- [ ] 5.3 Generation + Redis cache
+- [ ] 5.2 Retrieval + eval set — hybrid retrieval with RRF and date/service filters built and tested 12-02 05:03; the 100-question eval set and recall@5 need the full data and H8
+- [ ] 5.3 Generation + Redis cache — cited answers, abstention and the Redis cache (7-day TTL, key includes release id) built and tested 12-02 05:03; real trial on 44 loaded services answered with correct citations, abstained on an off-topic question, cache hit counted; citation validity and abstention rates still to be measured on the eval set
 - [ ] 5.4 Security + faithfulness
 - [ ] 5.5 Live assistant default
 - [ ] 5.6 Observability, SLO, capacity, ADRs

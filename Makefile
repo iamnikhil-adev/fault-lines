@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed
+.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -71,3 +71,12 @@ chunks:
 
 embed: chunks
 	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.run_embed
+
+# Local cited assistant (step 5.3). Needs `ollama serve` running; QUESTION="..." for one question.
+QUESTION ?=
+assistant:
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.ask $(QUESTION)
+
+# Seeded label samples (step 3.2). Run once, after the service list and data are final.
+samples:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.samples

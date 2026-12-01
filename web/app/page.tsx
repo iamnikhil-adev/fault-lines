@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const API = process.env.NEXT_PUBLIC_API_URL ?? "";
@@ -44,6 +45,10 @@ export default function Home() {
       {freshness && !freshness.stale && (
         <p>Checked {freshness.ageMinutes} minutes ago.</p>
       )}
+
+      <p>
+        <Link href="/methods">Methods and limits</Link>
+      </p>
 
       <h2>Open incidents</h2>
       {open === null ? (
