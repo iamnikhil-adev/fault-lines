@@ -1,0 +1,552 @@
+# Candidate services (step 1.1). name|status_url|role|category
+# URLs were written from the agent's general knowledge; probe_candidates.py verifies each one.
+Google Cloud|https://status.cloud.google.com|upstream|cloud
+Amazon Web Services|https://health.aws.amazon.com/health/status|upstream|cloud
+Microsoft Azure|https://azure.status.microsoft/en-us/status|upstream|cloud
+DigitalOcean|https://status.digitalocean.com|upstream|cloud
+Linode|https://status.linode.com|upstream|cloud
+Vultr|https://status.vultr.com|upstream|cloud
+Oracle Cloud|https://ocistatus.oraclecloud.com|upstream|cloud
+Heroku|https://status.heroku.com|upstream|cloud
+Fly.io|https://status.flyio.net|upstream|cloud
+Render|https://status.render.com|upstream|cloud
+Vercel|https://www.vercel-status.com|upstream|cloud
+Netlify|https://www.netlifystatus.com|upstream|cloud
+Cloudflare|https://www.cloudflarestatus.com|upstream|cdn
+Fastly|https://www.fastlystatus.com|upstream|cdn
+Akamai|https://www.akamaistatus.com|upstream|cdn
+Bunny.net|https://status.bunny.net|upstream|cdn
+NS1|https://status.ns1.com|upstream|dns
+DNSimple|https://dnsimplestatus.com|upstream|dns
+Stripe|https://status.stripe.com|upstream|payments
+PayPal|https://www.paypal-status.com|upstream|payments
+Braintree|https://status.braintreepayments.com|upstream|payments
+Adyen|https://status.adyen.com|upstream|payments
+Square|https://www.issquareup.com|upstream|payments
+Plaid|https://status.plaid.com|upstream|payments
+Auth0|https://status.auth0.com|upstream|auth
+Okta|https://status.okta.com|upstream|auth
+Clerk|https://status.clerk.com|upstream|auth
+WorkOS|https://status.workos.com|upstream|auth
+Twilio|https://status.twilio.com|upstream|messaging
+SendGrid|https://status.sendgrid.com|upstream|messaging
+Mailgun|https://status.mailgun.com|upstream|messaging
+Postmark|https://status.postmarkapp.com|upstream|messaging
+Vonage|https://vonageapi.statuspage.io|upstream|messaging
+Pusher|https://status.pusher.com|upstream|messaging
+Datadog|https://status.datadoghq.com|upstream|observability
+New Relic|https://status.newrelic.com|upstream|observability
+Sentry|https://status.sentry.io|upstream|observability
+Grafana Cloud|https://status.grafana.com|upstream|observability
+Honeycomb|https://status.honeycomb.io|upstream|observability
+GitHub|https://www.githubstatus.com|upstream|code-hosting
+GitLab|https://status.gitlab.com|upstream|code-hosting
+Bitbucket|https://bitbucket.status.atlassian.com|upstream|code-hosting
+npm|https://status.npmjs.org|upstream|packages
+Python Infrastructure|https://status.python.org|upstream|packages
+Docker|https://www.dockerstatus.com|upstream|packages
+RubyGems|https://status.rubygems.org|upstream|packages
+crates.io|https://status.crates.io|upstream|packages
+OpenAI|https://status.openai.com|upstream|ai
+Anthropic|https://status.anthropic.com|upstream|ai
+Cohere|https://status.cohere.com|upstream|ai
+Hugging Face|https://status.huggingface.co|upstream|ai
+Replicate|https://www.replicatestatus.com|upstream|ai
+MongoDB Cloud|https://status.mongodb.com|upstream|database
+Snowflake|https://status.snowflake.com|upstream|database
+Supabase|https://status.supabase.com|upstream|database
+Redis Cloud|https://status.redis.io|upstream|database
+# downstream: developer tools and SaaS
+CircleCI|https://status.circleci.com|downstream|ci
+Travis CI|https://www.traviscistatus.com|downstream|ci
+Buildkite|https://www.buildkitestatus.com|downstream|ci
+Semaphore|https://status.semaphoreci.com|downstream|ci
+Codecov|https://status.codecov.com|downstream|ci
+Coveralls|https://status.coveralls.io|downstream|ci
+Codacy|https://status.codacy.com|downstream|ci
+Snyk|https://status.snyk.io|downstream|security
+SonarCloud|https://status.sonarcloud.io|downstream|ci
+JFrog|https://status.jfrog.io|downstream|packages
+Cloudsmith|https://status.cloudsmith.com|downstream|packages
+Sonatype|https://status.sonatype.com|downstream|packages
+LaunchDarkly|https://status.launchdarkly.com|downstream|dev-tools
+Split|https://status.split.io|downstream|dev-tools
+Optimizely|https://status.optimizely.com|downstream|analytics
+Segment|https://status.segment.com|downstream|analytics
+Mixpanel|https://status.mixpanel.com|downstream|analytics
+Amplitude|https://status.amplitude.com|downstream|analytics
+Heap|https://status.heap.io|downstream|analytics
+FullStory|https://status.fullstory.com|downstream|analytics
+Hotjar|https://status.hotjar.com|downstream|analytics
+PostHog|https://status.posthog.com|downstream|analytics
+Rollbar|https://status.rollbar.com|downstream|observability
+Bugsnag|https://status.bugsnag.com|downstream|observability
+Raygun|https://status.raygun.com|downstream|observability
+Papertrail|https://www.papertrailstatus.com|downstream|observability
+Loggly|https://status.loggly.com|downstream|observability
+Logz.io|https://status.logz.io|downstream|observability
+Sumo Logic|https://status.sumologic.com|downstream|observability
+Elastic Cloud|https://status.elastic.co|downstream|observability
+Splunk Observability|https://status.signalfx.com|downstream|observability
+PagerDuty|https://status.pagerduty.com|downstream|ops
+Opsgenie|https://opsgenie.status.atlassian.com|downstream|ops
+Squadcast|https://status.squadcast.com|downstream|ops
+FireHydrant|https://status.firehydrant.io|downstream|ops
+incident.io|https://status.incident.io|downstream|ops
+Better Stack|https://status.betterstack.com|downstream|ops
+Pingdom|https://status.pingdom.com|downstream|monitoring
+UptimeRobot|https://status.uptimerobot.com|downstream|monitoring
+StatusCake|https://status.statuscake.com|downstream|monitoring
+Checkly|https://status.checklyhq.com|downstream|monitoring
+BrowserStack|https://status.browserstack.com|downstream|testing
+Sauce Labs|https://status.saucelabs.com|downstream|testing
+LambdaTest|https://status.lambdatest.com|downstream|testing
+Cypress Cloud|https://www.cypressstatus.com|downstream|testing
+Percy|https://status.percy.io|downstream|testing
+Postman|https://status.postman.com|downstream|dev-tools
+SmartBear|https://status.smartbear.com|downstream|dev-tools
+Apigee|https://status.apigee.com|downstream|dev-tools
+Kong|https://status.konghq.com|downstream|dev-tools
+HashiCorp|https://status.hashicorp.com|downstream|infra
+Pulumi|https://status.pulumi.com|downstream|infra
+Spacelift|https://spacelift.statuspage.io|downstream|infra
+Env0|https://status.env0.com|downstream|infra
+Platform.sh|https://status.platform.sh|downstream|hosting
+Pantheon|https://status.pantheon.io|downstream|hosting
+Acquia|https://status.acquia.com|downstream|hosting
+WP Engine|https://wpenginestatus.com|downstream|hosting
+Kinsta|https://status.kinsta.com|downstream|hosting
+Engine Yard|https://status.engineyard.com|downstream|hosting
+Railway|https://status.railway.com|downstream|hosting
+Northflank|https://status.northflank.com|downstream|hosting
+Scalingo|https://scalingostatus.com|downstream|hosting
+Scaleway|https://status.scaleway.com|downstream|hosting
+OVHcloud|https://public-cloud.status-ovhcloud.com|downstream|hosting
+Hetzner|https://status.hetzner.com|downstream|hosting
+UpCloud|https://status.upcloud.com|downstream|hosting
+Equinix Metal|https://status.equinixmetal.com|downstream|hosting
+Packagecloud|https://status.packagecloud.io|downstream|packages
+Packagist|https://status.packagist.com|downstream|packages
+Gitpod|https://www.gitpodstatus.com|downstream|dev-tools
+Replit|https://status.replit.com|downstream|dev-tools
+CodeSandbox|https://status.codesandbox.io|downstream|dev-tools
+StackBlitz|https://status.stackblitz.com|downstream|dev-tools
+JetBrains|https://status.jetbrains.com|downstream|dev-tools
+Sourcegraph|https://sourcegraphstatus.com|downstream|dev-tools
+Jira Software|https://jira-software.status.atlassian.com|downstream|collaboration
+Confluence|https://confluence.status.atlassian.com|downstream|collaboration
+Trello|https://trello.status.atlassian.com|downstream|collaboration
+Atlassian Developer|https://developer.status.atlassian.com|downstream|dev-tools
+Linear|https://linearstatus.com|downstream|collaboration
+Asana|https://status.asana.com|downstream|collaboration
+monday.com|https://status.monday.com|downstream|collaboration
+ClickUp|https://status.clickup.com|downstream|collaboration
+Notion|https://status.notion.so|downstream|collaboration
+Coda|https://status.coda.io|downstream|collaboration
+Airtable|https://status.airtable.com|downstream|collaboration
+Basecamp|https://www.37status.com|downstream|collaboration
+Wrike|https://status.wrike.com|downstream|collaboration
+Smartsheet|https://status.smartsheet.com|downstream|collaboration
+Shortcut|https://status.shortcut.com|downstream|collaboration
+Height|https://status.height.app|downstream|collaboration
+Miro|https://status.miro.com|downstream|collaboration
+Mural|https://status.mural.co|downstream|collaboration
+Lucid|https://status.lucid.co|downstream|collaboration
+Figma|https://status.figma.com|downstream|design
+InVision|https://status.invisionapp.com|downstream|design
+Canva|https://www.canvastatus.com|downstream|design
+Webflow|https://status.webflow.com|downstream|web
+Squarespace|https://status.squarespace.com|downstream|web
+Wix|https://status.wix.com|downstream|web
+Shopify|https://www.shopifystatus.com|downstream|commerce
+BigCommerce|https://status.bigcommerce.com|downstream|commerce
+Chargebee|https://status.chargebee.com|downstream|billing
+Recurly|https://status.recurly.com|downstream|billing
+Zuora|https://trust.zuora.com|downstream|billing
+Paddle|https://paddlestatus.com|downstream|billing
+Lemon Squeezy|https://status.lemonsqueezy.com|downstream|billing
+Gumroad|https://status.gumroad.com|downstream|commerce
+Xero|https://status.xero.com|downstream|finance
+QuickBooks|https://status.quickbooks.intuit.com|downstream|finance
+Brex|https://status.brex.com|downstream|finance
+Ramp|https://status.ramp.com|downstream|finance
+Mercury|https://status.mercury.com|downstream|finance
+Wise|https://status.wise.com|downstream|finance
+GoCardless|https://www.gocardless-status.com|downstream|payments
+Razorpay|https://status.razorpay.com|downstream|payments
+Mollie|https://status.mollie.com|downstream|payments
+Checkout.com|https://status.checkout.com|downstream|payments
+Coinbase|https://status.coinbase.com|downstream|finance
+Kraken|https://status.kraken.com|downstream|finance
+Gemini Exchange|https://status.gemini.com|downstream|finance
+Zoom|https://status.zoom.us|downstream|communication
+Slack|https://slack-status.com|downstream|communication
+Discord|https://discordstatus.com|downstream|communication
+Intercom|https://www.intercomstatus.com|downstream|support
+Zendesk|https://status.zendesk.com|downstream|support
+Freshworks|https://status.freshworks.com|downstream|support
+Help Scout|https://status.helpscout.com|downstream|support
+Front|https://www.frontstatus.com|downstream|support
+Kustomer|https://status.kustomer.com|downstream|support
+Gorgias|https://status.gorgias.com|downstream|support
+Drift|https://status.drift.com|downstream|support
+Crisp|https://status.crisp.chat|downstream|support
+HubSpot|https://status.hubspot.com|downstream|marketing
+Mailchimp|https://status.mailchimp.com|downstream|marketing
+Klaviyo|https://status.klaviyo.com|downstream|marketing
+Braze|https://status.braze.com|downstream|marketing
+Iterable|https://status.iterable.com|downstream|marketing
+Customer.io|https://status.customer.io|downstream|marketing
+ActiveCampaign|https://status.activecampaign.com|downstream|marketing
+Constant Contact|https://status.constantcontact.com|downstream|marketing
+Campaign Monitor|https://status.campaignmonitor.com|downstream|marketing
+SparkPost|https://status.sparkpost.com|downstream|messaging
+Mailjet|https://status.mailjet.com|downstream|messaging
+Brevo|https://status.brevo.com|downstream|messaging
+Resend|https://resend-status.com|downstream|messaging
+Plivo|https://status.plivo.com|downstream|messaging
+Bird|https://status.bird.com|downstream|messaging
+Telnyx|https://status.telnyx.com|downstream|messaging
+Sinch|https://status.sinch.com|downstream|messaging
+Bandwidth|https://status.bandwidth.com|downstream|messaging
+OneSignal|https://status.onesignal.com|downstream|messaging
+Ably|https://status.ably.com|downstream|messaging
+PubNub|https://status.pubnub.com|downstream|messaging
+Stream|https://status.getstream.io|downstream|messaging
+Sendbird|https://status.sendbird.com|downstream|messaging
+Agora|https://status.agora.io|downstream|communication
+Daily|https://status.daily.co|downstream|communication
+Mux|https://status.mux.com|downstream|media
+Cloudinary|https://status.cloudinary.com|downstream|media
+imgix|https://status.imgix.com|downstream|media
+Vimeo|https://www.vimeostatus.com|downstream|media
+Wistia|https://status.wistia.com|downstream|media
+Loom|https://loom.status.atlassian.com|downstream|media
+Contentful|https://www.contentfulstatus.com|downstream|cms
+Sanity|https://www.sanity-status.com|downstream|cms
+Storyblok|https://status.storyblok.com|downstream|cms
+Prismic|https://status.prismic.io|downstream|cms
+DatoCMS|https://status.datocms.com|downstream|cms
+Ghost|https://status.ghost.org|downstream|cms
+Algolia|https://status.algolia.com|downstream|search
+Typesense Cloud|https://status.typesense.org|downstream|search
+PlanetScale|https://www.planetscalestatus.com|downstream|database
+Neon|https://neonstatus.com|downstream|database
+CockroachDB Cloud|https://status.cockroachlabs.cloud|downstream|database
+Timescale|https://status.timescale.com|downstream|database
+InfluxData|https://status.influxdata.com|downstream|database
+Aiven|https://status.aiven.io|downstream|database
+Upstash|https://status.upstash.com|downstream|database
+Fauna|https://status.fauna.com|downstream|database
+SingleStore|https://status.singlestore.com|downstream|database
+ClickHouse Cloud|https://status.clickhouse.com|downstream|database
+Confluent|https://status.confluent.cloud|downstream|data
+Databricks|https://status.databricks.com|downstream|data
+dbt Cloud|https://status.getdbt.com|downstream|data
+Fivetran|https://status.fivetran.com|downstream|data
+Stitch|https://status.stitchdata.com|downstream|data
+Airbyte|https://status.airbyte.com|downstream|data
+Hightouch|https://status.hightouch.com|downstream|data
+Census|https://status.getcensus.com|downstream|data
+Looker|https://status.looker.com|downstream|data
+Metabase Cloud|https://status.metabase.com|downstream|data
+Mode|https://status.mode.com|downstream|data
+Hex|https://status.hex.tech|downstream|data
+Sigma|https://status.sigmacomputing.com|downstream|data
+Astronomer|https://status.astronomer.io|downstream|data
+Prefect|https://prefect.status.io|downstream|data
+Temporal Cloud|https://status.temporal.io|downstream|dev-tools
+Zapier|https://status.zapier.com|downstream|automation
+Make|https://status.make.com|downstream|automation
+Workato|https://status.workato.com|downstream|automation
+Tray|https://status.tray.io|downstream|automation
+n8n Cloud|https://status.n8n.cloud|downstream|automation
+Retool|https://status.retool.com|downstream|dev-tools
+Bubble|https://status.bubble.io|downstream|dev-tools
+Typeform|https://status.typeform.com|downstream|forms
+SurveyMonkey|https://status.surveymonkey.com|downstream|forms
+Jotform|https://status.jotform.com|downstream|forms
+Calendly|https://www.calendlystatus.com|downstream|productivity
+Dropbox|https://status.dropbox.com|downstream|storage
+Box|https://status.box.com|downstream|storage
+Backblaze|https://status.backblaze.com|downstream|storage
+Wasabi|https://status.wasabi.com|downstream|storage
+Egnyte|https://status.egnyte.com|downstream|storage
+DocuSign|https://status.docusign.com|downstream|productivity
+PandaDoc|https://status.pandadoc.com|downstream|productivity
+1Password|https://status.1password.com|downstream|security
+LastPass|https://status.lastpass.com|downstream|security
+Bitwarden|https://status.bitwarden.com|downstream|security
+Duo|https://status.duo.com|downstream|security
+OneLogin|https://status.onelogin.com|downstream|security
+JumpCloud|https://status.jumpcloud.com|downstream|security
+Stytch|https://status.stytch.com|downstream|security
+FusionAuth|https://status.fusionauth.io|downstream|security
+Vanta|https://status.vanta.com|downstream|security
+Drata|https://status.drata.com|downstream|security
+Tailscale|https://status.tailscale.com|downstream|network
+Zscaler|https://trust.zscaler.com|downstream|network
+ngrok|https://status.ngrok.com|downstream|network
+Twingate|https://status.twingate.com|downstream|network
+Gusto|https://status.gusto.com|downstream|hr
+Rippling|https://status.rippling.com|downstream|hr
+BambooHR|https://status.bamboohr.com|downstream|hr
+Greenhouse|https://status.greenhouse.io|downstream|hr
+Lever|https://status.lever.co|downstream|hr
+Deel|https://status.deel.com|downstream|hr
+Lattice|https://status.lattice.com|downstream|hr
+Pipedrive|https://status.pipedrive.com|downstream|sales
+Close|https://status.close.com|downstream|sales
+Outreach|https://status.outreach.io|downstream|sales
+Salesloft|https://status.salesloft.com|downstream|sales
+Gong|https://status.gong.io|downstream|sales
+Reddit|https://www.redditstatus.com|downstream|consumer
+Medium|https://medium.statuspage.io|downstream|consumer
+Patreon|https://status.patreon.com|downstream|consumer
+Twitch|https://status.twitch.com|downstream|consumer
+Roblox|https://status.roblox.com|downstream|consumer
+Epic Games|https://status.epicgames.com|downstream|consumer
+Unity|https://status.unity.com|downstream|dev-tools
+Duolingo|https://duolingo.statuspage.io|downstream|consumer
+Instructure Canvas|https://status.instructure.com|downstream|education
+Coursera|https://status.coursera.org|downstream|education
+Teachable|https://status.teachable.com|downstream|education
+Thinkific|https://status.thinkific.com|downstream|education
+Eventbrite|https://www.eventbritestatus.com|downstream|consumer
+Deepgram|https://status.deepgram.com|downstream|ai
+AssemblyAI|https://status.assemblyai.com|downstream|ai
+ElevenLabs|https://status.elevenlabs.io|downstream|ai
+Pinecone|https://status.pinecone.io|downstream|ai
+Weights & Biases|https://status.wandb.com|downstream|ai
+Cursor|https://status.cursor.com|downstream|ai
+Perplexity|https://status.perplexity.com|downstream|ai
+Groq|https://groqstatus.com|downstream|ai
+Mistral AI|https://status.mistral.ai|downstream|ai
+Together AI|https://status.together.ai|downstream|ai
+Modal|https://status.modal.com|downstream|ai
+RunPod|https://uptime.runpod.io|downstream|ai
+Lambda|https://status.lambdalabs.com|downstream|ai
+CoreWeave|https://status.coreweave.com|downstream|ai
+# second batch
+Aptible|https://status.aptible.com|downstream|infra
+Qovery|https://status.qovery.com|downstream|infra
+Cloud 66|https://status.cloud66.com|downstream|infra
+Codefresh|https://status.codefresh.io|downstream|infra
+Harness|https://status.harness.io|downstream|infra
+Octopus Deploy|https://status.octopus.com|downstream|infra
+AppVeyor|https://appveyor.statuspage.io|downstream|infra
+Bitrise|https://status.bitrise.io|downstream|infra
+Codemagic|https://status.codemagic.io|downstream|infra
+Expo|https://status.expo.dev|downstream|infra
+Depot|https://status.depot.dev|downstream|infra
+BuildJet|https://buildjetstatus.com|downstream|infra
+Scalr|https://status.scalr.com|downstream|infra
+Doppler|https://www.dopplerstatus.com|downstream|infra
+Infisical|https://status.infisical.com|downstream|infra
+Akeyless|https://status.akeyless.io|downstream|infra
+Teleport|https://status.teleport.sh|downstream|infra
+KeyCDN|https://status.keycdn.com|downstream|infra
+CDN77|https://status.cdn77.com|downstream|infra
+Gcore|https://status.gcore.com|downstream|infra
+Imperva|https://status.imperva.com|downstream|infra
+Sucuri|https://status.sucuri.net|downstream|infra
+DNS Made Easy|https://status.dnsmadeeasy.com|downstream|infra
+ClouDNS|https://status.cloudns.net|downstream|infra
+Gandi|https://status.gandi.net|downstream|infra
+Namecheap|https://www.namecheapstatus.com|downstream|infra
+Name.com|https://status.name.com|downstream|infra
+Hover|https://hoverstatus.com|downstream|infra
+DreamHost|https://www.dreamhoststatus.com|downstream|infra
+SiteGround|https://status.siteground.com|downstream|infra
+Liquid Web|https://status.liquidweb.com|downstream|infra
+Flywheel|https://status.getflywheel.com|downstream|infra
+Pressable|https://status.pressable.com|downstream|infra
+Cloudways|https://status.cloudways.com|downstream|infra
+Exoscale|https://exoscalestatus.com|downstream|infra
+Civo|https://status.civo.com|downstream|infra
+Fastmail|https://fastmailstatus.com|downstream|infra
+Paperspace|https://status.paperspace.com|downstream|infra
+ReadMe|https://www.readmestatus.com|downstream|dev-tools
+GitBook|https://www.gitbookstatus.com|downstream|dev-tools
+Mintlify|https://status.mintlify.com|downstream|dev-tools
+Read the Docs|https://status.readthedocs.org|downstream|dev-tools
+Raycast|https://status.raycast.com|downstream|dev-tools
+Browserless|https://status.browserless.io|downstream|dev-tools
+ScrapingBee|https://status.scrapingbee.com|downstream|dev-tools
+Apify|https://status.apify.com|downstream|dev-tools
+Mapbox|https://status.mapbox.com|downstream|dev-tools
+MapTiler|https://status.maptiler.com|downstream|dev-tools
+Radar|https://status.radar.com|downstream|dev-tools
+OpenCage|https://status.opencagedata.com|downstream|dev-tools
+IPinfo|https://status.ipinfo.io|downstream|dev-tools
+Smarty|https://status.smarty.com|downstream|dev-tools
+Filestack|https://status.filestack.com|downstream|dev-tools
+Uploadcare|https://status.uploadcare.com|downstream|dev-tools
+Transloadit|https://status.transloadit.com|downstream|dev-tools
+ImageKit|https://status.imagekit.io|downstream|dev-tools
+api.video|https://status.api.video|downstream|dev-tools
+Brightcove|https://status.brightcove.com|downstream|dev-tools
+JW Player|https://status.jwplayer.com|downstream|dev-tools
+Vidyard|https://status.vidyard.com|downstream|dev-tools
+Liveblocks|https://liveblocks.statuspage.io|downstream|dev-tools
+Convex|https://status.convex.dev|downstream|dev-tools
+Xata|https://status.xata.io|downstream|dev-tools
+Hasura|https://status.hasura.io|downstream|dev-tools
+Apollo GraphQL|https://status.apollographql.com|downstream|dev-tools
+Nhost|https://status.nhost.io|downstream|dev-tools
+Appwrite|https://status.appwrite.online|downstream|dev-tools
+Svix|https://status.svix.com|downstream|dev-tools
+Hookdeck|https://status.hookdeck.com|downstream|dev-tools
+Inngest|https://status.inngest.com|downstream|dev-tools
+Trigger.dev|https://status.trigger.dev|downstream|dev-tools
+Knock|https://status.knock.app|downstream|dev-tools
+Courier|https://status.courier.com|downstream|dev-tools
+Statsig|https://status.statsig.com|downstream|dev-tools
+ConfigCat|https://status.configcat.com|downstream|dev-tools
+Flagsmith|https://status.flagsmith.com|downstream|dev-tools
+DevCycle|https://status.devcycle.com|downstream|dev-tools
+Descope|https://status.descope.com|downstream|security
+Frontegg|https://status.frontegg.com|downstream|security
+Ping Identity|https://status.pingidentity.com|downstream|security
+Keeper|https://statuspage.keeper.io|downstream|security
+Dashlane|https://status.dashlane.com|downstream|security
+Proton|https://status.proton.me|downstream|security
+Mimecast|https://status.mimecast.com|downstream|security
+Sophos|https://status.sophos.com|downstream|security
+Rapid7|https://status.rapid7.com|downstream|security
+Tenable|https://status.tenable.com|downstream|security
+Qualys|https://status.qualys.com|downstream|security
+Veracode|https://status.veracode.com|downstream|security
+HackerOne|https://www.hackeronestatus.com|downstream|security
+Bugcrowd|https://bugcrowd.statuspage.io|downstream|security
+Wiz|https://status.wiz.io|downstream|security
+Sysdig|https://status.sysdig.com|downstream|security
+Mend|https://status.mend.io|downstream|security
+Socket|https://status.socket.dev|downstream|security
+GitGuardian|https://status.gitguardian.com|downstream|security
+Persona|https://status.withpersona.com|downstream|security
+Onfido|https://status.onfido.com|downstream|security
+Veriff|https://status.veriff.com|downstream|security
+Sift|https://status.sift.com|downstream|security
+Scout APM|https://status.scoutapm.com|downstream|observability
+AppSignal|https://status.appsignal.com|downstream|observability
+Instana|https://status.instana.io|downstream|observability
+Dynatrace|https://status.dynatrace.com|downstream|observability
+Mezmo|https://status.mezmo.com|downstream|observability
+Coralogix|https://status.coralogix.com|downstream|observability
+Axiom|https://status.axiom.co|downstream|observability
+Chronosphere|https://status.chronosphere.io|downstream|observability
+Lightstep|https://status.lightstep.com|downstream|observability
+Cronitor|https://status.cronitor.io|downstream|observability
+Healthchecks.io|https://status.healthchecks.io|downstream|observability
+Site24x7|https://status.site24x7.com|downstream|observability
+Uptrends|https://status.uptrends.com|downstream|observability
+LogRocket|https://status.logrocket.com|downstream|observability
+Embrace|https://status.embrace.io|downstream|observability
+TrackJS|https://status.trackjs.com|downstream|observability
+xMatters|https://status.xmatters.com|downstream|observability
+Rootly|https://status.rootly.com|downstream|observability
+Atlassian|https://status.atlassian.com|downstream|saas
+Atlassian Access|https://access.status.atlassian.com|downstream|saas
+Jira Service Management|https://jira-service-management.status.atlassian.com|downstream|saas
+Jira Product Discovery|https://jira-product-discovery.status.atlassian.com|downstream|saas
+Compass|https://compass.status.atlassian.com|downstream|saas
+Guru|https://status.getguru.com|downstream|saas
+Slab|https://status.slab.com|downstream|saas
+Slite|https://status.slite.com|downstream|saas
+Whimsical|https://status.whimsical.com|downstream|saas
+Zeplin|https://status.zeplin.io|downstream|saas
+Teamwork|https://status.teamwork.com|downstream|saas
+Todoist|https://status.todoist.net|downstream|saas
+Toggl|https://status.toggl.com|downstream|saas
+Harvest|https://www.harveststatus.com|downstream|saas
+Float|https://status.float.com|downstream|saas
+Productboard|https://status.productboard.com|downstream|saas
+Aha|https://status.aha.io|downstream|saas
+Canny|https://status.canny.io|downstream|saas
+Pendo|https://status.pendo.io|downstream|saas
+Appcues|https://status.appcues.com|downstream|saas
+VWO|https://status.vwo.com|downstream|saas
+Crazy Egg|https://status.crazyegg.com|downstream|saas
+Plausible|https://status.plausible.io|downstream|saas
+Fathom Analytics|https://status.usefathom.com|downstream|saas
+RudderStack|https://status.rudderstack.com|downstream|saas
+mParticle|https://status.mparticle.com|downstream|saas
+Tealium|https://status.tealium.com|downstream|saas
+AppsFlyer|https://status.appsflyer.com|downstream|saas
+Adjust|https://status.adjust.com|downstream|saas
+Branch|https://status.branch.io|downstream|saas
+RevenueCat|https://status.revenuecat.com|downstream|saas
+Airship|https://status.airship.com|downstream|saas
+Drip|https://status.drip.com|downstream|saas
+Kit|https://status.convertkit.com|downstream|saas
+Beehiiv|https://status.beehiiv.com|downstream|saas
+Substack|https://substack.statuspage.io|downstream|saas
+AWeber|https://status.aweber.com|downstream|saas
+Omnisend|https://status.omnisend.com|downstream|saas
+Attentive|https://status.attentivemobile.com|downstream|saas
+Postscript|https://status.postscript.io|downstream|saas
+Yotpo|https://status.yotpo.com|downstream|saas
+Recharge|https://status.rechargepayments.com|downstream|saas
+ShipStation|https://status.shipstation.com|downstream|saas
+Shippo|https://status.goshippo.com|downstream|saas
+EasyPost|https://www.easypoststatus.com|downstream|saas
+AfterShip|https://status.aftership.com|downstream|saas
+Avalara|https://status.avalara.com|downstream|saas
+TaxJar|https://status.taxjar.com|downstream|saas
+Bill.com|https://status.bill.com|downstream|saas
+Expensify|https://status.expensify.com|downstream|saas
+Marqeta|https://status.marqeta.com|downstream|saas
+Dwolla|https://status.dwolla.com|downstream|saas
+Modern Treasury|https://status.moderntreasury.com|downstream|saas
+Lithic|https://status.lithic.com|downstream|saas
+MX|https://status.mx.com|downstream|saas
+TrueLayer|https://status.truelayer.com|downstream|saas
+Alpaca|https://status.alpaca.markets|downstream|saas
+Alchemy|https://status.alchemy.com|downstream|saas
+Infura|https://status.infura.io|downstream|saas
+QuickNode|https://status.quicknode.com|downstream|saas
+Circle|https://status.circle.com|downstream|saas
+BitGo|https://status.bitgo.com|downstream|saas
+Fireblocks|https://status.fireblocks.com|downstream|saas
+Aircall|https://status.aircall.io|downstream|saas
+Dialpad|https://status.dialpad.com|downstream|saas
+RingCentral|https://status.ringcentral.com|downstream|saas
+CallRail|https://status.callrail.com|downstream|saas
+Olark|https://status.olark.com|downstream|saas
+LiveChat|https://status.livechat.com|downstream|saas
+Tidio|https://status.tidio.com|downstream|saas
+Re:amaze|https://status.reamaze.com|downstream|saas
+Dixa|https://status.dixa.com|downstream|saas
+Gladly|https://status.gladly.com|downstream|saas
+Talkdesk|https://status.talkdesk.com|downstream|saas
+Copper|https://status.copper.com|downstream|saas
+Attio|https://status.attio.com|downstream|saas
+Apollo.io|https://status.apollo.io|downstream|saas
+ZoomInfo|https://status.zoominfo.com|downstream|saas
+Chili Piper|https://status.chilipiper.com|downstream|saas
+Highspot|https://status.highspot.com|downstream|saas
+Workable|https://status.workable.com|downstream|saas
+Ashby|https://status.ashbyhq.com|downstream|saas
+SmartRecruiters|https://status.smartrecruiters.com|downstream|saas
+HiBob|https://status.hibob.com|downstream|saas
+Culture Amp|https://status.cultureamp.com|downstream|saas
+15Five|https://status.15five.com|downstream|saas
+Justworks|https://status.justworks.com|downstream|saas
+Paylocity|https://status.paylocity.com|downstream|saas
+Remote|https://status.remote.com|downstream|saas
+Checkr|https://status.checkr.com|downstream|saas
+Clio|https://status.clio.com|downstream|saas
+Ironclad|https://status.ironcladapp.com|downstream|saas
+Dropbox Sign|https://status.hellosign.com|downstream|saas
+signNow|https://status.signnow.com|downstream|saas
+Formstack|https://status.formstack.com|downstream|saas
+Qualtrics|https://status.qualtrics.com|downstream|saas
+SavvyCal|https://status.savvycal.com|downstream|saas
+Cal.com|https://status.cal.com|downstream|saas
+Whereby|https://whereby.statuspage.io|downstream|saas
+Kaltura|https://status.kaltura.com|downstream|saas
+Kajabi|https://status.kajabi.com|downstream|saas
+Podia|https://status.podia.com|downstream|saas
+Circle Community|https://status.circle.so|downstream|saas
+Discourse|https://status.discourse.org|downstream|saas

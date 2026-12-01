@@ -11,7 +11,7 @@
 
 ## Phase 1. Week-1 gate
 - [x] 1.0 Pre-registration (commit 47b5eb93f3f29b0f3c7741d856467b45b5b3077a)
-- [ ] 1.1 Candidate service list
+- [x] 1.1 Candidate service list
 - [ ] 1.2 History depth probe (G1)
 - [ ] 1.3 Cloud sources (G1)
 - [ ] 1.4 Pilot backfill

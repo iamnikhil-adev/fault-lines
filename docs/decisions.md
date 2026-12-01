@@ -19,3 +19,8 @@ Not changed yet; each must be settled before the step named. Limits checked by w
 4. **Release pickup (before 2.5).** PLAN 5 says Neon is write-only on the live path, yet the Worker must "pick up the new release". It needs either a Neon read or a GitHub asset fetch; name one. Parsing release aggregates and tree JSON also costs CPU.
 5. **G10 under-measures (1.9).** The test fetches and parses feeds only; the real run also writes to Neon and builds the snapshot within 10 ms. Include both in G10 or treat its result as a lower bound.
 6. **`ingest_run.cpu_ms` (before 2.2).** A Worker cannot measure its own CPU time; take it from Workers analytics.
+- 1.1: Atlassian Statuspage hosts serve `robots.txt` with `Disallow: /api/`, so PLAN 3.1's `api/v2/incidents.json` is off limits there (A4 and PLAN 3.5 win). Platform detection and collection on those hosts use `history.json` and `incidents/{id}.json`, which are allowed. The live path in 2.5 must do the same (or `history.atom`): re-check shard size and the 50-subrequest budget.
+- 1.1: while debugging, the agent fetched `githubstatus.com/api/v2/status.json` and `/api/v2/incidents.json` once each without applying robots.txt. The data was only printed, not stored. All collector code goes through `Fetcher.get`, which enforces robots.txt.
+- 1.1: probed with user agent `FaultLinesResearch/0.1` (no repo URL: the repo does not exist yet and open question 5 is unanswered).
+- 1.1: the first seed (326 hosts) gave only 62 classic Statuspage services, under G1's 80, so a second batch of 222 hosts was added before any history was measured. The G1 threshold is unchanged.
+- 1.1: terms of use are marked "not individually reviewed" for every host. Review is required before the service list is final (2.1).

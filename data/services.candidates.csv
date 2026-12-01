@@ -1,0 +1,498 @@
+slug,name,role,category,status_url,platform,page_id,robots_verdict,api_robots,terms_note
+google-cloud,Google Cloud,upstream,cloud,https://status.cloud.google.com,gcp,,allowed,,not individually reviewed
+amazon-web-services,Amazon Web Services,upstream,cloud,https://health.aws.amazon.com/health/status,aws,,allowed,,not individually reviewed
+microsoft-azure,Microsoft Azure,upstream,cloud,https://azure.status.microsoft/en-us/status,azure,,allowed,,not individually reviewed
+digitalocean,DigitalOcean,upstream,cloud,https://status.digitalocean.com,statuspage,digitalocean-status,allowed,disallowed,not individually reviewed
+linode,Linode,upstream,cloud,https://status.linode.com,statuspage,linode,allowed,disallowed,not individually reviewed
+oracle-cloud,Oracle Cloud,upstream,cloud,https://ocistatus.oraclecloud.com,other,,allowed,,not individually reviewed
+heroku,Heroku,upstream,cloud,https://status.heroku.com,other,,allowed,,not individually reviewed
+fly-io,Fly.io,upstream,cloud,https://status.flyio.net,statuspage-compatible,01KZSP42XPW71QZVJ4J2E597HE,allowed,allowed,not individually reviewed
+render,Render,upstream,cloud,https://status.render.com,statuspage,render,allowed,disallowed,not individually reviewed
+vercel,Vercel,upstream,cloud,https://www.vercel-status.com,statuspage,vercel,allowed,disallowed,not individually reviewed
+netlify,Netlify,upstream,cloud,https://www.netlifystatus.com,statuspage,netlify,allowed,disallowed,not individually reviewed
+cloudflare,Cloudflare,upstream,cdn,https://www.cloudflarestatus.com,statuspage-compatible,yh6f0r4529hb,allowed,allowed,not individually reviewed
+akamai,Akamai,upstream,cdn,https://www.akamaistatus.com,statuspage,ypuk6glt352jcjtudsmw-akamai,allowed,disallowed,not individually reviewed
+bunny-net,Bunny.net,upstream,cdn,https://status.bunny.net,statuspage,bunnycdn,allowed,disallowed,not individually reviewed
+dnsimple,DNSimple,upstream,dns,https://dnsimplestatus.com,other,,allowed,,not individually reviewed
+stripe,Stripe,upstream,payments,https://status.stripe.com,other,,allowed,,not individually reviewed
+paypal,PayPal,upstream,payments,https://www.paypal-status.com,other,,allowed,,not individually reviewed
+braintree,Braintree,upstream,payments,https://status.braintreepayments.com,other,,allowed,,not individually reviewed
+adyen,Adyen,upstream,payments,https://status.adyen.com,other,,allowed,,not individually reviewed
+square,Square,upstream,payments,https://www.issquareup.com,statuspage-compatible,01KA8HXZG84ZKV47J5B48Q10ZA,allowed,allowed,not individually reviewed
+plaid,Plaid,upstream,payments,https://status.plaid.com,statuspage-compatible,01KJ72XDYEXAHDV9SPTMB7YS2Y,allowed,allowed,not individually reviewed
+auth0,Auth0,upstream,auth,https://status.auth0.com,other,,allowed,,not individually reviewed
+okta,Okta,upstream,auth,https://status.okta.com,other,,allowed,,not individually reviewed
+clerk,Clerk,upstream,auth,https://status.clerk.com,statuspage-compatible,01JT6C46FMYD9THW380GCVV2XJ,allowed,allowed,not individually reviewed
+workos,WorkOS,upstream,auth,https://status.workos.com,statuspage,workos,allowed,disallowed,not individually reviewed
+twilio,Twilio,upstream,messaging,https://status.twilio.com,statuspage,twilio,allowed,disallowed,not individually reviewed
+mailgun,Mailgun,upstream,messaging,https://status.mailgun.com,statuspage,mailgun,allowed,disallowed,not individually reviewed
+postmark,Postmark,upstream,messaging,https://status.postmarkapp.com,other,,allowed,,not individually reviewed
+vonage,Vonage,upstream,messaging,https://vonageapi.statuspage.io,statuspage,vonageapi,allowed,disallowed,not individually reviewed
+pusher,Pusher,upstream,messaging,https://status.pusher.com,statuspage,pusher,allowed,disallowed,not individually reviewed
+datadog,Datadog,upstream,observability,https://status.datadoghq.com,other,,allowed,,not individually reviewed
+new-relic,New Relic,upstream,observability,https://status.newrelic.com,statuspage,newrelic,allowed,disallowed,not individually reviewed
+sentry,Sentry,upstream,observability,https://status.sentry.io,statuspage,getsentry,allowed,disallowed,not individually reviewed
+grafana-cloud,Grafana Cloud,upstream,observability,https://status.grafana.com,statuspage,grafanalabs,allowed,disallowed,not individually reviewed
+honeycomb,Honeycomb,upstream,observability,https://status.honeycomb.io,statuspage,honeycomb,allowed,disallowed,not individually reviewed
+github,GitHub,upstream,code-hosting,https://www.githubstatus.com,statuspage,github3,allowed,disallowed,not individually reviewed
+gitlab,GitLab,upstream,code-hosting,https://status.gitlab.com,status.io,,allowed,,not individually reviewed
+bitbucket,Bitbucket,upstream,code-hosting,https://bitbucket.status.atlassian.com,statuspage,bitbucket,allowed,disallowed,not individually reviewed
+npm,npm,upstream,packages,https://status.npmjs.org,statuspage,npmjs,allowed,disallowed,not individually reviewed
+python-infrastructure,Python Infrastructure,upstream,packages,https://status.python.org,statuspage,python,allowed,disallowed,not individually reviewed
+docker,Docker,upstream,packages,https://www.dockerstatus.com,statuspage-compatible,01K74XC4TMWXW51JZXNY729350,allowed,allowed,not individually reviewed
+rubygems,RubyGems,upstream,packages,https://status.rubygems.org,statuspage,rubygems,allowed,disallowed,not individually reviewed
+crates-io,crates.io,upstream,packages,https://status.crates.io,statuspage,rust,allowed,disallowed,not individually reviewed
+openai,OpenAI,upstream,ai,https://status.openai.com,statuspage-compatible,01JMDK9XYNY6RXSED6SDWW50WY,allowed,allowed,not individually reviewed
+anthropic,Anthropic,upstream,ai,https://status.claude.com,statuspage,anthropic,allowed,disallowed,not individually reviewed
+cohere,Cohere,upstream,ai,https://status.cohere.com,statuspage-compatible,01HEBDXXA856JY0M3E46GZHCH8,allowed,allowed,not individually reviewed
+hugging-face,Hugging Face,upstream,ai,https://status.huggingface.co,betterstack,,allowed,,not individually reviewed
+replicate,Replicate,upstream,ai,https://www.replicatestatus.com,other,,allowed,,not individually reviewed
+mongodb-cloud,MongoDB Cloud,upstream,database,https://status.mongodb.com,statuspage,mongodbcloud,allowed,disallowed,not individually reviewed
+snowflake,Snowflake,upstream,database,https://status.snowflake.com,statuspage,vpfhddobxgjoixptejvowwrzultkawdz,allowed,disallowed,not individually reviewed
+supabase,Supabase,upstream,database,https://status.supabase.com,statuspage-compatible,01KJZVWMNKKQM1MY9H5QWY34VG,allowed,allowed,not individually reviewed
+redis-cloud,Redis Cloud,upstream,database,https://status.redis.io,other,,allowed,,not individually reviewed
+circleci,CircleCI,downstream,ci,https://status.circleci.com,statuspage,circleci,allowed,disallowed,not individually reviewed
+travis-ci,Travis CI,downstream,ci,https://www.traviscistatus.com,statuspage,travisci,allowed,disallowed,not individually reviewed
+buildkite,Buildkite,downstream,ci,https://www.buildkitestatus.com,statuspage,buildkite,allowed,disallowed,not individually reviewed
+semaphore,Semaphore,downstream,ci,https://status.semaphoreci.com,statuspage,renderedtext,allowed,disallowed,not individually reviewed
+codecov,Codecov,downstream,ci,https://status.codecov.com,statuspage,codecov,allowed,disallowed,not individually reviewed
+coveralls,Coveralls,downstream,ci,https://status.coveralls.io,statuspage,coveralls,allowed,disallowed,not individually reviewed
+codacy,Codacy,downstream,ci,https://status.codacy.com,other,,allowed,,not individually reviewed
+snyk,Snyk,downstream,security,https://status.snyk.io,statuspage,snyk,allowed,disallowed,not individually reviewed
+sonarcloud,SonarCloud,downstream,ci,https://status.sonarcloud.io,other,,allowed,,not individually reviewed
+jfrog,JFrog,downstream,packages,https://status.jfrog.io,statuspage,artifactoryonline,allowed,disallowed,not individually reviewed
+cloudsmith,Cloudsmith,downstream,packages,https://status.cloudsmith.com,statuspage-compatible,01J2KJ89PWJFX8MEXDPWJCQ17T,allowed,allowed,not individually reviewed
+sonatype,Sonatype,downstream,packages,https://status.sonatype.com,statuspage,sonatype,allowed,disallowed,not individually reviewed
+launchdarkly,LaunchDarkly,downstream,dev-tools,https://status.launchdarkly.com,statuspage,launchdarkly,allowed,disallowed,not individually reviewed
+split,Split,downstream,dev-tools,https://status.split.io,other,,allowed,,not individually reviewed
+optimizely,Optimizely,downstream,analytics,https://status.optimizely.com,statuspage,optimizelyab,allowed,disallowed,not individually reviewed
+segment,Segment,downstream,analytics,https://status.segment.com,statuspage,segment,allowed,disallowed,not individually reviewed
+mixpanel,Mixpanel,downstream,analytics,https://status.mixpanel.com,statuspage,mixpanel-status,allowed,disallowed,not individually reviewed
+amplitude,Amplitude,downstream,analytics,https://status.amplitude.com,other,,allowed,,not individually reviewed
+heap,Heap,downstream,analytics,https://status.heap.io,statuspage,heap,allowed,disallowed,not individually reviewed
+fullstory,FullStory,downstream,analytics,https://status.fullstory.com,statuspage,fullstory,allowed,disallowed,not individually reviewed
+hotjar,Hotjar,downstream,analytics,https://status.hotjar.com,statuspage,hotjar,allowed,disallowed,not individually reviewed
+posthog,PostHog,downstream,analytics,https://status.posthog.com,incident.io,,allowed,,not individually reviewed
+rollbar,Rollbar,downstream,observability,https://status.rollbar.com,statuspage-compatible,01J8TKJKMDM5SN3E52E3BQ1FRA,allowed,allowed,not individually reviewed
+bugsnag,Bugsnag,downstream,observability,https://status.bugsnag.com,statuspage,bugsnag,allowed,disallowed,not individually reviewed
+raygun,Raygun,downstream,observability,https://status.raygun.com,other,,allowed,,not individually reviewed
+papertrail,Papertrail,downstream,observability,https://www.papertrailstatus.com,statuspage-compatible,0n5jhb30j32t,allowed,allowed,not individually reviewed
+loggly,Loggly,downstream,observability,https://status.loggly.com,statuspage,loggly,allowed,disallowed,not individually reviewed
+logz-io,Logz.io,downstream,observability,https://status.logz.io,statuspage,logzio,allowed,disallowed,not individually reviewed
+sumo-logic,Sumo Logic,downstream,observability,https://status.sumologic.com,statuspage,sumostatuspage,allowed,disallowed,not individually reviewed
+elastic-cloud,Elastic Cloud,downstream,observability,https://status.elastic.co,statuspage,found,allowed,disallowed,not individually reviewed
+splunk-observability,Splunk Observability,downstream,observability,https://status.signalfx.com,other,,allowed,,not individually reviewed
+pagerduty,PagerDuty,downstream,ops,https://status.pagerduty.com,other,,allowed,,not individually reviewed
+opsgenie,Opsgenie,downstream,ops,https://opsgenie.status.atlassian.com,statuspage,opsgenie,allowed,disallowed,not individually reviewed
+incident-io,incident.io,downstream,ops,https://status.incident.io,statuspage-compatible,01HEJCK9PNPA0K8TNAZZ1DWN06,allowed,allowed,not individually reviewed
+better-stack,Better Stack,downstream,ops,https://status.betterstack.com,betterstack,,allowed,,not individually reviewed
+pingdom,Pingdom,downstream,monitoring,https://status.pingdom.com,other,,allowed,,not individually reviewed
+uptimerobot,UptimeRobot,downstream,monitoring,https://status.uptimerobot.com,other,,allowed,,not individually reviewed
+statuscake,StatusCake,downstream,monitoring,https://status.statuscake.com,statuspage,scstatus,allowed,disallowed,not individually reviewed
+checkly,Checkly,downstream,monitoring,https://status.checklyhq.com,other,,allowed,,not individually reviewed
+browserstack,BrowserStack,downstream,testing,https://status.browserstack.com,statuspage,browserstack6,allowed,disallowed,not individually reviewed
+sauce-labs,Sauce Labs,downstream,testing,https://status.saucelabs.com,statuspage,sauce,allowed,disallowed,not individually reviewed
+lambdatest,LambdaTest,downstream,testing,https://status.lambdatest.com,other,,allowed,,not individually reviewed
+cypress-cloud,Cypress Cloud,downstream,testing,https://www.cypressstatus.com,statuspage,cypress,allowed,disallowed,not individually reviewed
+percy,Percy,downstream,testing,https://status.percy.io,statuspage,percy,allowed,disallowed,not individually reviewed
+postman,Postman,downstream,dev-tools,https://status.postman.com,statuspage,postman,allowed,disallowed,not individually reviewed
+smartbear,SmartBear,downstream,dev-tools,https://status.smartbear.com,other,,allowed,,not individually reviewed
+apigee,Apigee,downstream,dev-tools,https://status.apigee.com,statuspage,apigee,allowed,disallowed,not individually reviewed
+kong,Kong,downstream,dev-tools,https://status.konghq.com,statuspage,kong,allowed,disallowed,not individually reviewed
+hashicorp,HashiCorp,downstream,infra,https://status.hashicorp.com,statuspage-compatible,01K7FBWXHZPP52EWA3EGJ2SNVA,allowed,allowed,not individually reviewed
+pulumi,Pulumi,downstream,infra,https://status.pulumi.com,statuspage,pulumi,allowed,disallowed,not individually reviewed
+spacelift,Spacelift,downstream,infra,https://spacelift.statuspage.io,statuspage,spacelift,allowed,disallowed,not individually reviewed
+env0,Env0,downstream,infra,https://status.env0.com,instatus,,allowed,,not individually reviewed
+platform-sh,Platform.sh,downstream,hosting,https://status.platform.sh,other,,allowed,,not individually reviewed
+pantheon,Pantheon,downstream,hosting,https://status.pantheon.io,statuspage,pantheon,allowed,disallowed,not individually reviewed
+acquia,Acquia,downstream,hosting,https://status.acquia.com,statuspage,acquia,allowed,disallowed,not individually reviewed
+wp-engine,WP Engine,downstream,hosting,https://wpenginestatus.com,other,,allowed,,not individually reviewed
+kinsta,Kinsta,downstream,hosting,https://status.kinsta.com,statuspage,kinsta,allowed,disallowed,not individually reviewed
+engine-yard,Engine Yard,downstream,hosting,https://status.engineyard.com,statuspage,engineyard,allowed,disallowed,not individually reviewed
+railway,Railway,downstream,hosting,https://status.railway.com,other,,allowed,,not individually reviewed
+northflank,Northflank,downstream,hosting,https://status.northflank.com,instatus,,allowed,,not individually reviewed
+scalingo,Scalingo,downstream,hosting,https://scalingostatus.com,other,,allowed,,not individually reviewed
+scaleway,Scaleway,downstream,hosting,https://status.scaleway.com,statuspage,scaleway,allowed,disallowed,not individually reviewed
+ovhcloud,OVHcloud,downstream,hosting,https://public-cloud.status-ovhcloud.com,statuspage,publiccloudstatusovhcloud,allowed,disallowed,not individually reviewed
+hetzner,Hetzner,downstream,hosting,https://status.hetzner.com,other,,allowed,,not individually reviewed
+upcloud,UpCloud,downstream,hosting,https://status.upcloud.com,statuspage,upcloud,allowed,disallowed,not individually reviewed
+equinix-metal,Equinix Metal,downstream,hosting,https://status.equinixmetal.com,statuspage,equinixmetal,allowed,disallowed,not individually reviewed
+packagist,Packagist,downstream,packages,https://status.packagist.com,other,,allowed,,not individually reviewed
+gitpod,Gitpod,downstream,dev-tools,https://onastatus.com,statuspage-compatible,01K3621SAK1464F2CYQAKAEE10,allowed,allowed,not individually reviewed
+replit,Replit,downstream,dev-tools,https://status.replit.com,statuspage-compatible,c0e43449-112f-4c8d-8a00-3dac671ec84c,allowed,allowed,not individually reviewed
+codesandbox,CodeSandbox,downstream,dev-tools,https://status.codesandbox.io,betterstack,,allowed,,not individually reviewed
+stackblitz,StackBlitz,downstream,dev-tools,https://status.stackblitz.com,other,,allowed,,not individually reviewed
+jetbrains,JetBrains,downstream,dev-tools,https://status.jetbrains.com,other,,allowed,,not individually reviewed
+sourcegraph,Sourcegraph,downstream,dev-tools,https://sourcegraphstatus.com,statuspage-compatible,01KB4SKC5SJPTK4PQT4K63Z937,allowed,allowed,not individually reviewed
+jira-software,Jira Software,downstream,collaboration,https://jira-software.status.atlassian.com,statuspage,jira-software,allowed,disallowed,not individually reviewed
+confluence,Confluence,downstream,collaboration,https://confluence.status.atlassian.com,statuspage,confluence,allowed,disallowed,not individually reviewed
+trello,Trello,downstream,collaboration,https://trello.status.atlassian.com,statuspage,trello,allowed,disallowed,not individually reviewed
+atlassian-developer,Atlassian Developer,downstream,dev-tools,https://developer.status.atlassian.com,statuspage,amkt,allowed,disallowed,not individually reviewed
+linear,Linear,downstream,collaboration,https://linearstatus.com,statuspage-compatible,01GYJ3SH6BPHBR7V0GQAW4GTM0,allowed,allowed,not individually reviewed
+asana,Asana,downstream,collaboration,https://status.asana.com,statuspage,asana,allowed,disallowed,not individually reviewed
+monday-com,monday.com,downstream,collaboration,https://status.monday.com,statuspage,mondaycom,allowed,disallowed,not individually reviewed
+clickup,ClickUp,downstream,collaboration,https://status.clickup.com,statuspage-compatible,01KXQVHWG3P57BZKDV53CHWPXC,allowed,allowed,not individually reviewed
+notion,Notion,downstream,collaboration,https://status.notion.so,incident.io,,allowed,,not individually reviewed
+coda,Coda,downstream,collaboration,https://status.coda.io,statuspage,coda,allowed,disallowed,not individually reviewed
+airtable,Airtable,downstream,collaboration,https://status.airtable.com,statuspage,airtableinternal,allowed,disallowed,not individually reviewed
+wrike,Wrike,downstream,collaboration,https://status.wrike.com,other,,allowed,,not individually reviewed
+smartsheet,Smartsheet,downstream,collaboration,https://status.smartsheet.com,statuspage,test103,allowed,disallowed,not individually reviewed
+shortcut,Shortcut,downstream,collaboration,https://status.shortcut.com,statuspage,shortcut,allowed,disallowed,not individually reviewed
+miro,Miro,downstream,collaboration,https://status.miro.com,statuspage-compatible,01JGBY6SXZ5B7XAV0K4CFM96F0,allowed,allowed,not individually reviewed
+mural,Mural,downstream,collaboration,https://status.mural.co,statuspage,mural,allowed,disallowed,not individually reviewed
+lucid,Lucid,downstream,collaboration,https://status.lucid.co,statuspage,lucidsoftware,allowed,disallowed,not individually reviewed
+figma,Figma,downstream,design,https://status.figma.com,statuspage,figma,allowed,disallowed,not individually reviewed
+canva,Canva,downstream,design,https://www.canvastatus.com,statuspage,canva,allowed,disallowed,not individually reviewed
+webflow,Webflow,downstream,web,https://status.webflow.com,statuspage,webflow,allowed,disallowed,not individually reviewed
+squarespace,Squarespace,downstream,web,https://status.squarespace.com,statuspage,squarespace,allowed,disallowed,not individually reviewed
+wix,Wix,downstream,web,https://status.wix.com,statuspage,externalsp1,allowed,disallowed,not individually reviewed
+shopify,Shopify,downstream,commerce,https://www.shopifystatus.com,statuspage,shopify,allowed,disallowed,not individually reviewed
+bigcommerce,BigCommerce,downstream,commerce,https://status.bigcommerce.com,statuspage,bigcommerce,allowed,disallowed,not individually reviewed
+chargebee,Chargebee,downstream,billing,https://status.chargebee.com,statuspage,chargebee,allowed,disallowed,not individually reviewed
+recurly,Recurly,downstream,billing,https://status.recurly.com,statuspage-compatible,01KHY9JHFMQYN9KK21NWN7NBMW,allowed,allowed,not individually reviewed
+zuora,Zuora,downstream,billing,https://trust.zuora.com,statuspage,zuora,allowed,disallowed,not individually reviewed
+paddle,Paddle,downstream,billing,https://paddlestatus.com,statuspage-compatible,01K33AAG63VDSYC4PWDAKA31Z5,allowed,allowed,not individually reviewed
+lemon-squeezy,Lemon Squeezy,downstream,billing,https://status.lemonsqueezy.com,other,,allowed,,not individually reviewed
+gumroad,Gumroad,downstream,commerce,https://status.gumroad.com,other,,allowed,,not individually reviewed
+xero,Xero,downstream,finance,https://status.xero.com,statuspage,xero-platform,allowed,disallowed,not individually reviewed
+quickbooks,QuickBooks,downstream,finance,https://status.quickbooks.intuit.com,statuspage,quickbooks,allowed,disallowed,not individually reviewed
+brex,Brex,downstream,finance,https://status.brex.com,statuspage,brexstatus,allowed,disallowed,not individually reviewed
+mercury,Mercury,downstream,finance,https://status.mercury.com,statuspage-compatible,01KY0BM0EDZQQK0BXQ6XWYAX8A,allowed,allowed,not individually reviewed
+wise,Wise,downstream,finance,https://status.wise.com,statuspage,wise-public,allowed,disallowed,not individually reviewed
+gocardless,GoCardless,downstream,payments,https://www.gocardless-status.com,statuspage-compatible,01GW7E7MAFRTYANC2FNCND6QGB,allowed,allowed,not individually reviewed
+razorpay,Razorpay,downstream,payments,https://status.razorpay.com,other,,allowed,,not individually reviewed
+mollie,Mollie,downstream,payments,https://status.mollie.com,instatus,,allowed,,not individually reviewed
+coinbase,Coinbase,downstream,finance,https://status.coinbase.com,statuspage,coinbase,allowed,disallowed,not individually reviewed
+kraken,Kraken,downstream,finance,https://status.kraken.com,statuspage,krakenfx,allowed,disallowed,not individually reviewed
+gemini-exchange,Gemini Exchange,downstream,finance,https://status.gemini.com,statuspage,gemini,allowed,disallowed,not individually reviewed
+zoom,Zoom,downstream,communication,https://status.zoom.us,statuspage,zoom,allowed,disallowed,not individually reviewed
+slack,Slack,downstream,communication,https://slack-status.com,other,,allowed,,not individually reviewed
+discord,Discord,downstream,communication,https://discordstatus.com,statuspage,discord,allowed,disallowed,not individually reviewed
+intercom,Intercom,downstream,support,https://www.intercomstatus.com,incident.io,,allowed,,not individually reviewed
+zendesk,Zendesk,downstream,support,https://status.zendesk.com,other,,allowed,,not individually reviewed
+freshworks,Freshworks,downstream,support,https://status.freshworks.com,other,,allowed,,not individually reviewed
+help-scout,Help Scout,downstream,support,https://status.helpscout.com,statuspage,helpscout,allowed,disallowed,not individually reviewed
+front,Front,downstream,support,https://www.frontstatus.com,statuspage,front,allowed,disallowed,not individually reviewed
+kustomer,Kustomer,downstream,support,https://status.kustomer.com,statuspage,kustomer,allowed,disallowed,not individually reviewed
+gorgias,Gorgias,downstream,support,https://status.gorgias.com,statuspage,gorgias,allowed,disallowed,not individually reviewed
+crisp,Crisp,downstream,support,https://status.crisp.chat,other,,allowed,,not individually reviewed
+hubspot,HubSpot,downstream,marketing,https://status.hubspot.com,statuspage,hubspot,allowed,disallowed,not individually reviewed
+mailchimp,Mailchimp,downstream,marketing,https://status.mailchimp.com,other,,allowed,,not individually reviewed
+klaviyo,Klaviyo,downstream,marketing,https://status.klaviyo.com,statuspage,klaviyo,allowed,disallowed,not individually reviewed
+braze,Braze,downstream,marketing,https://braze.statuspage.io,statuspage,braze,allowed,disallowed,not individually reviewed
+iterable,Iterable,downstream,marketing,https://status.iterable.com,statuspage,iterable,allowed,disallowed,not individually reviewed
+customer-io,Customer.io,downstream,marketing,https://status.customer.io,other,,allowed,,not individually reviewed
+activecampaign,ActiveCampaign,downstream,marketing,https://status.activecampaign.com,statuspage,activecampaign,allowed,disallowed,not individually reviewed
+constant-contact,Constant Contact,downstream,marketing,https://status.constantcontact.com,statuspage,constantcontact,allowed,disallowed,not individually reviewed
+sparkpost,SparkPost,downstream,messaging,https://status.sparkpost.com,statuspage,lbamdvi0wo,allowed,disallowed,not individually reviewed
+mailjet,Mailjet,downstream,messaging,https://status.mailjet.com,statuspage,mailjet,allowed,disallowed,not individually reviewed
+brevo,Brevo,downstream,messaging,https://status.brevo.com,statuspage-compatible,01JEBHZVNDDH7MEEFN2K4T8DE8,allowed,allowed,not individually reviewed
+resend,Resend,downstream,messaging,https://resend-status.com,statuspage-compatible,01JAVQMNY0DQSV4WA26TFYAMWG,allowed,allowed,not individually reviewed
+plivo,Plivo,downstream,messaging,https://status.plivo.com,statuspage,plivo,allowed,disallowed,not individually reviewed
+bird,Bird,downstream,messaging,https://status.bird.com,statuspage,messagebird,allowed,disallowed,not individually reviewed
+telnyx,Telnyx,downstream,messaging,https://status.telnyx.com,statuspage-compatible,01KPRP4VXQG1BSRN7S80HCZDDK,allowed,allowed,not individually reviewed
+sinch,Sinch,downstream,messaging,https://status.sinch.com,statuspage,sinch,allowed,disallowed,not individually reviewed
+bandwidth,Bandwidth,downstream,messaging,https://status.bandwidth.com,statuspage,bandwidth,allowed,disallowed,not individually reviewed
+onesignal,OneSignal,downstream,messaging,https://status.onesignal.com,statuspage-compatible,01JERCDMEKASC8FJDCK4GR9RYD,allowed,allowed,not individually reviewed
+ably,Ably,downstream,messaging,https://status.ably.com,statuspage,ably-realtime,allowed,disallowed,not individually reviewed
+pubnub,PubNub,downstream,messaging,https://status.pubnub.com,statuspage,pubnub,allowed,disallowed,not individually reviewed
+stream,Stream,downstream,messaging,https://status.getstream.io,statuspage,getstreamio,allowed,disallowed,not individually reviewed
+sendbird,Sendbird,downstream,messaging,https://status.sendbird.com,other,,allowed,,not individually reviewed
+agora,Agora,downstream,communication,https://status.agora.io,other,,allowed,,not individually reviewed
+daily,Daily,downstream,communication,https://status.daily.co,statuspage,daily1,allowed,disallowed,not individually reviewed
+mux,Mux,downstream,media,https://status.mux.com,statuspage,mux,allowed,disallowed,not individually reviewed
+cloudinary,Cloudinary,downstream,media,https://status.cloudinary.com,statuspage,cloudinary,allowed,disallowed,not individually reviewed
+imgix,imgix,downstream,media,https://status.imgix.com,statuspage,imgix,allowed,disallowed,not individually reviewed
+vimeo,Vimeo,downstream,media,https://www.vimeostatus.com,statuspage,vimeo,allowed,disallowed,not individually reviewed
+wistia,Wistia,downstream,media,https://status.wistia.com,instatus,,allowed,,not individually reviewed
+loom,Loom,downstream,media,https://loom.status.atlassian.com,statuspage,loom1,allowed,disallowed,not individually reviewed
+contentful,Contentful,downstream,cms,https://www.contentfulstatus.com,statuspage,contentful,allowed,disallowed,not individually reviewed
+sanity,Sanity,downstream,cms,https://www.sanity-status.com,statuspage,sanity,allowed,disallowed,not individually reviewed
+storyblok,Storyblok,downstream,cms,https://status.storyblok.com,other,,allowed,,not individually reviewed
+prismic,Prismic,downstream,cms,https://status.prismic.io,statuspage-compatible,01JKAHZTBWPGKQX5WNNPM7NN8K,allowed,allowed,not individually reviewed
+datocms,DatoCMS,downstream,cms,https://status.datocms.com,other,,allowed,,not individually reviewed
+ghost,Ghost,downstream,cms,https://status.ghost.org,incident.io,,allowed,,not individually reviewed
+algolia,Algolia,downstream,search,https://status.algolia.com,other,,allowed,,not individually reviewed
+planetscale,PlanetScale,downstream,database,https://www.planetscalestatus.com,statuspage-compatible,01GX91T1T0RXR54F1EKBQMAYCJ,allowed,allowed,not individually reviewed
+neon,Neon,downstream,database,https://neonstatus.com,status.io,,allowed,,not individually reviewed
+cockroachdb-cloud,CockroachDB Cloud,downstream,database,https://status.cockroachlabs.cloud,statuspage,cockroachcloud,allowed,disallowed,not individually reviewed
+influxdata,InfluxData,downstream,database,https://status.influxdata.com,statuspage,influxdata,allowed,disallowed,not individually reviewed
+aiven,Aiven,downstream,database,https://status.aiven.io,statuspage-compatible,01H0FX8N7BG3M9PMMX0J0HENJF,allowed,allowed,not individually reviewed
+upstash,Upstash,downstream,database,https://status.upstash.com,statuspage,upstash,allowed,disallowed,not individually reviewed
+singlestore,SingleStore,downstream,database,https://status.singlestore.com,status.io,,allowed,,not individually reviewed
+clickhouse-cloud,ClickHouse Cloud,downstream,database,https://status.clickhouse.com,statuspage-compatible,01JD9Q47R0YMJG0KN649W7XAZM,allowed,allowed,not individually reviewed
+confluent,Confluent,downstream,data,https://status.confluent.cloud,statuspage,confluentcloud,allowed,disallowed,not individually reviewed
+databricks,Databricks,downstream,data,https://status.databricks.com,status.io,,allowed,,not individually reviewed
+dbt-cloud,dbt Cloud,downstream,data,https://status.getdbt.com,statuspage-compatible,01JBH53RGT63T7EM45RY826C4H,allowed,allowed,not individually reviewed
+fivetran,Fivetran,downstream,data,https://status.fivetran.com,other,,allowed,,not individually reviewed
+stitch,Stitch,downstream,data,https://status.stitchdata.com,statuspage,stitch1,allowed,disallowed,not individually reviewed
+airbyte,Airbyte,downstream,data,https://status.airbyte.com,instatus,,allowed,,not individually reviewed
+census,Census,downstream,data,https://status.getcensus.com,statuspage,census1,allowed,disallowed,not individually reviewed
+metabase-cloud,Metabase Cloud,downstream,data,https://status.metabase.com,statuspage,metabase,allowed,disallowed,not individually reviewed
+hex,Hex,downstream,data,https://status.hex.tech,statuspage,hex,allowed,disallowed,not individually reviewed
+sigma,Sigma,downstream,data,https://status.sigmacomputing.com,statuspage,sigmacomputing,allowed,disallowed,not individually reviewed
+astronomer,Astronomer,downstream,data,https://status.astronomer.io,statuspage-compatible,01KN858NJKF1NW5FX72VHGX8D1,allowed,allowed,not individually reviewed
+temporal-cloud,Temporal Cloud,downstream,dev-tools,https://status.temporal.io,statuspage,temporal,allowed,disallowed,not individually reviewed
+zapier,Zapier,downstream,automation,https://status.zapier.com,statuspage-compatible,01K4DRAZJMMN9K6YR42JWHSWXD,allowed,allowed,not individually reviewed
+make,Make,downstream,automation,https://status.make.com,statuspage,make1,allowed,disallowed,not individually reviewed
+workato,Workato,downstream,automation,https://status.workato.com,statuspage,workato1,allowed,disallowed,not individually reviewed
+tray,Tray,downstream,automation,https://status.tray.io,statuspage,tray,allowed,disallowed,not individually reviewed
+n8n-cloud,n8n Cloud,downstream,automation,https://status.n8n.cloud,other,,allowed,,not individually reviewed
+retool,Retool,downstream,dev-tools,https://status.retool.com,statuspage,retool,allowed,disallowed,not individually reviewed
+bubble,Bubble,downstream,dev-tools,https://status.bubble.io,statuspage-compatible,01JSHNX6A5WJ5EF11JM1S92ZRQ,allowed,allowed,not individually reviewed
+typeform,Typeform,downstream,forms,https://status.typeform.com,statuspage,typeform,allowed,disallowed,not individually reviewed
+surveymonkey,SurveyMonkey,downstream,forms,https://status.surveymonkey.com,statuspage,surveymonkey,allowed,disallowed,not individually reviewed
+jotform,Jotform,downstream,forms,https://status.jotform.com,statuspage,jotform,allowed,disallowed,not individually reviewed
+calendly,Calendly,downstream,productivity,https://calendlystatus.com,statuspage-compatible,01KP8VNZ4875P13EBFGV3KNJFV,allowed,allowed,not individually reviewed
+dropbox,Dropbox,downstream,storage,https://status.dropbox.com,statuspage,dropboxpublic,allowed,disallowed,not individually reviewed
+box,Box,downstream,storage,https://status.box.com,statuspage,box,allowed,disallowed,not individually reviewed
+backblaze,Backblaze,downstream,storage,https://status.backblaze.com,other,,allowed,,not individually reviewed
+wasabi,Wasabi,downstream,storage,https://status.wasabi.com,statuspage,wasabitech,allowed,disallowed,not individually reviewed
+egnyte,Egnyte,downstream,storage,https://status.egnyte.com,statuspage,egnytestatus,allowed,disallowed,not individually reviewed
+docusign,DocuSign,downstream,productivity,https://status.docusign.com,other,,allowed,,not individually reviewed
+pandadoc,PandaDoc,downstream,productivity,https://status.pandadoc.com,statuspage,pandadoc,allowed,disallowed,not individually reviewed
+1password,1Password,downstream,security,https://status.1password.com,statuspage,1password,allowed,disallowed,not individually reviewed
+lastpass,LastPass,downstream,security,https://status.lastpass.com,statuspage-compatible,7704a9bd-d21d-411f-a2d6-045e671455a5,allowed,allowed,not individually reviewed
+bitwarden,Bitwarden,downstream,security,https://status.bitwarden.com,other,,allowed,,not individually reviewed
+duo,Duo,downstream,security,https://status.duo.com,statuspage,duosecurity,allowed,disallowed,not individually reviewed
+jumpcloud,JumpCloud,downstream,security,https://status.jumpcloud.com,statuspage,jumpcloud,allowed,disallowed,not individually reviewed
+stytch,Stytch,downstream,security,https://status.stytch.com,instatus,,allowed,,not individually reviewed
+fusionauth,FusionAuth,downstream,security,https://status.fusionauth.io,statuspage,fusionauth,allowed,disallowed,not individually reviewed
+vanta,Vanta,downstream,security,https://status.vanta.com,statuspage,vanta,allowed,disallowed,not individually reviewed
+drata,Drata,downstream,security,https://status.drata.com,statuspage,drata,allowed,disallowed,not individually reviewed
+tailscale,Tailscale,downstream,network,https://status.tailscale.com,statuspage-compatible,01JVZBX1ZXHYQ4Z6ATG7AQDZ6N,allowed,allowed,not individually reviewed
+zscaler,Zscaler,downstream,network,https://trust.zscaler.com,other,,allowed,,not individually reviewed
+ngrok,ngrok,downstream,network,https://status.ngrok.com,statuspage,ngrok,allowed,disallowed,not individually reviewed
+twingate,Twingate,downstream,network,https://status.twingate.com,statuspage,twingate,allowed,disallowed,not individually reviewed
+gusto,Gusto,downstream,hr,https://status.gusto.com,statuspage,gusto,allowed,disallowed,not individually reviewed
+rippling,Rippling,downstream,hr,https://status.rippling.com,statuspage,rippling2,allowed,disallowed,not individually reviewed
+bamboohr,BambooHR,downstream,hr,https://status.bamboohr.com,status.io,,allowed,,not individually reviewed
+greenhouse,Greenhouse,downstream,hr,https://status.greenhouse.io,statuspage,greenhouse,allowed,disallowed,not individually reviewed
+lever,Lever,downstream,hr,https://status.lever.co,statuspage,lever,allowed,disallowed,not individually reviewed
+deel,Deel,downstream,hr,https://status.deel.com,other,,allowed,,not individually reviewed
+lattice,Lattice,downstream,hr,https://status.lattice.com,statuspage,lattice,allowed,disallowed,not individually reviewed
+pipedrive,Pipedrive,downstream,sales,https://status.pipedrive.com,other,,allowed,,not individually reviewed
+close,Close,downstream,sales,https://status.close.com,statuspage,close,allowed,disallowed,not individually reviewed
+outreach,Outreach,downstream,sales,https://status.outreach.io,other,,allowed,,not individually reviewed
+salesloft,Salesloft,downstream,sales,https://status.salesloft.com,statuspage-compatible,01M240VGX3E20Q9BK7DR2NWE7Y,allowed,allowed,not individually reviewed
+gong,Gong,downstream,sales,https://status.gong.io,statuspage-compatible,01K0RPD4TCKDRCN1E0ZBG9SYGG,allowed,allowed,not individually reviewed
+reddit,Reddit,downstream,consumer,https://www.redditstatus.com,statuspage,reddit,allowed,disallowed,not individually reviewed
+medium,Medium,downstream,consumer,https://medium.statuspage.io,statuspage,medium,allowed,disallowed,not individually reviewed
+patreon,Patreon,downstream,consumer,https://status.patreon.com,statuspage,patreon,allowed,disallowed,not individually reviewed
+twitch,Twitch,downstream,consumer,https://status.twitch.com,statuspage,twitch4,allowed,disallowed,not individually reviewed
+unity,Unity,downstream,dev-tools,https://status.unity.com,other,,allowed,,not individually reviewed
+duolingo,Duolingo,downstream,consumer,https://duolingo.statuspage.io,statuspage,duolingo,allowed,disallowed,not individually reviewed
+instructure-canvas,Instructure Canvas,downstream,education,https://status.instructure.com,statuspage,instructure1,allowed,disallowed,not individually reviewed
+coursera,Coursera,downstream,education,https://status.coursera.org,statuspage,coursera,allowed,disallowed,not individually reviewed
+teachable,Teachable,downstream,education,https://status.teachable.com,other,,allowed,,not individually reviewed
+thinkific,Thinkific,downstream,education,https://status.thinkific.com,statuspage,thinkificlabs,allowed,disallowed,not individually reviewed
+eventbrite,Eventbrite,downstream,consumer,https://www.eventbritestatus.com,other,,allowed,,not individually reviewed
+deepgram,Deepgram,downstream,ai,https://status.deepgram.com,statuspage,deepgram,allowed,disallowed,not individually reviewed
+assemblyai,AssemblyAI,downstream,ai,https://status.assemblyai.com,statuspage,aai,allowed,disallowed,not individually reviewed
+elevenlabs,ElevenLabs,downstream,ai,https://status.elevenlabs.io,statuspage-compatible,01M52F9K83Y2RK5C9GK98EBYHB,allowed,allowed,not individually reviewed
+pinecone,Pinecone,downstream,ai,https://status.pinecone.io,statuspage,pinecone,allowed,disallowed,not individually reviewed
+cursor,Cursor,downstream,ai,https://status.cursor.com,other,,allowed,,not individually reviewed
+perplexity,Perplexity,downstream,ai,https://status.perplexity.com,statuspage-compatible,01KZSFD3VPNK8C7QRFH0GAZ4H2,allowed,allowed,not individually reviewed
+groq,Groq,downstream,ai,https://groqstatus.com,statuspage-compatible,01K053E2FA7DSQPVGWM7A75WHX,allowed,allowed,not individually reviewed
+mistral-ai,Mistral AI,downstream,ai,https://status.mistral.ai,statuspage-compatible,ae27f3c4-86a4-4290-a053-87252545d7f9,allowed,allowed,not individually reviewed
+together-ai,Together AI,downstream,ai,https://status.together.ai,betterstack,,allowed,,not individually reviewed
+modal,Modal,downstream,ai,https://status.modal.com,betterstack,,allowed,,not individually reviewed
+runpod,RunPod,downstream,ai,https://uptime.runpod.io,betterstack,,allowed,,not individually reviewed
+lambda,Lambda,downstream,ai,https://status.lambda.com,statuspage-compatible,01J450868FGGA564RC27Y7G43S,allowed,allowed,not individually reviewed
+coreweave,CoreWeave,downstream,ai,https://status.coreweave.com,status.io,,allowed,,not individually reviewed
+aptible,Aptible,downstream,infra,https://status.aptible.com,statuspage,aptible,allowed,disallowed,not individually reviewed
+qovery,Qovery,downstream,infra,https://status.qovery.com,instatus,,allowed,,not individually reviewed
+cloud-66,Cloud 66,downstream,infra,https://status.cloud66.com,statuspage,cloud66,allowed,disallowed,not individually reviewed
+codefresh,Codefresh,downstream,infra,https://status.codefresh.io,statuspage,codefresh-status,allowed,disallowed,not individually reviewed
+harness,Harness,downstream,infra,https://status.harness.io,statuspage,harness,allowed,disallowed,not individually reviewed
+octopus-deploy,Octopus Deploy,downstream,infra,https://status.octopus.com,statuspage,octopusdeploystatus,allowed,disallowed,not individually reviewed
+appveyor,AppVeyor,downstream,infra,https://appveyor.statuspage.io,other,,allowed,,not individually reviewed
+bitrise,Bitrise,downstream,infra,https://status.bitrise.io,statuspage,bitrise,allowed,disallowed,not individually reviewed
+codemagic,Codemagic,downstream,infra,https://status.codemagic.io,instatus,,allowed,,not individually reviewed
+expo,Expo,downstream,infra,https://status.expo.dev,statuspage,expo,allowed,disallowed,not individually reviewed
+depot,Depot,downstream,infra,https://status.depot.dev,statuspage-compatible,01JXZSAVGV0QW4BJ28K2KZCBW2,allowed,allowed,not individually reviewed
+doppler,Doppler,downstream,infra,https://www.dopplerstatus.com,statuspage,dopplerhq,allowed,disallowed,not individually reviewed
+infisical,Infisical,downstream,infra,https://status.infisical.com,statuspage-compatible,01JEHSSSWR3WJ9CF9Y57JPQAKY,allowed,allowed,not individually reviewed
+akeyless,Akeyless,downstream,infra,https://status.akeyless.io,statuspage,akeyless,allowed,disallowed,not individually reviewed
+teleport,Teleport,downstream,infra,https://status.teleport.sh,statuspage,teleportcloud,allowed,disallowed,not individually reviewed
+keycdn,KeyCDN,downstream,infra,https://status.keycdn.com,other,,allowed,,not individually reviewed
+gcore,Gcore,downstream,infra,https://status.gcore.com,instatus,,allowed,,not individually reviewed
+imperva,Imperva,downstream,infra,https://status.imperva.com,statuspage,incapsula,allowed,disallowed,not individually reviewed
+sucuri,Sucuri,downstream,infra,https://status.sucuri.net,statuspage,sucuriinc,allowed,disallowed,not individually reviewed
+cloudns,ClouDNS,downstream,infra,https://status.cloudns.net,other,,allowed,,not individually reviewed
+gandi,Gandi,downstream,infra,https://status.gandi.net,statuspage,gandi,allowed,disallowed,not individually reviewed
+name-com,Name.com,downstream,infra,https://status.name.com,statuspage,namecom,allowed,disallowed,not individually reviewed
+dreamhost,DreamHost,downstream,infra,https://www.dreamhoststatus.com,status.io,,allowed,,not individually reviewed
+liquid-web,Liquid Web,downstream,infra,https://status.liquidweb.com,statuspage,liquidwebdedicated,allowed,disallowed,not individually reviewed
+flywheel,Flywheel,downstream,infra,https://status.getflywheel.com,other,,allowed,,not individually reviewed
+cloudways,Cloudways,downstream,infra,https://status.cloudways.com,statuspage,cloudwaysltd,allowed,disallowed,not individually reviewed
+exoscale,Exoscale,downstream,infra,https://exoscalestatus.com,other,,allowed,,not individually reviewed
+civo,Civo,downstream,infra,https://status.civo.com,other,,allowed,,not individually reviewed
+fastmail,Fastmail,downstream,infra,https://fastmailstatus.com,instatus,,allowed,,not individually reviewed
+paperspace,Paperspace,downstream,infra,https://status.paperspace.com,statuspage,paperspace,allowed,disallowed,not individually reviewed
+readme,ReadMe,downstream,dev-tools,https://www.readmestatus.com,statuspage,readme,allowed,disallowed,not individually reviewed
+gitbook,GitBook,downstream,dev-tools,https://www.gitbookstatus.com,statuspage-compatible,01JR7NN9ZBT861HXDGR6REYW1H,allowed,allowed,not individually reviewed
+mintlify,Mintlify,downstream,dev-tools,https://status.mintlify.com,statuspage-compatible,01H0NHTPEG8Q5CSR4150ZXQ3GD,allowed,allowed,not individually reviewed
+read-the-docs,Read the Docs,downstream,dev-tools,https://status.readthedocs.io,other,,allowed,,not individually reviewed
+raycast,Raycast,downstream,dev-tools,https://status.raycast.com,betterstack,,allowed,,not individually reviewed
+browserless,Browserless,downstream,dev-tools,https://status.browserless.io,other,,allowed,,not individually reviewed
+scrapingbee,ScrapingBee,downstream,dev-tools,https://status.scrapingbee.com,statuspage-compatible,01KZBF9AB9R87EWKQVT0VHJRY9,allowed,allowed,not individually reviewed
+apify,Apify,downstream,dev-tools,https://status.apify.com,statuspage,apify,allowed,disallowed,not individually reviewed
+mapbox,Mapbox,downstream,dev-tools,https://status.mapbox.com,statuspage,mapbox,allowed,disallowed,not individually reviewed
+maptiler,MapTiler,downstream,dev-tools,https://status.maptiler.com,other,,allowed,,not individually reviewed
+radar,Radar,downstream,dev-tools,https://status.radar.com,statuspage,radar,allowed,disallowed,not individually reviewed
+opencage,OpenCage,downstream,dev-tools,https://status.opencagedata.com,instatus,,allowed,,not individually reviewed
+smarty,Smarty,downstream,dev-tools,https://status.smarty.com,statuspage,smarty,allowed,disallowed,not individually reviewed
+filestack,Filestack,downstream,dev-tools,https://status.filestack.com,statuspage,filestack,allowed,disallowed,not individually reviewed
+uploadcare,Uploadcare,downstream,dev-tools,https://status.uploadcare.com,statuspage,uploadcare,allowed,disallowed,not individually reviewed
+api-video,api.video,downstream,dev-tools,https://status.api.video,statuspage,apivideo,allowed,disallowed,not individually reviewed
+brightcove,Brightcove,downstream,dev-tools,https://status.brightcove.com,status.io,,allowed,,not individually reviewed
+jw-player,JW Player,downstream,dev-tools,https://status.jwplayer.com,statuspage,jwplayer,allowed,disallowed,not individually reviewed
+vidyard,Vidyard,downstream,dev-tools,https://status.vidyard.com,other,,allowed,,not individually reviewed
+liveblocks,Liveblocks,downstream,dev-tools,https://liveblocks.statuspage.io,statuspage,liveblocks,allowed,disallowed,not individually reviewed
+convex,Convex,downstream,dev-tools,https://status.convex.dev,statuspage,convex-dev,allowed,disallowed,not individually reviewed
+hasura,Hasura,downstream,dev-tools,https://status.hasura.io,incident.io,,allowed,,not individually reviewed
+apollo-graphql,Apollo GraphQL,downstream,dev-tools,https://status.apollographql.com,statuspage-compatible,01JP7XTY7X5FN8960B9XM5EXHT,allowed,allowed,not individually reviewed
+nhost,Nhost,downstream,dev-tools,https://status.nhost.io,instatus,,allowed,,not individually reviewed
+appwrite,Appwrite,downstream,dev-tools,https://appwrite.online,other,,allowed,,not individually reviewed
+svix,Svix,downstream,dev-tools,https://status.svix.com,statuspage,svix,allowed,disallowed,not individually reviewed
+hookdeck,Hookdeck,downstream,dev-tools,https://status.hookdeck.com,betterstack,,allowed,,not individually reviewed
+inngest,Inngest,downstream,dev-tools,https://status.inngest.com,statuspage-compatible,01JH40EFR69GPDRM65XCYDMSV9,allowed,allowed,not individually reviewed
+trigger-dev,Trigger.dev,downstream,dev-tools,https://status.trigger.dev,betterstack,,allowed,,not individually reviewed
+knock,Knock,downstream,dev-tools,https://status.knock.app,statuspage-compatible,01JAAV6QR99VX06ZG901RCKBZF,allowed,allowed,not individually reviewed
+courier,Courier,downstream,dev-tools,https://status.courier.com,statuspage,courier,allowed,disallowed,not individually reviewed
+statsig,Statsig,downstream,dev-tools,https://status.statsig.com,statuspage,statsig3,allowed,disallowed,not individually reviewed
+configcat,ConfigCat,downstream,dev-tools,https://status.configcat.com,other,,allowed,,not individually reviewed
+flagsmith,Flagsmith,downstream,dev-tools,https://status.flagsmith.com,statuspage,flagsmith,allowed,disallowed,not individually reviewed
+devcycle,DevCycle,downstream,dev-tools,https://status.devcycle.com,status.io,,allowed,,not individually reviewed
+descope,Descope,downstream,security,https://status.descope.com,instatus,,allowed,,not individually reviewed
+frontegg,Frontegg,downstream,security,https://status.frontegg.com,statuspage,frontegg,allowed,disallowed,not individually reviewed
+ping-identity,Ping Identity,downstream,security,https://status.pingidentity.com,statuspage,pingidentity,allowed,disallowed,not individually reviewed
+keeper,Keeper,downstream,security,https://statuspage.keeper.io,statuspage,keeper,allowed,disallowed,not individually reviewed
+dashlane,Dashlane,downstream,security,https://status.dashlane.com,status.io,,allowed,,not individually reviewed
+proton,Proton,downstream,security,https://status.proton.me,statuspage,protonstatus,allowed,disallowed,not individually reviewed
+mimecast,Mimecast,downstream,security,https://status.mimecast.com,status.io,,allowed,,not individually reviewed
+rapid7,Rapid7,downstream,security,https://status.rapid7.com,statuspage,rapid7core,allowed,disallowed,not individually reviewed
+tenable,Tenable,downstream,security,https://status.tenable.com,statuspage,tenable-external,allowed,disallowed,not individually reviewed
+qualys,Qualys,downstream,security,https://status.qualys.com,statuspage,qualys,allowed,disallowed,not individually reviewed
+veracode,Veracode,downstream,security,https://status.veracode.com,statuspage,veracode1,allowed,disallowed,not individually reviewed
+hackerone,HackerOne,downstream,security,https://www.hackeronestatus.com,statuspage,h1status,allowed,disallowed,not individually reviewed
+bugcrowd,Bugcrowd,downstream,security,https://bugcrowd.statuspage.io,statuspage,bugcrowd,allowed,disallowed,not individually reviewed
+wiz,Wiz,downstream,security,https://status.wiz.io,statuspage,wiz,allowed,disallowed,not individually reviewed
+mend,Mend,downstream,security,https://status.mend.io,statuspage,whitesourcesoftware,allowed,disallowed,not individually reviewed
+socket,Socket,downstream,security,https://status.socket.dev,statuspage,socketdev,allowed,disallowed,not individually reviewed
+gitguardian,GitGuardian,downstream,security,https://status.gitguardian.com,statuspage-compatible,01KTP8W8D7461JB3HZ8AG2CY3S,allowed,allowed,not individually reviewed
+persona,Persona,downstream,security,https://status.withpersona.com,other,,allowed,,not individually reviewed
+onfido,Onfido,downstream,security,https://status.onfido.com,statuspage,onfido,allowed,disallowed,not individually reviewed
+veriff,Veriff,downstream,security,https://status.veriff.com,statuspage,veriff,allowed,disallowed,not individually reviewed
+sift,Sift,downstream,security,https://status.sift.com,statuspage,siftscience,allowed,disallowed,not individually reviewed
+scout-apm,Scout APM,downstream,observability,https://status.scoutapm.com,statuspage,scoutapp,allowed,disallowed,not individually reviewed
+appsignal,AppSignal,downstream,observability,https://status.appsignal.com,other,,allowed,,not individually reviewed
+instana,Instana,downstream,observability,https://status.instana.io,other,,allowed,,not individually reviewed
+dynatrace,Dynatrace,downstream,observability,https://status.dynatrace.com,status.io,,allowed,,not individually reviewed
+mezmo,Mezmo,downstream,observability,https://status.mezmo.com,statuspage,mezmo,allowed,disallowed,not individually reviewed
+coralogix,Coralogix,downstream,observability,https://status.coralogix.com,statuspage,coralogix,allowed,disallowed,not individually reviewed
+axiom,Axiom,downstream,observability,https://status.axiom.co,statuspage-compatible,01J0VAVZ0BTSKKFA355BE0BQWC,allowed,allowed,not individually reviewed
+lightstep,Lightstep,downstream,observability,https://status.lightstep.com,statuspage,lightstep,allowed,disallowed,not individually reviewed
+cronitor,Cronitor,downstream,observability,https://status.cronitor.io,other,,allowed,,not individually reviewed
+healthchecks-io,Healthchecks.io,downstream,observability,https://status.healthchecks.io,other,,allowed,,not individually reviewed
+site24x7,Site24x7,downstream,observability,https://status.site24x7.com,other,,allowed,,not individually reviewed
+uptrends,Uptrends,downstream,observability,https://status.uptrends.com,other,,allowed,,not individually reviewed
+logrocket,LogRocket,downstream,observability,https://status.logrocket.com,statuspage,logrocket,allowed,disallowed,not individually reviewed
+embrace,Embrace,downstream,observability,https://status.embrace.io,statuspage-compatible,01KTPJ7SC2Z7HHJ7X9TFZGHKDW,allowed,allowed,not individually reviewed
+trackjs,TrackJS,downstream,observability,https://status.trackjs.com,statuspage,trackjs,allowed,disallowed,not individually reviewed
+xmatters,xMatters,downstream,observability,https://status.xmatters.com,statuspage,xmatters,allowed,disallowed,not individually reviewed
+rootly,Rootly,downstream,observability,https://status.rootly.com,statuspage-compatible,lt5vppwmw5dm,allowed,allowed,not individually reviewed
+atlassian,Atlassian,downstream,saas,https://status.atlassian.com,statuspage,gasefgag,allowed,disallowed,not individually reviewed
+atlassian-access,Atlassian Access,downstream,saas,https://access.status.atlassian.com,other,,allowed,,not individually reviewed
+jira-service-management,Jira Service Management,downstream,saas,https://jira-service-management.status.atlassian.com,statuspage,jira-service-desk,allowed,disallowed,not individually reviewed
+jira-product-discovery,Jira Product Discovery,downstream,saas,https://jira-product-discovery.status.atlassian.com,statuspage,jira-product-discovery,allowed,disallowed,not individually reviewed
+compass,Compass,downstream,saas,https://compass.status.atlassian.com,statuspage,compass3,allowed,disallowed,not individually reviewed
+guru,Guru,downstream,saas,https://status.getguru.com,statuspage,guru,allowed,disallowed,not individually reviewed
+slab,Slab,downstream,saas,https://status.slab.com,instatus,,allowed,,not individually reviewed
+whimsical,Whimsical,downstream,saas,https://status.whimsical.com,other,,allowed,,not individually reviewed
+zeplin,Zeplin,downstream,saas,https://zeplin.io:443,other,,allowed,,not individually reviewed
+teamwork,Teamwork,downstream,saas,https://status.teamwork.com,statuspage,teamworkcom1,allowed,disallowed,not individually reviewed
+todoist,Todoist,downstream,saas,https://status.todoist.net,instatus,,allowed,,not individually reviewed
+toggl,Toggl,downstream,saas,https://status.toggl.com,statuspage,toggl,allowed,disallowed,not individually reviewed
+harvest,Harvest,downstream,saas,https://www.harveststatus.com,statuspage,harvest,allowed,disallowed,not individually reviewed
+float,Float,downstream,saas,https://status.float.com,statuspage,float,allowed,disallowed,not individually reviewed
+productboard,Productboard,downstream,saas,https://status.productboard.com,statuspage,productboard,allowed,disallowed,not individually reviewed
+aha,Aha,downstream,saas,https://status.aha.io,statuspage,aha,allowed,disallowed,not individually reviewed
+canny,Canny,downstream,saas,https://status.canny.io,other,,allowed,,not individually reviewed
+pendo,Pendo,downstream,saas,https://status.pendo.io,statuspage,pendo,allowed,disallowed,not individually reviewed
+appcues,Appcues,downstream,saas,https://status.appcues.com,statuspage,appcues,allowed,disallowed,not individually reviewed
+vwo,VWO,downstream,saas,https://status.vwo.com,other,,allowed,,not individually reviewed
+crazy-egg,Crazy Egg,downstream,saas,https://status.crazyegg.com,other,,allowed,,not individually reviewed
+plausible,Plausible,downstream,saas,https://status.plausible.io,betterstack,,allowed,,not individually reviewed
+fathom-analytics,Fathom Analytics,downstream,saas,https://status.usefathom.com,other,,allowed,,not individually reviewed
+rudderstack,RudderStack,downstream,saas,https://status.rudderstack.com,statuspage,rudderstack,allowed,disallowed,not individually reviewed
+mparticle,mParticle,downstream,saas,https://status.mparticle.com,other,,allowed,,not individually reviewed
+tealium,Tealium,downstream,saas,https://status.tealium.com,status.io,,allowed,,not individually reviewed
+appsflyer,AppsFlyer,downstream,saas,https://status.appsflyer.com,statuspage,appsflyer,allowed,disallowed,not individually reviewed
+adjust,Adjust,downstream,saas,https://status.adjust.com,statuspage,adjust1,allowed,disallowed,not individually reviewed
+branch,Branch,downstream,saas,https://status.branch.io,statuspage,branchmetrics1,allowed,disallowed,not individually reviewed
+revenuecat,RevenueCat,downstream,saas,https://status.revenuecat.com,statuspage,revenuecat,allowed,disallowed,not individually reviewed
+drip,Drip,downstream,saas,https://status.drip.com,statuspage,drip,allowed,disallowed,not individually reviewed
+beehiiv,Beehiiv,downstream,saas,https://status.beehiiv.com,other,,allowed,,not individually reviewed
+substack,Substack,downstream,saas,https://substack.statuspage.io,statuspage,substack,allowed,disallowed,not individually reviewed
+aweber,AWeber,downstream,saas,https://status.aweber.com,statuspage,aweber,allowed,disallowed,not individually reviewed
+omnisend,Omnisend,downstream,saas,https://status.omnisend.com,statuspage,omnisend,allowed,disallowed,not individually reviewed
+attentive,Attentive,downstream,saas,https://attentive.statuspage.io:443,statuspage,attentive,allowed,disallowed,not individually reviewed
+postscript,Postscript,downstream,saas,https://status.postscript.io,statuspage,postscript,allowed,disallowed,not individually reviewed
+yotpo,Yotpo,downstream,saas,https://status.yotpo.com,statuspage,yotpostatus,allowed,disallowed,not individually reviewed
+recharge,Recharge,downstream,saas,https://status.rechargepayments.com,statuspage,recharge1,allowed,disallowed,not individually reviewed
+shipstation,ShipStation,downstream,saas,https://status.shipstation.com,statuspage,shipstation,allowed,disallowed,not individually reviewed
+shippo,Shippo,downstream,saas,https://status.goshippo.com,statuspage,shippo,allowed,disallowed,not individually reviewed
+easypost,EasyPost,downstream,saas,https://www.easypoststatus.com,statuspage,easypost,allowed,disallowed,not individually reviewed
+aftership,AfterShip,downstream,saas,https://www.aftershipstatus.com,statuspage,aftership,allowed,disallowed,not individually reviewed
+avalara,Avalara,downstream,saas,https://status.avalara.com,statuspage,avalara,allowed,disallowed,not individually reviewed
+taxjar,TaxJar,downstream,saas,https://status.taxjar.com,statuspage,taxjar,allowed,disallowed,not individually reviewed
+expensify,Expensify,downstream,saas,https://status.expensify.com,statuspage,expensify,allowed,disallowed,not individually reviewed
+marqeta,Marqeta,downstream,saas,https://status.marqeta.com,statuspage,marqeta2,allowed,disallowed,not individually reviewed
+dwolla,Dwolla,downstream,saas,https://status.dwolla.com,statuspage,dwolla,allowed,disallowed,not individually reviewed
+modern-treasury,Modern Treasury,downstream,saas,https://status.moderntreasury.com,instatus,,allowed,,not individually reviewed
+lithic,Lithic,downstream,saas,https://status.lithic.com,statuspage,lithic,allowed,disallowed,not individually reviewed
+mx,MX,downstream,saas,https://status.mx.com,statuspage-compatible,01KYSRTC7K018VHE6XWYR3MRVK,allowed,allowed,not individually reviewed
+truelayer,TrueLayer,downstream,saas,https://status.truelayer.com,statuspage-compatible,01H52X6JZM706XCKFKBG3495Z2,allowed,allowed,not individually reviewed
+alpaca,Alpaca,downstream,saas,https://status.alpaca.markets,statuspage,alpaca,allowed,disallowed,not individually reviewed
+alchemy,Alchemy,downstream,saas,https://status.alchemy.com,statuspage,alchemyapi,allowed,disallowed,not individually reviewed
+infura,Infura,downstream,saas,https://status.infura.io,statuspage,infura,allowed,disallowed,not individually reviewed
+quicknode,QuickNode,downstream,saas,https://status.quicknode.com,statuspage,quicknode,allowed,disallowed,not individually reviewed
+circle,Circle,downstream,saas,https://status.circle.com,statuspage,circleinternetfinancial1,allowed,disallowed,not individually reviewed
+bitgo,BitGo,downstream,saas,https://status.bitgo.com,statuspage,bitgo-status,allowed,disallowed,not individually reviewed
+fireblocks,Fireblocks,downstream,saas,https://status.fireblocks.com,statuspage,fireblocks,allowed,disallowed,not individually reviewed
+aircall,Aircall,downstream,saas,https://status.aircall.com,statuspage,aircall,allowed,disallowed,not individually reviewed
+dialpad,Dialpad,downstream,saas,https://status.dialpad.com,statuspage,dialpad,allowed,disallowed,not individually reviewed
+ringcentral,RingCentral,downstream,saas,https://status.ringcentral.com,other,,allowed,,not individually reviewed
+callrail,CallRail,downstream,saas,https://status.callrail.com,statuspage,callrail,allowed,disallowed,not individually reviewed
+olark,Olark,downstream,saas,https://status.olark.com,statuspage,olark,allowed,disallowed,not individually reviewed
+livechat,LiveChat,downstream,saas,https://status.livechat.com,statuspage-compatible,01KD2YFYGHDG6NVZSB6VBW1GXE,allowed,allowed,not individually reviewed
+tidio,Tidio,downstream,saas,https://status.tidio.com,statuspage,tidio,allowed,disallowed,not individually reviewed
+dixa,Dixa,downstream,saas,https://status.dixa.com,other,,allowed,,not individually reviewed
+talkdesk,Talkdesk,downstream,saas,https://status.talkdesk.com,statuspage,talkdesk,allowed,disallowed,not individually reviewed
+copper,Copper,downstream,saas,https://status.copper.com,statuspage,prosperworks,allowed,disallowed,not individually reviewed
+attio,Attio,downstream,saas,https://status.attio.com,statuspage-compatible,01HHYYB6Q83W5764RVB4FXMHBF,allowed,allowed,not individually reviewed
+apollo-io,Apollo.io,downstream,saas,https://status.apollo.io,betterstack,,allowed,,not individually reviewed
+zoominfo,ZoomInfo,downstream,saas,https://status.zoominfo.com,statuspage,zoominfo,allowed,disallowed,not individually reviewed
+chili-piper,Chili Piper,downstream,saas,https://status.chilipiper.com,statuspage,chilipiper,allowed,disallowed,not individually reviewed
+highspot,Highspot,downstream,saas,https://status.highspot.com,statuspage,highspot,allowed,disallowed,not individually reviewed
+workable,Workable,downstream,saas,https://status.workable.com,other,,allowed,,not individually reviewed
+ashby,Ashby,downstream,saas,https://status.ashbyhq.com,statuspage,ashby,allowed,disallowed,not individually reviewed
+smartrecruiters,SmartRecruiters,downstream,saas,https://status.smartrecruiters.com,statuspage,smartrecruiters,allowed,disallowed,not individually reviewed
+culture-amp,Culture Amp,downstream,saas,https://status.cultureamp.com,other,,allowed,,not individually reviewed
+15five,15Five,downstream,saas,https://status.15five.com,other,,allowed,,not individually reviewed
+justworks,Justworks,downstream,saas,https://status.justworks.com,statuspage,justworkshr,allowed,disallowed,not individually reviewed
+paylocity,Paylocity,downstream,saas,https://status.paylocity.com,other,,allowed,,not individually reviewed
+remote,Remote,downstream,saas,https://status.remote.com,betterstack,,allowed,,not individually reviewed
+clio,Clio,downstream,saas,https://status.clio.com,statuspage-compatible,01K5W571PC65PZE595V32WHQR3,allowed,allowed,not individually reviewed
+ironclad,Ironclad,downstream,saas,https://status.ironcladapp.com,statuspage-compatible,01K2FPJACJV6JKCEJ15F6QTRQ8,allowed,allowed,not individually reviewed
+dropbox-sign,Dropbox Sign,downstream,saas,https://status.hellosign.com,statuspage,hellosign,allowed,disallowed,not individually reviewed
+signnow,signNow,downstream,saas,https://status.signnow.com,statuspage,signnow,allowed,disallowed,not individually reviewed
+formstack,Formstack,downstream,saas,https://status.formstack.com,other,,allowed,,not individually reviewed
+qualtrics,Qualtrics,downstream,saas,https://status.qualtrics.com,statuspage,qualtrics1,allowed,disallowed,not individually reviewed
+cal-com,Cal.com,downstream,saas,https://status.cal.com,other,,allowed,,not individually reviewed
+kaltura,Kaltura,downstream,saas,https://status.kaltura.com,statuspage,kaltura,allowed,disallowed,not individually reviewed
+kajabi,Kajabi,downstream,saas,https://status.kajabi.com,statuspage,kajabi,allowed,disallowed,not individually reviewed
+circle-community,Circle Community,downstream,saas,https://status.circle.so,statuspage,circleco,allowed,disallowed,not individually reviewed
+discourse,Discourse,downstream,saas,https://status.discourse.org,status.io,,allowed,,not individually reviewed
