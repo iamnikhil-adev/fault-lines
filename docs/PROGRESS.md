@@ -29,13 +29,13 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database and to Neon (shared tables only), finish 12-02 03:29
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
-- [!] 2.5 Worker collector — normaliser parity (golden) 12-02 03:50; shard collector, buffered Neon flush, /v1 API and cron entry written and unit-tested 12-02 04:02 (19 Worker tests); not deployed: first Worker deploy needs H4, and the 2-hour observation and Miniflare run come after it
+- [!] 2.5 Worker collector — deployed 12-02 04:39 by Terraform (H4 approved); cron fired and KV state was written; first-run CPU 89 ms (cold start, 45 requests); steady-state CPU, a full 30-minute sweep and the 2-hour check are still to observe
 - [ ] 2.6 Neon seed
 - [x] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); H5 approved by the builder, task FaultLinesNightly created by the lead session (daily 03:00, Ready); the same command run by hand 12-02 03:53 wrote the log and honoured the 20 h skip; the first scheduled run is 03-12-2026 03:00
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
-- [!] 2.9 Bare site — start 12-02 04:08, site builds (static export, TypeScript strict) 12-02 04:07; deploy to Vercel needs H4, then the Lighthouse report
+- [!] 2.9 Bare site — deployed 12-02 04:39 to https://fault-lines-eight.vercel.app and reads the live API; Lighthouse (mobile, simulated) saved in docs/results/lighthouse-home.report.html: performance 87, accessibility 100, best practices 96, SEO 100, LCP 3.3 s; real data appears after the first full sweep
 - [ ] 2.10 Scroll test page + design direction
-- [!] 2.11 Terraform — start 12-02 04:15, configuration written and `terraform validate` passes 12-02 04:11; `plan`/`apply`/imports change the builder's GitHub, Cloudflare and Vercel accounts, so they wait for approval together with H4
+- [!] 2.11 Terraform — applied 12-02 04:39: 7 created, repository settings changed, 0 destroyed; Vercel project has no git link; a clean `terraform plan` after the Vercel state refresh is still to be confirmed
 - [!] 2.12 Daily Actions job — start ~12-02 03:58, workflow built and run once by hand 12-02 03:56: green, release asset data-20261201 (snapshot, sha256, slo.json) published; the p95 number reads no_data until the Worker writes ingest_run rows
 
 ## Phase 3. Labels and extraction
