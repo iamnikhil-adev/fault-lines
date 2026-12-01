@@ -17,7 +17,7 @@
 
 ### 1.9 G10 Worker test: waiting for H1 and H4
 
-### 2.2 apply to Neon: waiting for H1 (NEON_URL). Applied to the VM database 2026-12-02.
+### 2.2 apply to Neon: NEON_URL is empty in .env (checked 2026-12-02). Applied to the VM database 2026-12-02.
 - Up/down/up and `change_seq` checks pass on a scratch database. Applying needs the VM database and `NEON_URL`.
 
 ### 1.4 also needs two answers before the bulk fetch
