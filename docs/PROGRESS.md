@@ -36,7 +36,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 2.9 Bare site
 - [ ] 2.10 Scroll test page + design direction
 - [ ] 2.11 Terraform
-- [ ] 2.12 Daily Actions job
+- [!] 2.12 Daily Actions job — start ~12-02 03:58, workflow built and run once by hand 12-02 03:56: green, release asset data-20261201 (snapshot, sha256, slo.json) published; the p95 number reads no_data until the Worker writes ingest_run rows
 
 ## Phase 3. Labels and extraction
 - [x] 3.1 Labelling guide — start ~12-02 00:15, finish 12-02 00:19
