@@ -1,2 +1,21 @@
 # Decisions (newest last)
 
+## 2026-12-01
+
+- 0.1: commits use the GitHub noreply address (repo-local git config), so no private email enters the public history.
+- 0.1: `.gitignore` follows PLAN 17 (all of `data/` ignored) with exceptions for the small files the guide says to commit.
+- 0.3: use the installed WSL distro `Ubuntu` (26.04), not a new `Ubuntu-24.04`. PLAN 12 says `-d Ubuntu`; the guide (A4/2.7) says `Ubuntu-24.04`; the plan wins. Scheduled task in 2.7 must use `-d Ubuntu`.
+- 0.3: PostgreSQL 16 comes from the PGDG repository (Ubuntu 26.04 ships 18).
+- 0.4: torch is in the `ml` dependency group so CI does not download it. Commits run from WSL so pre-commit hooks work.
+- 1.0: PLAN 8.2 defines a per-pair test, but G3 pools 20 clusters. The pooling, W = 60 min, seed 20261201 and dispersion test are fixed in `preregistration.md` Part 2, written before any incident data was fetched. The builder may object before 1.4; after G3 is computed it cannot change.
+
+### Open issues in PLAN v3 (Worker and caching sections were not re-reviewed)
+
+Not changed yet; each must be settled before the step named. Limits checked by web search of Cloudflare docs on 2026-12-01.
+
+1. **Neon compute (before 2.5). Most serious.** PLAN 5 assumes ~2 Neon wakes/hour (~44 CU-h). The Worker runs every 3 minutes and (guide 2.5) writes one `ingest_run` row per run, so Neon would never idle 5 minutes: ~720 awake hours x 0.25 CU = ~180 CU-h, over the 100 limit. Proposed fix: buffer run records and changed rows in KV and write to Neon once per 30-minute cycle.
+2. **KV writes (before 2.5).** Free limit is 1,000 writes/day (https://developers.cloudflare.com/kv/platform/limits). PLAN 11.8 expects ~500, but 480 runs/day each writing host state, a snapshot and the `latest` pointer is ~1,440. Proposed: write only on change, one state key per shard, no separate write when nothing changed. Fix 1's buffer must fit in the same budget.
+3. **Edge cache on workers.dev (before 2.5).** Cloudflare's docs say Cache API operations have no effect in some preview/`workers.dev` contexts, and a custom domain is out of scope. PLAN 11.1 row 2 may not work as written. Verify at G10; Cloudflare's newer Workers Caching is a candidate.
+4. **Release pickup (before 2.5).** PLAN 5 says Neon is write-only on the live path, yet the Worker must "pick up the new release". It needs either a Neon read or a GitHub asset fetch; name one. Parsing release aggregates and tree JSON also costs CPU.
+5. **G10 under-measures (1.9).** The test fetches and parses feeds only; the real run also writes to Neon and builds the snapshot within 10 ms. Include both in G10 or treat its result as a lower bound.
+6. **`ingest_run.cpu_ms` (before 2.2).** A Worker cannot measure its own CPU time; take it from Workers analytics.

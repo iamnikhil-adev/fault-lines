@@ -10,14 +10,14 @@
 - [ ] 0.5 G5 toolchain test
 
 ## Phase 1. Week-1 gate
-- [ ] 1.0 Pre-registration
+- [x] 1.0 Pre-registration (commit 47b5eb93f3f29b0f3c7741d856467b45b5b3077a)
 - [ ] 1.1 Candidate service list
 - [ ] 1.2 History depth probe (G1)
 - [ ] 1.3 Cloud sources (G1)
 - [ ] 1.4 Pilot backfill
 - [ ] 1.5 Labelling tool v0 + G2
 - [ ] 1.6 G3 signal test
-- [ ] 1.7 G8 prior work
+- [x] 1.7 G8 prior work
 - [ ] 1.8 G9 VirtualBox
 - [ ] 1.9 G10 Worker CPU test
 - [ ] 1.10 Gate decision
