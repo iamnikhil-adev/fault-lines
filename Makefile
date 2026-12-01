@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db
+.PHONY: setup check lint types test migrate test-db backfill load
 
 setup:
 	uv sync --locked
@@ -31,3 +31,11 @@ migrate:
 SCRATCH_URL ?= postgres:///faultlines_scratch?host=/var/run/postgresql
 test-db:
 	DATABASE_URL="$(SCRATCH_URL)" bash infra/test_migrations.sh
+
+# Bulk fetch (steps 1.4 and 2.4). Needs .env with the agreed USER_AGENT.
+ARGS ?= --pilot
+backfill:
+	$(UV_RUN) --env-file .env python -m collector.backfill $(ARGS)
+
+load:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m collector.load
