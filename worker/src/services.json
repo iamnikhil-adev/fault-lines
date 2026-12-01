@@ -1,0 +1,2004 @@
+[
+ {
+  "slug": "digitalocean",
+  "url": "https://status.digitalocean.com",
+  "name": "DigitalOcean",
+  "role": "upstream",
+  "category": "cloud"
+ },
+ {
+  "slug": "linode",
+  "url": "https://status.linode.com",
+  "name": "Linode",
+  "role": "upstream",
+  "category": "cloud"
+ },
+ {
+  "slug": "render",
+  "url": "https://status.render.com",
+  "name": "Render",
+  "role": "upstream",
+  "category": "cloud"
+ },
+ {
+  "slug": "vercel",
+  "url": "https://www.vercel-status.com",
+  "name": "Vercel",
+  "role": "upstream",
+  "category": "cloud"
+ },
+ {
+  "slug": "netlify",
+  "url": "https://www.netlifystatus.com",
+  "name": "Netlify",
+  "role": "upstream",
+  "category": "cloud"
+ },
+ {
+  "slug": "akamai",
+  "url": "https://www.akamaistatus.com",
+  "name": "Akamai",
+  "role": "upstream",
+  "category": "cdn"
+ },
+ {
+  "slug": "bunny-net",
+  "url": "https://status.bunny.net",
+  "name": "Bunny.net",
+  "role": "upstream",
+  "category": "cdn"
+ },
+ {
+  "slug": "workos",
+  "url": "https://status.workos.com",
+  "name": "WorkOS",
+  "role": "upstream",
+  "category": "auth"
+ },
+ {
+  "slug": "twilio",
+  "url": "https://status.twilio.com",
+  "name": "Twilio",
+  "role": "upstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "mailgun",
+  "url": "https://status.mailgun.com",
+  "name": "Mailgun",
+  "role": "upstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "vonage",
+  "url": "https://vonageapi.statuspage.io",
+  "name": "Vonage",
+  "role": "upstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "pusher",
+  "url": "https://status.pusher.com",
+  "name": "Pusher",
+  "role": "upstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "new-relic",
+  "url": "https://status.newrelic.com",
+  "name": "New Relic",
+  "role": "upstream",
+  "category": "observability"
+ },
+ {
+  "slug": "sentry",
+  "url": "https://status.sentry.io",
+  "name": "Sentry",
+  "role": "upstream",
+  "category": "observability"
+ },
+ {
+  "slug": "grafana-cloud",
+  "url": "https://status.grafana.com",
+  "name": "Grafana Cloud",
+  "role": "upstream",
+  "category": "observability"
+ },
+ {
+  "slug": "honeycomb",
+  "url": "https://status.honeycomb.io",
+  "name": "Honeycomb",
+  "role": "upstream",
+  "category": "observability"
+ },
+ {
+  "slug": "github",
+  "url": "https://www.githubstatus.com",
+  "name": "GitHub",
+  "role": "upstream",
+  "category": "code-hosting"
+ },
+ {
+  "slug": "bitbucket",
+  "url": "https://bitbucket.status.atlassian.com",
+  "name": "Bitbucket",
+  "role": "upstream",
+  "category": "code-hosting"
+ },
+ {
+  "slug": "npm",
+  "url": "https://status.npmjs.org",
+  "name": "npm",
+  "role": "upstream",
+  "category": "packages"
+ },
+ {
+  "slug": "python-infrastructure",
+  "url": "https://status.python.org",
+  "name": "Python Infrastructure",
+  "role": "upstream",
+  "category": "packages"
+ },
+ {
+  "slug": "rubygems",
+  "url": "https://status.rubygems.org",
+  "name": "RubyGems",
+  "role": "upstream",
+  "category": "packages"
+ },
+ {
+  "slug": "crates-io",
+  "url": "https://status.crates.io",
+  "name": "crates.io",
+  "role": "upstream",
+  "category": "packages"
+ },
+ {
+  "slug": "anthropic",
+  "url": "https://status.claude.com",
+  "name": "Anthropic",
+  "role": "upstream",
+  "category": "ai"
+ },
+ {
+  "slug": "mongodb-cloud",
+  "url": "https://status.mongodb.com",
+  "name": "MongoDB Cloud",
+  "role": "upstream",
+  "category": "database"
+ },
+ {
+  "slug": "snowflake",
+  "url": "https://status.snowflake.com",
+  "name": "Snowflake",
+  "role": "upstream",
+  "category": "database"
+ },
+ {
+  "slug": "circleci",
+  "url": "https://status.circleci.com",
+  "name": "CircleCI",
+  "role": "downstream",
+  "category": "ci"
+ },
+ {
+  "slug": "travis-ci",
+  "url": "https://www.traviscistatus.com",
+  "name": "Travis CI",
+  "role": "downstream",
+  "category": "ci"
+ },
+ {
+  "slug": "buildkite",
+  "url": "https://www.buildkitestatus.com",
+  "name": "Buildkite",
+  "role": "downstream",
+  "category": "ci"
+ },
+ {
+  "slug": "semaphore",
+  "url": "https://status.semaphoreci.com",
+  "name": "Semaphore",
+  "role": "downstream",
+  "category": "ci"
+ },
+ {
+  "slug": "codecov",
+  "url": "https://status.codecov.com",
+  "name": "Codecov",
+  "role": "downstream",
+  "category": "ci"
+ },
+ {
+  "slug": "coveralls",
+  "url": "https://status.coveralls.io",
+  "name": "Coveralls",
+  "role": "downstream",
+  "category": "ci"
+ },
+ {
+  "slug": "snyk",
+  "url": "https://status.snyk.io",
+  "name": "Snyk",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "jfrog",
+  "url": "https://status.jfrog.io",
+  "name": "JFrog",
+  "role": "downstream",
+  "category": "packages"
+ },
+ {
+  "slug": "sonatype",
+  "url": "https://status.sonatype.com",
+  "name": "Sonatype",
+  "role": "downstream",
+  "category": "packages"
+ },
+ {
+  "slug": "launchdarkly",
+  "url": "https://status.launchdarkly.com",
+  "name": "LaunchDarkly",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "optimizely",
+  "url": "https://status.optimizely.com",
+  "name": "Optimizely",
+  "role": "downstream",
+  "category": "analytics"
+ },
+ {
+  "slug": "segment",
+  "url": "https://status.segment.com",
+  "name": "Segment",
+  "role": "downstream",
+  "category": "analytics"
+ },
+ {
+  "slug": "mixpanel",
+  "url": "https://status.mixpanel.com",
+  "name": "Mixpanel",
+  "role": "downstream",
+  "category": "analytics"
+ },
+ {
+  "slug": "heap",
+  "url": "https://status.heap.io",
+  "name": "Heap",
+  "role": "downstream",
+  "category": "analytics"
+ },
+ {
+  "slug": "fullstory",
+  "url": "https://status.fullstory.com",
+  "name": "FullStory",
+  "role": "downstream",
+  "category": "analytics"
+ },
+ {
+  "slug": "hotjar",
+  "url": "https://status.hotjar.com",
+  "name": "Hotjar",
+  "role": "downstream",
+  "category": "analytics"
+ },
+ {
+  "slug": "bugsnag",
+  "url": "https://status.bugsnag.com",
+  "name": "Bugsnag",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "loggly",
+  "url": "https://status.loggly.com",
+  "name": "Loggly",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "logz-io",
+  "url": "https://status.logz.io",
+  "name": "Logz.io",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "sumo-logic",
+  "url": "https://status.sumologic.com",
+  "name": "Sumo Logic",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "elastic-cloud",
+  "url": "https://status.elastic.co",
+  "name": "Elastic Cloud",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "opsgenie",
+  "url": "https://opsgenie.status.atlassian.com",
+  "name": "Opsgenie",
+  "role": "downstream",
+  "category": "ops"
+ },
+ {
+  "slug": "statuscake",
+  "url": "https://status.statuscake.com",
+  "name": "StatusCake",
+  "role": "downstream",
+  "category": "monitoring"
+ },
+ {
+  "slug": "browserstack",
+  "url": "https://status.browserstack.com",
+  "name": "BrowserStack",
+  "role": "downstream",
+  "category": "testing"
+ },
+ {
+  "slug": "sauce-labs",
+  "url": "https://status.saucelabs.com",
+  "name": "Sauce Labs",
+  "role": "downstream",
+  "category": "testing"
+ },
+ {
+  "slug": "cypress-cloud",
+  "url": "https://www.cypressstatus.com",
+  "name": "Cypress Cloud",
+  "role": "downstream",
+  "category": "testing"
+ },
+ {
+  "slug": "percy",
+  "url": "https://status.percy.io",
+  "name": "Percy",
+  "role": "downstream",
+  "category": "testing"
+ },
+ {
+  "slug": "postman",
+  "url": "https://status.postman.com",
+  "name": "Postman",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "apigee",
+  "url": "https://status.apigee.com",
+  "name": "Apigee",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "kong",
+  "url": "https://status.konghq.com",
+  "name": "Kong",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "pulumi",
+  "url": "https://status.pulumi.com",
+  "name": "Pulumi",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "spacelift",
+  "url": "https://spacelift.statuspage.io",
+  "name": "Spacelift",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "pantheon",
+  "url": "https://status.pantheon.io",
+  "name": "Pantheon",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "acquia",
+  "url": "https://status.acquia.com",
+  "name": "Acquia",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "kinsta",
+  "url": "https://status.kinsta.com",
+  "name": "Kinsta",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "engine-yard",
+  "url": "https://status.engineyard.com",
+  "name": "Engine Yard",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "scaleway",
+  "url": "https://status.scaleway.com",
+  "name": "Scaleway",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "ovhcloud",
+  "url": "https://public-cloud.status-ovhcloud.com",
+  "name": "OVHcloud",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "upcloud",
+  "url": "https://status.upcloud.com",
+  "name": "UpCloud",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "equinix-metal",
+  "url": "https://status.equinixmetal.com",
+  "name": "Equinix Metal",
+  "role": "downstream",
+  "category": "hosting"
+ },
+ {
+  "slug": "jira-software",
+  "url": "https://jira-software.status.atlassian.com",
+  "name": "Jira Software",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "confluence",
+  "url": "https://confluence.status.atlassian.com",
+  "name": "Confluence",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "trello",
+  "url": "https://trello.status.atlassian.com",
+  "name": "Trello",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "atlassian-developer",
+  "url": "https://developer.status.atlassian.com",
+  "name": "Atlassian Developer",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "asana",
+  "url": "https://status.asana.com",
+  "name": "Asana",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "monday-com",
+  "url": "https://status.monday.com",
+  "name": "monday.com",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "coda",
+  "url": "https://status.coda.io",
+  "name": "Coda",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "airtable",
+  "url": "https://status.airtable.com",
+  "name": "Airtable",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "smartsheet",
+  "url": "https://status.smartsheet.com",
+  "name": "Smartsheet",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "shortcut",
+  "url": "https://status.shortcut.com",
+  "name": "Shortcut",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "mural",
+  "url": "https://status.mural.co",
+  "name": "Mural",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "lucid",
+  "url": "https://status.lucid.co",
+  "name": "Lucid",
+  "role": "downstream",
+  "category": "collaboration"
+ },
+ {
+  "slug": "figma",
+  "url": "https://status.figma.com",
+  "name": "Figma",
+  "role": "downstream",
+  "category": "design"
+ },
+ {
+  "slug": "canva",
+  "url": "https://www.canvastatus.com",
+  "name": "Canva",
+  "role": "downstream",
+  "category": "design"
+ },
+ {
+  "slug": "webflow",
+  "url": "https://status.webflow.com",
+  "name": "Webflow",
+  "role": "downstream",
+  "category": "web"
+ },
+ {
+  "slug": "squarespace",
+  "url": "https://status.squarespace.com",
+  "name": "Squarespace",
+  "role": "downstream",
+  "category": "web"
+ },
+ {
+  "slug": "wix",
+  "url": "https://status.wix.com",
+  "name": "Wix",
+  "role": "downstream",
+  "category": "web"
+ },
+ {
+  "slug": "shopify",
+  "url": "https://www.shopifystatus.com",
+  "name": "Shopify",
+  "role": "downstream",
+  "category": "commerce"
+ },
+ {
+  "slug": "bigcommerce",
+  "url": "https://status.bigcommerce.com",
+  "name": "BigCommerce",
+  "role": "downstream",
+  "category": "commerce"
+ },
+ {
+  "slug": "chargebee",
+  "url": "https://status.chargebee.com",
+  "name": "Chargebee",
+  "role": "downstream",
+  "category": "billing"
+ },
+ {
+  "slug": "zuora",
+  "url": "https://trust.zuora.com",
+  "name": "Zuora",
+  "role": "downstream",
+  "category": "billing"
+ },
+ {
+  "slug": "xero",
+  "url": "https://status.xero.com",
+  "name": "Xero",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "quickbooks",
+  "url": "https://status.quickbooks.intuit.com",
+  "name": "QuickBooks",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "brex",
+  "url": "https://status.brex.com",
+  "name": "Brex",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "wise",
+  "url": "https://status.wise.com",
+  "name": "Wise",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "coinbase",
+  "url": "https://status.coinbase.com",
+  "name": "Coinbase",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "kraken",
+  "url": "https://status.kraken.com",
+  "name": "Kraken",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "gemini-exchange",
+  "url": "https://status.gemini.com",
+  "name": "Gemini Exchange",
+  "role": "downstream",
+  "category": "finance"
+ },
+ {
+  "slug": "zoom",
+  "url": "https://status.zoom.us",
+  "name": "Zoom",
+  "role": "downstream",
+  "category": "communication"
+ },
+ {
+  "slug": "discord",
+  "url": "https://discordstatus.com",
+  "name": "Discord",
+  "role": "downstream",
+  "category": "communication"
+ },
+ {
+  "slug": "help-scout",
+  "url": "https://status.helpscout.com",
+  "name": "Help Scout",
+  "role": "downstream",
+  "category": "support"
+ },
+ {
+  "slug": "front",
+  "url": "https://www.frontstatus.com",
+  "name": "Front",
+  "role": "downstream",
+  "category": "support"
+ },
+ {
+  "slug": "kustomer",
+  "url": "https://status.kustomer.com",
+  "name": "Kustomer",
+  "role": "downstream",
+  "category": "support"
+ },
+ {
+  "slug": "gorgias",
+  "url": "https://status.gorgias.com",
+  "name": "Gorgias",
+  "role": "downstream",
+  "category": "support"
+ },
+ {
+  "slug": "hubspot",
+  "url": "https://status.hubspot.com",
+  "name": "HubSpot",
+  "role": "downstream",
+  "category": "marketing"
+ },
+ {
+  "slug": "klaviyo",
+  "url": "https://status.klaviyo.com",
+  "name": "Klaviyo",
+  "role": "downstream",
+  "category": "marketing"
+ },
+ {
+  "slug": "braze",
+  "url": "https://braze.statuspage.io",
+  "name": "Braze",
+  "role": "downstream",
+  "category": "marketing"
+ },
+ {
+  "slug": "iterable",
+  "url": "https://status.iterable.com",
+  "name": "Iterable",
+  "role": "downstream",
+  "category": "marketing"
+ },
+ {
+  "slug": "activecampaign",
+  "url": "https://status.activecampaign.com",
+  "name": "ActiveCampaign",
+  "role": "downstream",
+  "category": "marketing"
+ },
+ {
+  "slug": "constant-contact",
+  "url": "https://status.constantcontact.com",
+  "name": "Constant Contact",
+  "role": "downstream",
+  "category": "marketing"
+ },
+ {
+  "slug": "sparkpost",
+  "url": "https://status.sparkpost.com",
+  "name": "SparkPost",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "mailjet",
+  "url": "https://status.mailjet.com",
+  "name": "Mailjet",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "plivo",
+  "url": "https://status.plivo.com",
+  "name": "Plivo",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "bird",
+  "url": "https://status.bird.com",
+  "name": "Bird",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "sinch",
+  "url": "https://status.sinch.com",
+  "name": "Sinch",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "bandwidth",
+  "url": "https://status.bandwidth.com",
+  "name": "Bandwidth",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "ably",
+  "url": "https://status.ably.com",
+  "name": "Ably",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "pubnub",
+  "url": "https://status.pubnub.com",
+  "name": "PubNub",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "stream",
+  "url": "https://status.getstream.io",
+  "name": "Stream",
+  "role": "downstream",
+  "category": "messaging"
+ },
+ {
+  "slug": "daily",
+  "url": "https://status.daily.co",
+  "name": "Daily",
+  "role": "downstream",
+  "category": "communication"
+ },
+ {
+  "slug": "mux",
+  "url": "https://status.mux.com",
+  "name": "Mux",
+  "role": "downstream",
+  "category": "media"
+ },
+ {
+  "slug": "cloudinary",
+  "url": "https://status.cloudinary.com",
+  "name": "Cloudinary",
+  "role": "downstream",
+  "category": "media"
+ },
+ {
+  "slug": "imgix",
+  "url": "https://status.imgix.com",
+  "name": "imgix",
+  "role": "downstream",
+  "category": "media"
+ },
+ {
+  "slug": "vimeo",
+  "url": "https://www.vimeostatus.com",
+  "name": "Vimeo",
+  "role": "downstream",
+  "category": "media"
+ },
+ {
+  "slug": "loom",
+  "url": "https://loom.status.atlassian.com",
+  "name": "Loom",
+  "role": "downstream",
+  "category": "media"
+ },
+ {
+  "slug": "contentful",
+  "url": "https://www.contentfulstatus.com",
+  "name": "Contentful",
+  "role": "downstream",
+  "category": "cms"
+ },
+ {
+  "slug": "sanity",
+  "url": "https://www.sanity-status.com",
+  "name": "Sanity",
+  "role": "downstream",
+  "category": "cms"
+ },
+ {
+  "slug": "cockroachdb-cloud",
+  "url": "https://status.cockroachlabs.cloud",
+  "name": "CockroachDB Cloud",
+  "role": "downstream",
+  "category": "database"
+ },
+ {
+  "slug": "influxdata",
+  "url": "https://status.influxdata.com",
+  "name": "InfluxData",
+  "role": "downstream",
+  "category": "database"
+ },
+ {
+  "slug": "upstash",
+  "url": "https://status.upstash.com",
+  "name": "Upstash",
+  "role": "downstream",
+  "category": "database"
+ },
+ {
+  "slug": "confluent",
+  "url": "https://status.confluent.cloud",
+  "name": "Confluent",
+  "role": "downstream",
+  "category": "data"
+ },
+ {
+  "slug": "stitch",
+  "url": "https://status.stitchdata.com",
+  "name": "Stitch",
+  "role": "downstream",
+  "category": "data"
+ },
+ {
+  "slug": "census",
+  "url": "https://status.getcensus.com",
+  "name": "Census",
+  "role": "downstream",
+  "category": "data"
+ },
+ {
+  "slug": "metabase-cloud",
+  "url": "https://status.metabase.com",
+  "name": "Metabase Cloud",
+  "role": "downstream",
+  "category": "data"
+ },
+ {
+  "slug": "hex",
+  "url": "https://status.hex.tech",
+  "name": "Hex",
+  "role": "downstream",
+  "category": "data"
+ },
+ {
+  "slug": "sigma",
+  "url": "https://status.sigmacomputing.com",
+  "name": "Sigma",
+  "role": "downstream",
+  "category": "data"
+ },
+ {
+  "slug": "temporal-cloud",
+  "url": "https://status.temporal.io",
+  "name": "Temporal Cloud",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "make",
+  "url": "https://status.make.com",
+  "name": "Make",
+  "role": "downstream",
+  "category": "automation"
+ },
+ {
+  "slug": "workato",
+  "url": "https://status.workato.com",
+  "name": "Workato",
+  "role": "downstream",
+  "category": "automation"
+ },
+ {
+  "slug": "tray",
+  "url": "https://status.tray.io",
+  "name": "Tray",
+  "role": "downstream",
+  "category": "automation"
+ },
+ {
+  "slug": "retool",
+  "url": "https://status.retool.com",
+  "name": "Retool",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "typeform",
+  "url": "https://status.typeform.com",
+  "name": "Typeform",
+  "role": "downstream",
+  "category": "forms"
+ },
+ {
+  "slug": "surveymonkey",
+  "url": "https://status.surveymonkey.com",
+  "name": "SurveyMonkey",
+  "role": "downstream",
+  "category": "forms"
+ },
+ {
+  "slug": "jotform",
+  "url": "https://status.jotform.com",
+  "name": "Jotform",
+  "role": "downstream",
+  "category": "forms"
+ },
+ {
+  "slug": "dropbox",
+  "url": "https://status.dropbox.com",
+  "name": "Dropbox",
+  "role": "downstream",
+  "category": "storage"
+ },
+ {
+  "slug": "box",
+  "url": "https://status.box.com",
+  "name": "Box",
+  "role": "downstream",
+  "category": "storage"
+ },
+ {
+  "slug": "wasabi",
+  "url": "https://status.wasabi.com",
+  "name": "Wasabi",
+  "role": "downstream",
+  "category": "storage"
+ },
+ {
+  "slug": "egnyte",
+  "url": "https://status.egnyte.com",
+  "name": "Egnyte",
+  "role": "downstream",
+  "category": "storage"
+ },
+ {
+  "slug": "pandadoc",
+  "url": "https://status.pandadoc.com",
+  "name": "PandaDoc",
+  "role": "downstream",
+  "category": "productivity"
+ },
+ {
+  "slug": "1password",
+  "url": "https://status.1password.com",
+  "name": "1Password",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "duo",
+  "url": "https://status.duo.com",
+  "name": "Duo",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "jumpcloud",
+  "url": "https://status.jumpcloud.com",
+  "name": "JumpCloud",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "fusionauth",
+  "url": "https://status.fusionauth.io",
+  "name": "FusionAuth",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "vanta",
+  "url": "https://status.vanta.com",
+  "name": "Vanta",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "drata",
+  "url": "https://status.drata.com",
+  "name": "Drata",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "ngrok",
+  "url": "https://status.ngrok.com",
+  "name": "ngrok",
+  "role": "downstream",
+  "category": "network"
+ },
+ {
+  "slug": "twingate",
+  "url": "https://status.twingate.com",
+  "name": "Twingate",
+  "role": "downstream",
+  "category": "network"
+ },
+ {
+  "slug": "gusto",
+  "url": "https://status.gusto.com",
+  "name": "Gusto",
+  "role": "downstream",
+  "category": "hr"
+ },
+ {
+  "slug": "rippling",
+  "url": "https://status.rippling.com",
+  "name": "Rippling",
+  "role": "downstream",
+  "category": "hr"
+ },
+ {
+  "slug": "greenhouse",
+  "url": "https://status.greenhouse.io",
+  "name": "Greenhouse",
+  "role": "downstream",
+  "category": "hr"
+ },
+ {
+  "slug": "lever",
+  "url": "https://status.lever.co",
+  "name": "Lever",
+  "role": "downstream",
+  "category": "hr"
+ },
+ {
+  "slug": "lattice",
+  "url": "https://status.lattice.com",
+  "name": "Lattice",
+  "role": "downstream",
+  "category": "hr"
+ },
+ {
+  "slug": "close",
+  "url": "https://status.close.com",
+  "name": "Close",
+  "role": "downstream",
+  "category": "sales"
+ },
+ {
+  "slug": "reddit",
+  "url": "https://www.redditstatus.com",
+  "name": "Reddit",
+  "role": "downstream",
+  "category": "consumer"
+ },
+ {
+  "slug": "medium",
+  "url": "https://medium.statuspage.io",
+  "name": "Medium",
+  "role": "downstream",
+  "category": "consumer"
+ },
+ {
+  "slug": "patreon",
+  "url": "https://status.patreon.com",
+  "name": "Patreon",
+  "role": "downstream",
+  "category": "consumer"
+ },
+ {
+  "slug": "twitch",
+  "url": "https://status.twitch.com",
+  "name": "Twitch",
+  "role": "downstream",
+  "category": "consumer"
+ },
+ {
+  "slug": "duolingo",
+  "url": "https://duolingo.statuspage.io",
+  "name": "Duolingo",
+  "role": "downstream",
+  "category": "consumer"
+ },
+ {
+  "slug": "instructure-canvas",
+  "url": "https://status.instructure.com",
+  "name": "Instructure Canvas",
+  "role": "downstream",
+  "category": "education"
+ },
+ {
+  "slug": "coursera",
+  "url": "https://status.coursera.org",
+  "name": "Coursera",
+  "role": "downstream",
+  "category": "education"
+ },
+ {
+  "slug": "thinkific",
+  "url": "https://status.thinkific.com",
+  "name": "Thinkific",
+  "role": "downstream",
+  "category": "education"
+ },
+ {
+  "slug": "deepgram",
+  "url": "https://status.deepgram.com",
+  "name": "Deepgram",
+  "role": "downstream",
+  "category": "ai"
+ },
+ {
+  "slug": "assemblyai",
+  "url": "https://status.assemblyai.com",
+  "name": "AssemblyAI",
+  "role": "downstream",
+  "category": "ai"
+ },
+ {
+  "slug": "pinecone",
+  "url": "https://status.pinecone.io",
+  "name": "Pinecone",
+  "role": "downstream",
+  "category": "ai"
+ },
+ {
+  "slug": "aptible",
+  "url": "https://status.aptible.com",
+  "name": "Aptible",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "cloud-66",
+  "url": "https://status.cloud66.com",
+  "name": "Cloud 66",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "codefresh",
+  "url": "https://status.codefresh.io",
+  "name": "Codefresh",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "harness",
+  "url": "https://status.harness.io",
+  "name": "Harness",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "octopus-deploy",
+  "url": "https://status.octopus.com",
+  "name": "Octopus Deploy",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "bitrise",
+  "url": "https://status.bitrise.io",
+  "name": "Bitrise",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "expo",
+  "url": "https://status.expo.dev",
+  "name": "Expo",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "doppler",
+  "url": "https://www.dopplerstatus.com",
+  "name": "Doppler",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "akeyless",
+  "url": "https://status.akeyless.io",
+  "name": "Akeyless",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "teleport",
+  "url": "https://status.teleport.sh",
+  "name": "Teleport",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "imperva",
+  "url": "https://status.imperva.com",
+  "name": "Imperva",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "sucuri",
+  "url": "https://status.sucuri.net",
+  "name": "Sucuri",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "gandi",
+  "url": "https://status.gandi.net",
+  "name": "Gandi",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "name-com",
+  "url": "https://status.name.com",
+  "name": "Name.com",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "liquid-web",
+  "url": "https://status.liquidweb.com",
+  "name": "Liquid Web",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "cloudways",
+  "url": "https://status.cloudways.com",
+  "name": "Cloudways",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "paperspace",
+  "url": "https://status.paperspace.com",
+  "name": "Paperspace",
+  "role": "downstream",
+  "category": "infra"
+ },
+ {
+  "slug": "readme",
+  "url": "https://www.readmestatus.com",
+  "name": "ReadMe",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "apify",
+  "url": "https://status.apify.com",
+  "name": "Apify",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "mapbox",
+  "url": "https://status.mapbox.com",
+  "name": "Mapbox",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "radar",
+  "url": "https://status.radar.com",
+  "name": "Radar",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "smarty",
+  "url": "https://status.smarty.com",
+  "name": "Smarty",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "filestack",
+  "url": "https://status.filestack.com",
+  "name": "Filestack",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "uploadcare",
+  "url": "https://status.uploadcare.com",
+  "name": "Uploadcare",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "api-video",
+  "url": "https://status.api.video",
+  "name": "api.video",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "jw-player",
+  "url": "https://status.jwplayer.com",
+  "name": "JW Player",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "liveblocks",
+  "url": "https://liveblocks.statuspage.io",
+  "name": "Liveblocks",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "convex",
+  "url": "https://status.convex.dev",
+  "name": "Convex",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "svix",
+  "url": "https://status.svix.com",
+  "name": "Svix",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "courier",
+  "url": "https://status.courier.com",
+  "name": "Courier",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "statsig",
+  "url": "https://status.statsig.com",
+  "name": "Statsig",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "flagsmith",
+  "url": "https://status.flagsmith.com",
+  "name": "Flagsmith",
+  "role": "downstream",
+  "category": "dev-tools"
+ },
+ {
+  "slug": "frontegg",
+  "url": "https://status.frontegg.com",
+  "name": "Frontegg",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "ping-identity",
+  "url": "https://status.pingidentity.com",
+  "name": "Ping Identity",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "keeper",
+  "url": "https://statuspage.keeper.io",
+  "name": "Keeper",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "proton",
+  "url": "https://status.proton.me",
+  "name": "Proton",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "rapid7",
+  "url": "https://status.rapid7.com",
+  "name": "Rapid7",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "tenable",
+  "url": "https://status.tenable.com",
+  "name": "Tenable",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "qualys",
+  "url": "https://status.qualys.com",
+  "name": "Qualys",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "veracode",
+  "url": "https://status.veracode.com",
+  "name": "Veracode",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "hackerone",
+  "url": "https://www.hackeronestatus.com",
+  "name": "HackerOne",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "bugcrowd",
+  "url": "https://bugcrowd.statuspage.io",
+  "name": "Bugcrowd",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "wiz",
+  "url": "https://status.wiz.io",
+  "name": "Wiz",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "mend",
+  "url": "https://status.mend.io",
+  "name": "Mend",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "socket",
+  "url": "https://status.socket.dev",
+  "name": "Socket",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "onfido",
+  "url": "https://status.onfido.com",
+  "name": "Onfido",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "veriff",
+  "url": "https://status.veriff.com",
+  "name": "Veriff",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "sift",
+  "url": "https://status.sift.com",
+  "name": "Sift",
+  "role": "downstream",
+  "category": "security"
+ },
+ {
+  "slug": "scout-apm",
+  "url": "https://status.scoutapm.com",
+  "name": "Scout APM",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "mezmo",
+  "url": "https://status.mezmo.com",
+  "name": "Mezmo",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "coralogix",
+  "url": "https://status.coralogix.com",
+  "name": "Coralogix",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "lightstep",
+  "url": "https://status.lightstep.com",
+  "name": "Lightstep",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "logrocket",
+  "url": "https://status.logrocket.com",
+  "name": "LogRocket",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "trackjs",
+  "url": "https://status.trackjs.com",
+  "name": "TrackJS",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "xmatters",
+  "url": "https://status.xmatters.com",
+  "name": "xMatters",
+  "role": "downstream",
+  "category": "observability"
+ },
+ {
+  "slug": "atlassian",
+  "url": "https://status.atlassian.com",
+  "name": "Atlassian",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "jira-service-management",
+  "url": "https://jira-service-management.status.atlassian.com",
+  "name": "Jira Service Management",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "jira-product-discovery",
+  "url": "https://jira-product-discovery.status.atlassian.com",
+  "name": "Jira Product Discovery",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "compass",
+  "url": "https://compass.status.atlassian.com",
+  "name": "Compass",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "guru",
+  "url": "https://status.getguru.com",
+  "name": "Guru",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "teamwork",
+  "url": "https://status.teamwork.com",
+  "name": "Teamwork",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "toggl",
+  "url": "https://status.toggl.com",
+  "name": "Toggl",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "harvest",
+  "url": "https://www.harveststatus.com",
+  "name": "Harvest",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "float",
+  "url": "https://status.float.com",
+  "name": "Float",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "productboard",
+  "url": "https://status.productboard.com",
+  "name": "Productboard",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "aha",
+  "url": "https://status.aha.io",
+  "name": "Aha",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "pendo",
+  "url": "https://status.pendo.io",
+  "name": "Pendo",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "appcues",
+  "url": "https://status.appcues.com",
+  "name": "Appcues",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "rudderstack",
+  "url": "https://status.rudderstack.com",
+  "name": "RudderStack",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "appsflyer",
+  "url": "https://status.appsflyer.com",
+  "name": "AppsFlyer",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "adjust",
+  "url": "https://status.adjust.com",
+  "name": "Adjust",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "branch",
+  "url": "https://status.branch.io",
+  "name": "Branch",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "revenuecat",
+  "url": "https://status.revenuecat.com",
+  "name": "RevenueCat",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "drip",
+  "url": "https://status.drip.com",
+  "name": "Drip",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "substack",
+  "url": "https://substack.statuspage.io",
+  "name": "Substack",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "aweber",
+  "url": "https://status.aweber.com",
+  "name": "AWeber",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "omnisend",
+  "url": "https://status.omnisend.com",
+  "name": "Omnisend",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "attentive",
+  "url": "https://attentive.statuspage.io:443",
+  "name": "Attentive",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "postscript",
+  "url": "https://status.postscript.io",
+  "name": "Postscript",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "yotpo",
+  "url": "https://status.yotpo.com",
+  "name": "Yotpo",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "recharge",
+  "url": "https://status.rechargepayments.com",
+  "name": "Recharge",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "shipstation",
+  "url": "https://status.shipstation.com",
+  "name": "ShipStation",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "shippo",
+  "url": "https://status.goshippo.com",
+  "name": "Shippo",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "easypost",
+  "url": "https://www.easypoststatus.com",
+  "name": "EasyPost",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "aftership",
+  "url": "https://www.aftershipstatus.com",
+  "name": "AfterShip",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "avalara",
+  "url": "https://status.avalara.com",
+  "name": "Avalara",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "taxjar",
+  "url": "https://status.taxjar.com",
+  "name": "TaxJar",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "expensify",
+  "url": "https://status.expensify.com",
+  "name": "Expensify",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "marqeta",
+  "url": "https://status.marqeta.com",
+  "name": "Marqeta",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "dwolla",
+  "url": "https://status.dwolla.com",
+  "name": "Dwolla",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "lithic",
+  "url": "https://status.lithic.com",
+  "name": "Lithic",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "alpaca",
+  "url": "https://status.alpaca.markets",
+  "name": "Alpaca",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "alchemy",
+  "url": "https://status.alchemy.com",
+  "name": "Alchemy",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "infura",
+  "url": "https://status.infura.io",
+  "name": "Infura",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "quicknode",
+  "url": "https://status.quicknode.com",
+  "name": "QuickNode",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "circle",
+  "url": "https://status.circle.com",
+  "name": "Circle",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "bitgo",
+  "url": "https://status.bitgo.com",
+  "name": "BitGo",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "fireblocks",
+  "url": "https://status.fireblocks.com",
+  "name": "Fireblocks",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "aircall",
+  "url": "https://status.aircall.com",
+  "name": "Aircall",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "dialpad",
+  "url": "https://status.dialpad.com",
+  "name": "Dialpad",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "callrail",
+  "url": "https://status.callrail.com",
+  "name": "CallRail",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "olark",
+  "url": "https://status.olark.com",
+  "name": "Olark",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "tidio",
+  "url": "https://status.tidio.com",
+  "name": "Tidio",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "talkdesk",
+  "url": "https://status.talkdesk.com",
+  "name": "Talkdesk",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "copper",
+  "url": "https://status.copper.com",
+  "name": "Copper",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "zoominfo",
+  "url": "https://status.zoominfo.com",
+  "name": "ZoomInfo",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "chili-piper",
+  "url": "https://status.chilipiper.com",
+  "name": "Chili Piper",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "highspot",
+  "url": "https://status.highspot.com",
+  "name": "Highspot",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "ashby",
+  "url": "https://status.ashbyhq.com",
+  "name": "Ashby",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "smartrecruiters",
+  "url": "https://status.smartrecruiters.com",
+  "name": "SmartRecruiters",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "justworks",
+  "url": "https://status.justworks.com",
+  "name": "Justworks",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "dropbox-sign",
+  "url": "https://status.hellosign.com",
+  "name": "Dropbox Sign",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "signnow",
+  "url": "https://status.signnow.com",
+  "name": "signNow",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "qualtrics",
+  "url": "https://status.qualtrics.com",
+  "name": "Qualtrics",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "kaltura",
+  "url": "https://status.kaltura.com",
+  "name": "Kaltura",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "kajabi",
+  "url": "https://status.kajabi.com",
+  "name": "Kajabi",
+  "role": "downstream",
+  "category": "saas"
+ },
+ {
+  "slug": "circle-community",
+  "url": "https://status.circle.so",
+  "name": "Circle Community",
+  "role": "downstream",
+  "category": "saas"
+ }
+]

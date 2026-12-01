@@ -29,7 +29,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database and to Neon (shared tables only), finish 12-02 03:29
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
-- [ ] 2.5 Worker collector — normaliser parity done 12-02 00:27; collector, snapshot, API and Miniflare tests not started
+- [!] 2.5 Worker collector — normaliser parity (golden) 12-02 03:50; shard collector, buffered Neon flush, /v1 API and cron entry written and unit-tested 12-02 04:02 (19 Worker tests); not deployed: first Worker deploy needs H4, and the 2-hour observation and Miniflare run come after it
 - [ ] 2.6 Neon seed
 - [x] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); H5 approved by the builder, task FaultLinesNightly created by the lead session (daily 03:00, Ready); the same command run by hand 12-02 03:53 wrote the log and honoured the 20 h skip; the first scheduled run is 03-12-2026 03:00
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)

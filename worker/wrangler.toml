@@ -1,0 +1,15 @@
+name = "faultlines-collector"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/3 * * * *"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"  # filled by Terraform (step 2.11) or `wrangler kv namespace create`
+
+[vars]
+USER_AGENT = "FaultLinesResearch/0.1 (+https://github.com/iamnikhil-adev/fault-lines)"
+# secret, set with `wrangler secret put`: NEON_COLLECTOR_URL

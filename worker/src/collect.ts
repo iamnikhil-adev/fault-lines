@@ -20,8 +20,10 @@ type Host = {
   failures: number;
   openUntil: number; // breaker: no requests before this time; the first one after is a probe
   seen: Record<string, string>; // incident code -> fingerprint of its history entry
+  open: Record<string, OpenIncident>; // unresolved incidents, served by /v1/open-incidents
 };
-type State = { hosts: Record<string, Host> };
+export type OpenIncident = { title: string; impact: string; created_at: string };
+export type State = { hosts: Record<string, Host> };
 export type Listed = {
   code: string;
   name: string;
@@ -42,7 +44,7 @@ export type ShardResult = {
   subrequests: number;
 };
 
-const stateKey = (shard: number): string => `state:${shard}`;
+export const stateKey = (shard: number): string => `state:${shard}`;
 
 async function fingerprint(entry: Listed): Promise<string> {
   const text = `${entry.impact}|${entry.timestamp}|${entry.message}`;
@@ -80,7 +82,7 @@ export async function runShard(shard: number, services: Service[], deps: Deps): 
   const originals = structuredClone(state);
 
   for (const service of services) {
-    const host = (state.hosts[service.slug] ??= { failures: 0, openUntil: 0, seen: {} });
+    const host = (state.hosts[service.slug] ??= { failures: 0, openUntil: 0, seen: {}, open: {} });
     if (deps.now() < host.openUntil) {
       result.hostsSkippedBreaker++;
       continue;
@@ -118,6 +120,17 @@ export async function runShard(shard: number, services: Service[], deps: Deps): 
         }
         const normalised = await statuspage(service.slug, [JSON.parse(await detail.text())]);
         result.changed.push(...normalised.incidents);
+        for (const item of normalised.incidents) {
+          if (item.resolved_at === null) {
+            host.open[item.external_id] = {
+              title: item.title,
+              impact: item.impact,
+              created_at: item.created_at,
+            };
+          } else {
+            delete host.open[item.external_id];
+          }
+        }
         result.quarantine.push(...normalised.quarantine);
         host.seen[entry.code] = prints.get(entry.code)!;
       }
