@@ -29,7 +29,7 @@ Times are IST wall-clock. Up to 12-02 00:03 they are reconstructed from commit t
 - [!] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, apply blocked on H1/H2
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
-- [ ] 2.5 Worker collector
+- [ ] 2.5 Worker collector — normaliser parity done 12-02 00:27; collector, snapshot, API and Miniflare tests not started
 - [ ] 2.6 Neon seed
 - [ ] 2.7 `sync` skeleton and scheduling
 - [ ] 2.8 Backups and restore

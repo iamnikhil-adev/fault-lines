@@ -12,13 +12,16 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Annotated, Any
 
-from pydantic import AwareDatetime, BaseModel, ValidationError
+from pydantic import AwareDatetime, BaseModel, BeforeValidator, ValidationError
 
 NAMESPACE = uuid.uuid5(uuid.NAMESPACE_URL, "https://github.com/fault-lines")
 LATE_POST = timedelta(minutes=5)
 SURROGATE = re.compile("[\ud800-\udfff]")
+
+ZONED = re.compile(r"\d{4}-\d\d-\d\d[T ]\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:?\d\d)", re.ASCII)
+DIGITS = re.compile(r"-?\d+", re.ASCII)
 
 Canonical = dict[str, Any]
 
@@ -32,6 +35,23 @@ class Result:
 # --- inbound shapes (validation at the boundary) ------------------------------
 
 
+# The same inputs must pass here and in the Worker, so pydantic's looser coercions are refused.
+def _zoned_text(value: object) -> object:
+    if not (isinstance(value, str) and ZONED.fullmatch(value)):
+        raise ValueError("not a zoned timestamp")
+    return value
+
+
+def _integer(value: object) -> object:
+    if type(value) is int or (isinstance(value, str) and DIGITS.fullmatch(value)):
+        return value
+    raise ValueError("not an integer")
+
+
+Time = Annotated[AwareDatetime, BeforeValidator(_zoned_text)]
+Int = Annotated[int, BeforeValidator(_integer)]
+
+
 class _Component(BaseModel):
     name: str
 
@@ -40,7 +60,7 @@ class _SpUpdate(BaseModel):
     id: str
     status: str
     body: str | None = None
-    created_at: AwareDatetime
+    created_at: Time
     affected_components: list[_Component] | None = None
 
 
@@ -48,24 +68,24 @@ class _SpIncident(BaseModel):
     id: str
     name: str
     impact: str
-    created_at: AwareDatetime
-    resolved_at: AwareDatetime | None = None
-    scheduled_for: AwareDatetime | None = None
+    created_at: Time
+    resolved_at: Time | None = None
+    scheduled_for: Time | None = None
     incident_updates: list[_SpUpdate]
 
 
 class _GcpUpdate(BaseModel):
-    when: AwareDatetime
-    created: AwareDatetime
+    when: Time
+    created: Time
     text: str
     status: str
 
 
 class _GcpIncident(BaseModel):
     id: str
-    begin: AwareDatetime
-    created: AwareDatetime
-    end: AwareDatetime | None = None
+    begin: Time
+    created: Time
+    end: Time | None = None
     external_desc: str
     severity: str
     status_impact: str
@@ -74,15 +94,15 @@ class _GcpIncident(BaseModel):
 
 class _AwsLog(BaseModel):
     message: str
-    status: int
-    timestamp: int
+    status: Int
+    timestamp: Int
 
 
 class _AwsEvent(BaseModel):
     arn: str
     summary: str
-    status: int
-    date: int
+    status: Int
+    date: Int
     event_log: list[_AwsLog]
 
 
@@ -99,6 +119,12 @@ def content_hash(value: object) -> str:
 
 def clean(text: str) -> str:
     return SURROGATE.sub("�", text.replace("\r\n", "\n").replace("\x00", ""))
+
+
+def to_millis(moment: datetime) -> datetime:
+    """UTC with anything finer than a millisecond dropped, as the Worker sees it."""
+    moment = moment.astimezone(UTC)
+    return moment.replace(microsecond=moment.microsecond // 1000 * 1000)
 
 
 def iso(moment: datetime) -> str:
@@ -129,7 +155,7 @@ def _build(
     updates: list[_Update],
     first_components: Callable[[str], list[str]] | None = None,
 ) -> Canonical:
-    ordered = sorted(updates, key=lambda u: (u.created_at, u.external_id))
+    ordered = sorted(updates, key=lambda u: (to_millis(u.created_at), u.external_id))
     rows = []
     for update in ordered:
         row = {
@@ -154,7 +180,8 @@ def _build(
         "created_at": iso(created_at),
         "resolved_at": iso(resolved_at) if resolved_at else None,
         # PLAN 3.4: no platform flag, so late-posted = first update after, or <=5 min before, end
-        "backfilled": resolved_at is not None and first_post >= resolved_at - LATE_POST,
+        "backfilled": resolved_at is not None
+        and to_millis(first_post) >= to_millis(resolved_at) - LATE_POST,
         "components": components,
     }
     incident["content_hash"] = content_hash(incident)

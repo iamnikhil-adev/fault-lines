@@ -24,6 +24,19 @@ jobs:
         working-directory: web
         run: npm ci && npm run build
 
+  worker:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: worker
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: "26"
+      - run: npm ci
+      - run: npm run check
+
   migrations:
     runs-on: ubuntu-24.04
     services:

@@ -17,6 +17,24 @@
       "created_at": "2025-01-01T00:00:00Z",
       "incident_updates": []
     },
+    {
+      "id": "epoch-number-time",
+      "name": "A number is not a timestamp",
+      "impact": "minor",
+      "created_at": 1735689600,
+      "incident_updates": []
+    },
+    {
+      "id": "sub-millisecond",
+      "name": "Ordering ignores digits beyond milliseconds",
+      "impact": "minor",
+      "created_at": "2025-01-01T00:00:00Z",
+      "resolved_at": "2025-01-01T00:05:00.0001Z",
+      "incident_updates": [
+        { "id": "b", "status": "x", "body": "b", "created_at": "2025-01-01T00:00:00.0001Z" },
+        { "id": "a", "status": "x", "body": "a", "created_at": "2025-01-01T00:00:00.0009Z" }
+      ]
+    },
     "not an object",
     null,
     {

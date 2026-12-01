@@ -50,8 +50,10 @@ def test_statuspage_rules() -> None:
 
 def test_malformed_rows_are_quarantined_and_good_rows_survive() -> None:
     result = run(FIXTURES / "statuspage_malformed.json")
-    assert [i["external_id"] for i in result.incidents] == ["good"]
-    assert len(result.quarantine) == 5
+    assert [i["external_id"] for i in result.incidents] == ["sub-millisecond", "good"]
+    fine = result.incidents[0]
+    assert [u["external_id"] for u in fine["updates"]] == ["a", "b"] and fine["backfilled"]
+    assert len(result.quarantine) == 6
 
 
 def test_cloud_rules() -> None:
