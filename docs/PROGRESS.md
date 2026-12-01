@@ -26,7 +26,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 
 ## Phase 2. Foundation
 - [ ] 2.1 Final service list + aliases
-- [!] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database 12-02 01:47 (20 tables, grants checked); Neon blocked on H1
+- [x] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database and to Neon (shared tables only), finish 12-02 03:29
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
 - [ ] 2.5 Worker collector — normaliser parity done 12-02 00:27; collector, snapshot, API and Miniflare tests not started
