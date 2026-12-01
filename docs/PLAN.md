@@ -108,7 +108,9 @@ Output: `docs/week1-gate.md`.
 Cloudflare Worker (cron "*/3 * * * *": 10 shards × 25 services = all services every 30 min)
   1. load host state from KV: ETag, circuit-breaker state, last content hash
   2. conditional fetch per host (304 → skip); parse only changed feeds
-  3. upsert changes to Neon over its HTTP driver (natural keys; change_seq bumped on edit)
+  3. queue changed rows and run records in KV; flush them to Neon over its HTTP driver once per
+     30-minute cycle (natural keys; change_seq bumped on edit). Live status does not wait for
+     the flush; only the Neon history lags (decision 2026-12-02)
   4. update the live snapshot from: changed feeds + previous snapshot + the latest release
      aggregates (edges, per-provider history, tabular duration model) — no Neon reads
   5. write snapshot version to KV, then switch the `latest` pointer (atomic publish)
@@ -297,7 +299,7 @@ Least-privilege database roles (`collector`, `analysis`, read-only); TLS to Neon
 | Neon compute | ≈44 CU-h/month | 100 |
 | Neon storage | ≈205 MB | 1 GB |
 | Vercel | static pages + assets | 1M invocations, 100 GB transfer/month |
-| KV writes | ~500/day (snapshots + host state) | **[to verify]** |
+| KV writes | at most one per changed shard-state per run, none when nothing changed; measured in G10 and 2.5 against the limit of 1,000/day (verified 2026-12-01) | 1,000/day |
 | Actions | CI + daily job (public repo) | Free |
 
 ### 11.9 Keep-alive
