@@ -16,7 +16,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 1.1 Candidate service list — start 12-01 23:30, finish 12-01 23:51
 - [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:06
 - [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
-- [!] 1.4 Pilot backfill — blocked on H1 (user agent, terms) and H2; terms links for the 75 pilot hosts collected 12-02 03:36 in docs/terms-review.md, awaiting the builder's review
+- [!] 1.4 Pilot backfill — blocked on H1 (user agent, terms) and H2; terms links for the 75 pilot hosts collected 12-02 03:36 in docs/terms-review.md, awaiting the builder's review; builder cleared all 75 pilot hosts, bulk fetch started 12-02 03:53
 - [!] 1.5 Labelling tool v0 + G2 — tool built and checked on made-up data 12-02 00:23; G2 blocked on H1, H2, H3
 - [!] 1.6 G3 signal test — code and synthetic tests 12-01 23:55 to 12-02 00:01, G3 runner 12-02 00:23; run blocked on H1, H2
 - [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
@@ -31,7 +31,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 2.4 Full backfill
 - [ ] 2.5 Worker collector — normaliser parity done 12-02 00:27; collector, snapshot, API and Miniflare tests not started
 - [ ] 2.6 Neon seed
-- [!] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); scheduled task awaits H5 approval
+- [x] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); H5 approved by the builder, task FaultLinesNightly created by the lead session (daily 03:00, Ready); the same command run by hand 12-02 03:53 wrote the log and honoured the 20 h skip; the first scheduled run is 03-12-2026 03:00
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
 - [ ] 2.9 Bare site
 - [ ] 2.10 Scroll test page + design direction
