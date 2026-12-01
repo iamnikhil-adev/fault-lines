@@ -2,22 +2,24 @@
 
 `[x]` done (all acceptance checks pass) · `[ ]` not done · `[!]` blocked (see blockers.md)
 
+Times are IST wall-clock. Up to 12-02 00:03 they are reconstructed from commit timestamps, so starts are approximate. Steps overlap because downloads and probes run in the background.
+
 ## Phase 0. Setup
-- [x] 0.1 Project root and repository
-- [!] 0.2 Accounts (H1)
-- [!] 0.3 VM provisioning
-- [!] 0.4 Python and CI scaffold
-- [ ] 0.5 G5 toolchain test
+- [x] 0.1 Project root and repository — start 12-01 23:07, finish 12-01 23:10
+- [!] 0.2 Accounts (H1) — start 12-01 23:10, blocked on H1
+- [!] 0.3 VM provisioning — start 12-01 23:10, script done 12-01 23:18, blocked on H2
+- [!] 0.4 Python and CI scaffold — start 12-01 23:18, local checks 12-01 23:24, blocked on H1
+- [ ] 0.5 G5 toolchain test — start 12-01 23:25
 
 ## Phase 1. Week-1 gate
-- [x] 1.0 Pre-registration (commit 47b5eb93f3f29b0f3c7741d856467b45b5b3077a)
-- [x] 1.1 Candidate service list
-- [ ] 1.2 History depth probe (G1)
-- [x] 1.3 Cloud sources (G1)
+- [x] 1.0 Pre-registration (commit 99fce21d419816a8e1c368e622c9be5479d22b22) — start 12-01 23:24, finish 12-01 23:25
+- [x] 1.1 Candidate service list — start 12-01 23:30, finish 12-01 23:51
+- [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:08
+- [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
 - [ ] 1.4 Pilot backfill
 - [ ] 1.5 Labelling tool v0 + G2
-- [ ] 1.6 G3 signal test
-- [x] 1.7 G8 prior work
+- [ ] 1.6 G3 signal test — code 12-01 23:55 to 12-02 00:01
+- [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
 - [ ] 1.8 G9 VirtualBox
 - [ ] 1.9 G10 Worker CPU test
 - [ ] 1.10 Gate decision

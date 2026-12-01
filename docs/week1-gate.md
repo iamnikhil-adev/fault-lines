@@ -2,7 +2,7 @@
 
 Filled in as checks run. A check without a number has not been run.
 
-## G1 Coverage: not yet decided
+## G1 Coverage: Statuspage part passes; AWS falls back
 
 ### Clouds (`python -m collector.probe_cloud`, output `results/cloud_depth.json`, 2026-12-01)
 
@@ -18,7 +18,17 @@ map without it, stated".
 
 ### Statuspage services with at least 2 years of history (needs ≥ 80)
 
-Pending: `python -m collector.probe_history`.
+`python -m collector.probe_history`, output `data/history_depth.csv`, 2026-12-01; 0 HTTP 429.
+
+| Statuspage services probed | with ≥ 2 years | upstream | downstream | with ≥ 1 year |
+|---|---|---|---|---|
+| 286 | **270** | 25 | 245 | 275 |
+
+**Pass** (270 ≥ 80). Depth is the first month holding an incident; terms review and the English
+and inclusion rules (step 2.1) have not been applied yet.
+
+**G1 decision:** coverage passes; Google Cloud meets the 1-year rule through its history pages;
+AWS does not yet, so the plan's fallback applies to AWS until the builder says otherwise.
 
 ## G8 Prior work: pass with a caveat
 
