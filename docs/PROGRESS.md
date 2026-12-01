@@ -7,7 +7,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 ## Phase 0. Setup
 - [x] 0.1 Project root and repository — start 12-01 23:07, finish 12-01 23:10
 - [!] 0.2 Accounts (H1) — start 12-01 23:10, blocked on H1
-- [!] 0.3 VM provisioning — start 12-01 23:10, script done 12-01 23:18, blocked on H2
+- [!] 0.3 VM provisioning — start 12-01 23:10, script done 12-01 23:18, VM provisioned by the lead session; pgvector, redis, GPU checks pass; "second run changes: 0" awaiting the lead's output
 - [!] 0.4 Python and CI scaffold — start 12-01 23:18, local checks 12-01 23:24, blocked on H1
 - [x] 0.5 G5 toolchain test — start 12-01 23:25 (downloads in background), finish 12-02 01:07
 
@@ -26,7 +26,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 
 ## Phase 2. Foundation
 - [ ] 2.1 Final service list + aliases
-- [!] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, apply blocked on H1/H2
+- [!] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database 12-02 01:47 (20 tables, grants checked); Neon blocked on H1
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
 - [ ] 2.5 Worker collector — normaliser parity done 12-02 00:27; collector, snapshot, API and Miniflare tests not started
