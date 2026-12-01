@@ -72,6 +72,9 @@ def is_final(path: Path) -> bool:
         return False
 
 
+PER_HOST_WORKERS = 4  # requests in flight per host; the rate limiter still spaces them 1 s apart
+
+
 def backfill_statuspage(
     fetcher: Fetcher, slug: str, url: str, pages: int, raw: Path = RAW
 ) -> dict[str, Any]:
@@ -83,33 +86,38 @@ def backfill_statuspage(
         "failed": 0,
         "bad_pages": 0,
     }
-    codes: dict[str, None] = {}  # ordered set
-    for number in range(1, pages + 1):
+
+    def listing(number: int) -> list[dict[str, Any]] | None:
         reply = fetcher.get(f"{url}/history.json?page={number}")
         try:
-            months = json.loads(reply.body)["months"] if reply.ok else None
+            return json.loads(reply.body)["months"] if reply.ok else None
         except (ValueError, KeyError, TypeError):
-            months = None
-        if months is None:
-            report["bad_pages"] += 1
-            continue
-        for month in months:
-            for incident in month["incidents"]:
-                code = str(incident.get("code", ""))
-                if code.isalnum() and incident.get("impact") != "maintenance":
-                    codes[code] = None
-    report["listed"] = len(codes)
-    for code in codes:
+            return None
+
+    def detail(code: str) -> str:
         path = raw / slug / "incidents" / f"{code}.json.gz"
         if path.exists() and is_final(path):
-            report["present"] += 1
-            continue
+            return "present"
         reply = fetcher.get(f"{url}/incidents/{code}.json")
-        if reply.ok:
-            save(path, reply.body)
-            report["saved"] += 1
-        else:
-            report["failed"] += 1
+        if not reply.ok:
+            return "failed"
+        save(path, reply.body)
+        return "saved"
+
+    codes: dict[str, None] = {}  # ordered set
+    with ThreadPoolExecutor(PER_HOST_WORKERS) as pool:
+        for months in pool.map(listing, range(1, pages + 1)):
+            if months is None:
+                report["bad_pages"] += 1
+                continue
+            for month in months:
+                for incident in month["incidents"]:
+                    code = str(incident.get("code", ""))
+                    if code.isalnum() and incident.get("impact") != "maintenance":
+                        codes[code] = None
+        report["listed"] = len(codes)
+        for outcome in pool.map(detail, codes):
+            report[outcome] += 1
     print(report, flush=True)
     return report
 

@@ -17,7 +17,7 @@ from protego import Protego
 DEFAULT_USER_AGENT = "FaultLinesResearch/0.1"
 HOST_INTERVAL = 1.0  # at most 1 request/second per host
 GLOBAL_INTERVAL = 0.2  # at most 5 requests/second overall
-TIMEOUT = 15
+TIMEOUT = 40  # some Statuspage hosts need 15 s or more for a history page
 MAX_BYTES = 20_000_000
 
 
