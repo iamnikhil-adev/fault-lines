@@ -3,7 +3,7 @@
 `[x]` done (all acceptance checks pass) · `[ ]` not done · `[!]` blocked (see blockers.md)
 
 ## Phase 0. Setup
-- [ ] 0.1 Project root and repository
+- [x] 0.1 Project root and repository
 - [ ] 0.2 Accounts (H1)
 - [ ] 0.3 VM provisioning
 - [ ] 0.4 Python and CI scaffold
