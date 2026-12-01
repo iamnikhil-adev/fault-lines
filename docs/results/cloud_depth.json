@@ -1,0 +1,40 @@
+{
+  "probed_on": "2026-12-01",
+  "gcp": {
+    "incidents_json": {
+      "count": 8,
+      "earliest": "2026-02-27",
+      "latest": "2026-10-20"
+    },
+    "product_history_pages": {
+      "products": 238,
+      "failed": 0,
+      "distinct_incident_links": 758,
+      "earliest": "2021-12-07"
+    }
+  },
+  "aws": {
+    "source": "https://history-events-us-west-2-prod.s3.amazonaws.com/historyevents.json",
+    "events": 30,
+    "earliest": "2026-01-28",
+    "latest": "2026-11-15"
+  },
+  "statuspage_compatible_sample": {
+    "url": "https://status.openai.com/api/v2/incidents.json",
+    "incidents": 25,
+    "with_embedded_updates": 25,
+    "incident_keys": [
+      "created_at",
+      "id",
+      "impact",
+      "incident_updates",
+      "monitoring_at",
+      "name",
+      "page_id",
+      "resolved_at",
+      "status",
+      "updated_at"
+    ]
+  },
+  "http_429": 0
+}

@@ -4,16 +4,16 @@
 
 ## Phase 0. Setup
 - [x] 0.1 Project root and repository
-- [ ] 0.2 Accounts (H1)
-- [ ] 0.3 VM provisioning
-- [ ] 0.4 Python and CI scaffold
+- [!] 0.2 Accounts (H1)
+- [!] 0.3 VM provisioning
+- [!] 0.4 Python and CI scaffold
 - [ ] 0.5 G5 toolchain test
 
 ## Phase 1. Week-1 gate
 - [x] 1.0 Pre-registration (commit 47b5eb93f3f29b0f3c7741d856467b45b5b3077a)
 - [x] 1.1 Candidate service list
 - [ ] 1.2 History depth probe (G1)
-- [ ] 1.3 Cloud sources (G1)
+- [x] 1.3 Cloud sources (G1)
 - [ ] 1.4 Pilot backfill
 - [ ] 1.5 Labelling tool v0 + G2
 - [ ] 1.6 G3 signal test
