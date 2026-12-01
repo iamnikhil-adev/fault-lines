@@ -58,7 +58,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 4.7 Materialised views + release publish
 
 ## Phase 5. RAG and backend essentials
-- [ ] 5.1 Corpus and indexes
+- [x] 5.1 Corpus and indexes — start 12-02 05:00, finish 12-02 04:56: 21,142 chunks and embeddings from the 44 services loaded so far (GPU, 90 s); sizes in capacity.md; re-run after the full load
 - [ ] 5.2 Retrieval + eval set
 - [ ] 5.3 Generation + Redis cache
 - [ ] 5.4 Security + faithfulness
