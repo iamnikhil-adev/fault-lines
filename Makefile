@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test
+.PHONY: setup check lint types test migrate test-db
 
 setup:
 	uv sync --locked
@@ -20,3 +20,14 @@ types:
 
 test:
 	$(UV_RUN) pytest -q
+
+# Apply migrations to DATABASE_URL (the VM database by default).
+MIGRATIONS = -d infra/migrations/shared -d infra/migrations/vm
+DATABASE_URL ?= postgres:///faultlines?host=/var/run/postgresql
+migrate:
+	DATABASE_URL="$(DATABASE_URL)" dbmate --no-dump-schema $(MIGRATIONS) up
+
+# Drops and recreates the scratch database named in SCRATCH_URL.
+SCRATCH_URL ?= postgres:///faultlines_scratch?host=/var/run/postgresql
+test-db:
+	DATABASE_URL="$(SCRATCH_URL)" bash infra/test_migrations.sh

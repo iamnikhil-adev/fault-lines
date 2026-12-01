@@ -16,17 +16,17 @@ Times are IST wall-clock. Up to 12-02 00:03 they are reconstructed from commit t
 - [x] 1.1 Candidate service list — start 12-01 23:30, finish 12-01 23:51
 - [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:08
 - [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
-- [ ] 1.4 Pilot backfill
+- [!] 1.4 Pilot backfill — blocked on H1 (user agent, terms) and H2
 - [ ] 1.5 Labelling tool v0 + G2
 - [ ] 1.6 G3 signal test — code 12-01 23:55 to 12-02 00:01
 - [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
-- [ ] 1.8 G9 VirtualBox
+- [x] 1.8 G9 VirtualBox — skipped (no VirtualBox), 12-02 00:10
 - [ ] 1.9 G10 Worker CPU test
 - [ ] 1.10 Gate decision
 
 ## Phase 2. Foundation
 - [ ] 2.1 Final service list + aliases
-- [ ] 2.2 Schema and migrations
+- [!] 2.2 Schema and migrations — start 12-02 00:11, scratch checks pass 12-02 00:18, apply blocked on H1/H2
 - [ ] 2.3 Python adapters and normaliser
 - [ ] 2.4 Full backfill
 - [ ] 2.5 Worker collector

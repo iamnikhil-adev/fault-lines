@@ -24,3 +24,12 @@
 - All need Postgres in the VM. The 1.6 code and its synthetic tests are done.
 
 ### 1.9 G10 Worker test: waiting for H1 and H4
+
+### 2.2 apply to VM and Neon: waiting for H1 and H2
+- Up/down/up and `change_seq` checks pass on a scratch database. Applying needs the VM database and `NEON_URL`.
+
+### 1.4 also needs two answers before the bulk fetch
+- Crawler user agent wording (H1 question 3). A4 requires the string in `.env.example`, which
+  still has `<user>`.
+- Terms of use: PLAN 3.5 says robots.txt and terms are checked per host. Only robots.txt has been
+  checked. Needed: the builder reviews the pilot hosts' terms, or says how to handle them.

@@ -34,3 +34,7 @@ AWS does not yet, so the plan's fallback applies to AWS until the builder says o
 
 Eight sources in `prior-work.md`. No public, statistically validated dependency map built from
 status pages was found; StatusGator offers undocumented "relationships" in its product.
+
+## G9 VirtualBox: skipped
+
+VirtualBox is not installed (checked 2026-12-02). G9 skipped, WSL2 default.

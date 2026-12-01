@@ -24,6 +24,26 @@ jobs:
         working-directory: web
         run: npm ci && npm run build
 
+  migrations:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: dbmate
+        run: |
+          curl -fsSL -o /tmp/dbmate https://github.com/amacneil/dbmate/releases/download/v2.38.2/dbmate-linux-amd64
+          echo "4c6059e4e52558605d39e8c8075f3b15f96cac293043c0c71bb464d8950f235c  /tmp/dbmate" | sha256sum -c -
+          sudo install -m 755 /tmp/dbmate /usr/local/bin/dbmate
+      - run: psql postgres://postgres@127.0.0.1:5432/postgres -qc "create role collector; create role analysis; create role readonly"
+      - run: make test-db SCRATCH_URL="postgres://postgres@127.0.0.1:5432/scratch?sslmode=disable"
+
   gitleaks:
     runs-on: ubuntu-24.04
     steps:
