@@ -32,3 +32,4 @@ __pycache__/
 
 # private planning notes: kept on disk, never published
 docs/history/
+docs/h1-h2.md
