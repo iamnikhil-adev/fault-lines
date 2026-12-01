@@ -32,7 +32,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 2.5 Worker collector — normaliser parity done 12-02 00:27; collector, snapshot, API and Miniflare tests not started
 - [ ] 2.6 Neon seed
 - [!] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); scheduled task awaits H5 approval
-- [ ] 2.8 Backups and restore
+- [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
 - [ ] 2.9 Bare site
 - [ ] 2.10 Scroll test page + design direction
 - [ ] 2.11 Terraform

@@ -3,7 +3,7 @@
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync
+.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test
 
 setup:
 	uv sync --locked
@@ -57,3 +57,10 @@ g3:
 # Pull from Neon, run the later stages, write a release (step 2.7). Needs NEON_READONLY_URL.
 sync:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.sync
+
+# Nightly dump plus the encrypted offsite copy (step 2.8), and the restore test.
+backup:
+	bash infra/backup.sh
+
+restore-test:
+	bash infra/restore_test.sh

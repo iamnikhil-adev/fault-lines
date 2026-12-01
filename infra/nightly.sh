@@ -22,6 +22,9 @@ echo "$(date -Is) sync started" >>"$log"
 if make sync >>"$log" 2>&1; then
   touch "$stamp"
   echo "$(date -Is) sync ok" >>"$log"
+  # a failed backup is logged loudly but does not undo the sync
+  make backup >>"$log" 2>&1 && echo "$(date -Is) backup ok" >>"$log" ||
+    echo "$(date -Is) backup FAILED" >>"$log"
 else
   echo "$(date -Is) sync FAILED" >>"$log"
   exit 1
