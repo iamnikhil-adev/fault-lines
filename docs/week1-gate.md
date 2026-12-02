@@ -126,3 +126,5 @@ fallback (collector on the builder's laptop, freshness only while it is on) stay
 not used. This is a judgement call against the plan's wording; the builder can overrule it.
 
 Builder decision (relayed 2026-12-02 12:25 UTC): keep the Cloudflare Worker on the 30-shard setup. The 100-run measurement above does not reach the 10 ms p95 line (p95 20.3 ms, 37% of runs over 10 ms, p99 28.7 ms; every run ended `success`). The laptop fallback was not taken on this measurement; the gap to the pre-registered line stays open and is reported as such.
+
+**G10 final status (2026-12-02):** failed as written; the builder accepted the Worker as the collector with these measured figures ("Accept Worker"). Latest 100 runs (12:34 to 14:13 UTC): p50 8.4 ms, p95 22.1 ms, p99 27.0 ms, 42% of runs over 10 ms, all `success`. Recorded in docs/deviations.md.
