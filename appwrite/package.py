@@ -20,6 +20,9 @@ def build() -> bytes:
     files = {
         "main.py": (ROOT / "appwrite/collector/main.py").read_bytes(),
         "services.json": json.dumps(slim, separators=(",", ":")).encode(),
+        "neon.py": (ROOT / "appwrite/collector/neon.py").read_bytes(),
+        "normalise.py": (ROOT / "collector/normalise.py").read_bytes(),  # used only with Neon on
+        "requirements.txt": b"pydantic>=2.11,<3",
     }
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as archive:

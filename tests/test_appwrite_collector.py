@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import sys
 from pathlib import Path
 from types import ModuleType
 from typing import Any
@@ -135,3 +136,83 @@ def test_open_list_orders_by_severity_then_newest_and_the_site_row_stays_inside_
     row = m.site_row("2026-12-02T10:00:00+00:00", 280, 286, many)
     assert row["open_count"] == 400 and len(row["open_json"]) <= m.SITE_JSON_LIMIT
     assert 0 < len(json.loads(row["open_json"])) < 400
+
+
+# --- the optional Neon writer ------------------------------------------------------------------
+
+sys.path.insert(0, str(ROOT / "collector"))  # normalise.py, which package.py ships beside main.py
+import neon  # noqa: E402  (found through the sys.path entry main.py adds)
+
+
+def sp_detail() -> dict[str, Any]:
+    return {
+        "id": "abc123",
+        "name": "API errors",
+        "impact": "major",
+        "created_at": "2026-12-02T10:00:00.000Z",
+        "resolved_at": None,
+        "incident_updates": [
+            {
+                "id": "u1",
+                "status": "investigating",
+                "body": "Looking into it",
+                "created_at": "2026-12-02T10:01:00.000Z",
+                "affected_components": [{"name": "API"}],
+            }
+        ],
+    }
+
+
+def test_the_neon_batch_matches_the_workers_statements_and_ends_with_the_run_row() -> None:
+    import normalise
+
+    result = normalise.statuspage("acme", [sp_detail()])
+    run = {
+        "started_at": "a",
+        "finished_at": "b",
+        "hosts_ok": 1,
+        "hosts_failed": 0,
+        "hosts_skipped_breaker": 0,
+    }
+    batch = neon.statements(result.incidents, result.quarantine, run)
+    assert [s["query"] for s in batch] == [neon.INCIDENT, neon.UPDATE, neon.COMPONENT, neon.RUN]
+    assert batch[0]["params"][:3] == [result.incidents[0]["uid"], "acme", "abc123"]
+    assert batch[-1]["params"] == [-1, "a", "b", 1, 0, 0, 1]
+
+
+def test_send_posts_one_batch_to_the_hosts_sql_endpoint_and_checks_every_result() -> None:
+    seen: dict[str, Any] = {}
+
+    def post(url: str, headers: dict[str, str], body: bytes) -> dict[str, Any]:
+        seen.update(url=url, headers=headers, queries=json.loads(body)["queries"])
+        return {"results": [{}] * len(seen["queries"])}
+
+    conn = "postgresql://u:secret@ep-x-pooler.eu.aws.neon.tech/db?sslmode=require"
+    assert neon.send(conn, [{"query": "select 1", "params": []}], post) == 1
+    assert seen["url"] == "https://ep-x-pooler.eu.aws.neon.tech/sql"
+    assert seen["headers"]["Neon-Connection-String"] == conn
+    try:
+        neon.send(conn, [{"query": "x", "params": []}], lambda *_: {"results": []})
+    except RuntimeError:
+        pass
+    else:
+        raise AssertionError("a short answer must fail the flush")
+
+
+def test_a_failed_flush_forgets_what_it_fetched_and_fails_the_run(monkeypatch: Any) -> None:
+    page = Fake(history([entry("abc123")]), {"abc123": sp_detail_json()})
+    host = m.new_host()
+    emitted: list[tuple[str, dict[str, Any]]] = []
+    m.poll_host(URL, host, page, 1000.0, lambda: True, emit=lambda d: emitted.append(("acme", d)))
+    assert "abc123" in host["seen"] and emitted[0][1]["id"] == "abc123"
+    monkeypatch.setattr(neon, "send", lambda *a, **k: (_ for _ in ()).throw(OSError("down")))
+    try:
+        m.flush_neon("postgresql://u:p@h/db", emitted, {"ok": 1, "failed": 0, "skipped": 0}, 0.0)
+    except OSError:
+        pass
+    else:
+        raise AssertionError("the flush error must propagate to main")
+
+
+def sp_detail_json() -> str:
+    return json.dumps(sp_detail())

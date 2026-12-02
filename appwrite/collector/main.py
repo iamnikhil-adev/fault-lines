@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import re
+import sys
 import threading
 import time
 import urllib.error
@@ -23,6 +24,9 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from typing import Any
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import neon  # noqa: E402  optional Neon writer, dormant unless NEON_COLLECTOR_URL is set
 
 UA = "FaultLinesResearch/0.1 (+https://github.com/iamnikhil-adev/fault-lines)"
 DB = "ops"
@@ -68,6 +72,7 @@ def poll_host(
     now: float,
     take_detail: Callable[[], bool],
     pause: Callable[[], None] = lambda: None,
+    emit: Callable[[dict[str, Any]], None] | None = None,
 ) -> str:
     """One pass over one host. Mutates `host`; returns "ok", "failed" or "skipped" (breaker open).
     `take_detail` spends the run's detail budget."""
@@ -102,6 +107,8 @@ def poll_host(
             if detail.get("scheduled_for") or detail.get("impact") == "maintenance":
                 host["seen"][entry["code"]] = prints[entry["code"]]
                 continue
+            if emit:
+                emit(detail)
             if detail.get("resolved_at") is None:
                 host["open"][str(entry["code"])] = {
                     "title": str(detail.get("name", ""))[:160],
@@ -194,6 +201,31 @@ def real_fetch(url: str, headers: dict[str, str]) -> tuple[int, str | None, str]
         return error.code, None, ""
 
 
+def flush_neon(
+    connection: str,
+    emitted: list[tuple[str, dict[str, Any]]],
+    counts: dict[str, int],
+    started: float,
+) -> int:
+    """Normalise the fetched details and write them to Neon in one transaction."""
+    import normalise  # shipped beside main.py by package.py; needs pydantic (requirements.txt)
+
+    incidents: list[dict[str, Any]] = []
+    quarantine: list[dict[str, str]] = []
+    for slug, detail in emitted:
+        result = normalise.statuspage(slug, [detail])
+        incidents += result.incidents
+        quarantine += result.quarantine
+    run = {
+        "started_at": datetime.fromtimestamp(started, UTC).isoformat(),
+        "finished_at": datetime.now(UTC).isoformat(),
+        "hosts_ok": counts["ok"],
+        "hosts_failed": counts["failed"],
+        "hosts_skipped_breaker": counts["skipped"],
+    }
+    return neon.send(connection, neon.statements(incidents, quarantine, run))
+
+
 def main(context: Any) -> Any:
     started = time.time()
     with open(os.path.join(os.path.dirname(__file__), "services.json"), encoding="utf-8") as f:
@@ -216,6 +248,8 @@ def main(context: Any) -> Any:
     lock = threading.Lock()
     budget = {"left": DETAIL_BUDGET}
     outcome: dict[str, str] = {}
+    connection = neon.configured()
+    emitted: list[tuple[str, dict[str, Any]]] = []
 
     def take_detail() -> bool:
         with lock:
@@ -237,19 +271,33 @@ def main(context: Any) -> Any:
             last["t"] = time.time()
             return real_fetch(url, headers)
 
-        outcome[service["slug"]] = poll_host(
+        slug = service["slug"]
+        outcome[slug] = poll_host(
             service["url"],
             states[service["slug"]],
             paced_fetch,
             time.time(),
             take_detail,
             lambda: time.sleep(HOST_PAUSE),
+            (lambda detail: emitted.append((slug, detail))) if connection else None,
         )
 
     with ThreadPoolExecutor(WORKERS) as pool:
         list(pool.map(one, services))
 
     ok = sum(1 for result in outcome.values() if result == "ok")
+    neon_error: Exception | None = None
+    if connection:
+        counts = {
+            n: sum(1 for r in outcome.values() if r == n) for n in ("ok", "failed", "skipped")
+        }
+        try:
+            flush_neon(connection, emitted, counts, started)
+        except Exception as error:  # forget what was not stored so the next run fetches it again
+            neon_error = error
+            for slug, detail in emitted:
+                states[slug]["seen"].pop(str(detail.get("id")), None)
+                states[slug]["etag"] = None
     changed = [
         {
             "$id": slug,
@@ -265,6 +313,8 @@ def main(context: Any) -> Any:
     api.upsert_row("site", "now", site_row(ran_at, ok, len(services), rows))
     total_ms = int((time.time() - started) * 1000)
     note = f"open {len(rows)}, state rows {len(changed)}, details left {budget['left']}"
+    if connection:
+        note += ", neon failed" if neon_error else f", neon wrote {len(emitted)} incidents"
     api.create_row(
         "heartbeat",
         {
@@ -277,4 +327,6 @@ def main(context: Any) -> Any:
     )
     summary = {"ok": ok, "open": len(rows), "changed": len(changed), "ms": total_ms}
     context.log(json.dumps(summary))
+    if neon_error:  # a failed flush fails the run, as in the Worker (never a green run)
+        raise RuntimeError(f"flush to Neon failed: {str(neon_error)[:300]}")
     return context.res.json(summary)

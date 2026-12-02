@@ -117,3 +117,9 @@ Not yet shown: that scheduled (not manual) runs fire, and whether they count as 
 | Freshness | each host every 30 minutes | each host once an hour (deviation logged) |
 | Writes Neon | yes | no (credential stays with the builder) |
 Scheduled-run times are added here as they arrive.
+
+## Appwrite can write to Neon: prepared, off (2026-12-02)
+
+The function carries a Neon writer that stays dormant until a function variable named `NEON_COLLECTOR_URL` exists (the same variable and the same `collector` role as the Worker). Code: `appwrite/collector/neon.py` (the Worker's upserts from `worker/src/flush.ts`, sent as one transaction through Neon's HTTP SQL endpoint, standard library only) and the hook in `appwrite/collector/main.py`. With the variable set, each run normalises the incident details it fetched (`collector/normalise.py`, shipped beside `main.py` with a `requirements.txt` for pydantic), writes them with the `ingest_run` row (`shard = -1` marks Appwrite), and a failed write fails the run and makes the next run fetch those incidents again. It writes only what changed since the last run, so it does not re-send history; the upserts are idempotent, so running beside the Worker is safe.
+Tested: 9 tests with a fake transport; and one read-only check of the real endpoint with the read-only role (`select`s only: 13 Twilio incidents, last Worker flush 16:00 UTC, one result per statement). Nothing was written to Neon and no credential was put in Appwrite. The live function has not been redeployed with this code yet, so the scheduled-run check stays clean.
+To turn it on the builder adds the variable in Appwrite (Functions, collector, Settings, Variables) and says so; then the new package is deployed.
