@@ -20,6 +20,11 @@ export default function Methods() {
           robots.txt allows it. Scheduled maintenance is left out. Raw pages are never republished;
           this site shows titles and short excerpts with links.
         </p>
+        <p>
+          The live view is refreshed once an hour by a collector that runs on a free hosting tier,
+          so an incident can show up to about an hour after a status page posts it. The page says
+          how long ago the last full check was.
+        </p>
 
         <h2>What is measured</h2>
         <ul>

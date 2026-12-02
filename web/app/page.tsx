@@ -56,7 +56,7 @@ function Strata() {
 }
 
 export default function Home() {
-  const { freshness, open, error, now } = useLive();
+  const { freshness, open, error, now, source } = useLive();
   const sorted = sortOpen(open ?? []);
   const counts = ORDER.map((sev) => [sev, sorted.filter((i) => sevOf(i.impact) === sev).length] as const);
 
@@ -93,7 +93,9 @@ export default function Home() {
                   ? `Data may be out of date: the last full check was ${
                       freshness.ageMinutes === null ? "never" : `${freshness.ageMinutes} minutes ago`
                     }.`
-                  : `Last full check ${freshness.ageMinutes} minutes ago.`}
+                  : source === "appwrite"
+                    ? `Updated once an hour. Last full check ${freshness.ageMinutes} minutes ago.`
+                    : `Backup feed. Last full check ${freshness.ageMinutes} minutes ago.`}
               </p>
             )}
           </div>

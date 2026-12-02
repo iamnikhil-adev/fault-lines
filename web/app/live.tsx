@@ -88,27 +88,65 @@ export function Tile({ slug, name }: { slug: string; name: string }) {
   );
 }
 
-/** The live feed: freshness, open incidents, an error if the service is unreachable. */
+// The hourly collector on Appwrite writes one public row; these two values are public identifiers.
+const APPWRITE = { endpoint: "https://sgp.cloud.appwrite.io/v1", project: "6b103397001d02998dfe" };
+const APPWRITE_STALE_MIN = 150; // an hourly collector, with room for one missed run
+
+export type Source = "appwrite" | "worker";
+type SiteRow = { ran_at: string; open_json: string };
+
+async function fromAppwrite(): Promise<{ freshness: Freshness; incidents: Open[] }> {
+  const reply = await fetch(`${APPWRITE.endpoint}/tablesdb/ops/tables/site/rows/now`, {
+    headers: { "X-Appwrite-Project": APPWRITE.project },
+  });
+  if (!reply.ok) throw new Error(`Appwrite feed: HTTP ${reply.status}`);
+  const row = (await reply.json()) as SiteRow;
+  const ageMinutes = Math.round((Date.now() - Date.parse(row.ran_at)) / 60_000);
+  if (!(ageMinutes <= APPWRITE_STALE_MIN)) throw new Error("Appwrite feed is out of date");
+  return {
+    freshness: { lastSweepAt: row.ran_at, ageMinutes, stale: false },
+    incidents: JSON.parse(row.open_json) as Open[],
+  };
+}
+
+/** The live feed: freshness and open incidents from the hourly Appwrite collector when its row is
+ * recent, otherwise from the Cloudflare Worker (the backup), or an error if neither answers. */
 export function useLive() {
   const [freshness, setFreshness] = useState<Freshness | null>(null);
   const [open, setOpen] = useState<Open[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [source, setSource] = useState<Source | null>(null);
   const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
-    if (!API) {
-      setError("The data service is not configured yet.");
-      return;
-    }
-    get<Freshness>("/v1/freshness").then(setFreshness).catch((e: Error) => setError(e.message));
-    get<{ incidents: Open[] }>("/v1/open-incidents")
-      .then((body) => setOpen(body.incidents))
-      .catch((e: Error) => setError(e.message));
+    let alive = true;
+    fromAppwrite()
+      .then((feed) => {
+        if (!alive) return;
+        setFreshness(feed.freshness);
+        setOpen(feed.incidents);
+        setSource("appwrite");
+      })
+      .catch(() => {
+        if (!alive) return;
+        if (!API) {
+          setError("The data service is not configured yet.");
+          return;
+        }
+        setSource("worker");
+        get<Freshness>("/v1/freshness").then(setFreshness).catch((e: Error) => setError(e.message));
+        get<{ incidents: Open[] }>("/v1/open-incidents")
+          .then((body) => setOpen(body.incidents))
+          .catch((e: Error) => setError(e.message));
+      });
     const tick = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(tick);
+    return () => {
+      alive = false;
+      clearInterval(tick);
+    };
   }, []);
 
-  return { freshness, open, error, now };
+  return { freshness, open, error, now, source };
 }
 
 export function Ledger({ incidents, now }: { incidents: Open[]; now: number }) {
