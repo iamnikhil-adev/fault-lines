@@ -17,8 +17,8 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:06
 - [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
 - [!] 1.4 Pilot backfill — blocked on H1 (user agent, terms) and H2; terms links for the 75 pilot hosts collected 12-02 03:36 in docs/terms-review.md, awaiting the builder's review; builder cleared all 75 pilot hosts, bulk fetch started 12-02 03:53
-- [!] 1.5 Labelling tool v0 + G2 — tool built and checked on made-up data 12-02 00:23; G2 blocked on H1, H2, H3
-- [!] 1.6 G3 signal test — code and synthetic tests 12-01 23:55 to 12-02 00:01, G3 runner 12-02 00:23; run blocked on H1, H2
+- [!] 1.5 Labelling tool v0 + G2 — tool built and checked on made-up data 12-02 00:23; G2 queue of 30 built 12-02 05:57; precision waits for H3
+- [x] 1.6 G3 signal test — code and synthetic tests 12-01 23:55 to 12-02 00:01, G3 runner 12-02 00:23; run on the 77-service pilot load 12-02 05:57: p = 0.676, lift 0.88, 6 hits against about 6.8 expected, **fail**; fallback product applies (see week1-gate.md)
 - [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
 - [x] 1.8 G9 VirtualBox — skipped (no VirtualBox), checked 12-02 00:06
 - [ ] 1.9 G10 Worker CPU test
@@ -58,7 +58,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 4.7 Materialised views + release publish
 
 ## Phase 5. RAG and backend essentials
-- [x] 5.1 Corpus and indexes — start 12-02 05:00, finish 12-02 04:56: 21,142 chunks and embeddings from the 44 services loaded so far (GPU, 90 s); sizes in capacity.md; re-run after the full load
+- [x] 5.1 Corpus and indexes — start 12-02 05:00, finish 12-02 04:56: re-run 12-02 05:57 on the 77-service pilot load: 174,819 chunks queued, embeddings done on the GPU (earlier run: 21,142 chunks from 44 services); sizes in capacity.md; re-run after the full load
 - [ ] 5.2 Retrieval + eval set — hybrid retrieval with RRF and date/service filters built and tested 12-02 05:03; the 100-question eval set and recall@5 need the full data and H8
 - [ ] 5.3 Generation + Redis cache — cited answers, abstention and the Redis cache (7-day TTL, key includes release id) built and tested 12-02 05:03; real trial on 44 loaded services answered with correct citations, abstained on an off-topic question, cache hit counted; citation validity and abstention rates still to be measured on the eval set
 - [ ] 5.4 Security + faithfulness — code done 12-02 05:44: escaped rendering, link allowlist, image removal, name filter, 11 injection/output-safety tests pass; H9 hand-check and the faithfulness number need the eval set

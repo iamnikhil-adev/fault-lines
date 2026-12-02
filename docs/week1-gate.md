@@ -58,3 +58,28 @@ Use 4 parallel requests. At about 145 per minute, 10,000 updates take about 1.2 
 ## G6 Sign-ups: pass (reported by the builder)
 
 GitHub, Neon, Cloudflare and Vercel completed with no card requested. Cloudflare Workers Free needing no card (PLAN 20) is confirmed by the same report.
+
+## G3 Signal: fail on the pilot set (pre-registered test, run once)
+
+`python -m analysis.g3`, output `results/g3.json`, 2026-12-02, seed 20261201, window 60 minutes,
+as fixed in `preregistration.md` Part 2. Data: the 77-service pilot load (54,092 incidents).
+
+| Clusters available | Pairs tested (n) | Hits | Null rate | p (one-sided) | Lift | Excess hits | Dispersion | Pass |
+|---|---|---|---|---|---|---|---|---|
+| 1,262 | 882 | 6 | 0.0077 | **0.676** | 0.88 | -0.8 | not overdispersed | **no** |
+
+Six downstream incident starts followed the sampled upstream clusters inside the window, where
+about 6.8 were expected from the shifted-week null. There is no signal in this pooled test.
+Nothing was changed after seeing the result: window, seed and threshold are as committed.
+
+**G3 decision (guide step 1.6):** continue with the fallback product (PLAN 19.1): disclosed
+incident analytics, duration, extraction and RAG. The home story replays a provider-stated
+cascade. The map shows the edges that pass, or says that none passed. The full 286-service load
+(step 2.4) will be tested under the same pre-registered rule, and that result is reported
+whichever way it falls.
+
+## G2 Keyword prefilter: queue built, precision waits for H3
+
+`python -m tools.labeller.g2`, 2026-12-02: 1,881 incidents and 3,484 updates in the pilot data
+name another tracked provider in the update text. 30 hits were drawn into
+`data/labelling/g2.json`. Precision needs the builder's labels (H3), so no number exists yet.
