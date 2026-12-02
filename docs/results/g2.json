@@ -1,0 +1,10 @@
+{
+  "incidents_with_hit": 1881,
+  "updates_with_hit": 3484,
+  "manual_check": {
+    "queued": 30,
+    "labelled": 30,
+    "naming_a_provider": 21,
+    "precision": 0.7
+  }
+}

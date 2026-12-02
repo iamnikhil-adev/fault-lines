@@ -17,7 +17,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 1.2 History depth probe (G1) — start 12-01 23:52, finish 12-02 00:06
 - [x] 1.3 Cloud sources (G1) — start 12-01 23:52, finish 12-02 00:02
 - [!] 1.4 Pilot backfill — blocked on H1 (user agent, terms) and H2; terms links for the 75 pilot hosts collected 12-02 03:36 in docs/terms-review.md, awaiting the builder's review; builder cleared all 75 pilot hosts, bulk fetch started 12-02 03:53
-- [!] 1.5 Labelling tool v0 + G2 — tool built and checked on made-up data 12-02 00:23; G2 queue of 30 built 12-02 05:57; precision waits for H3
+- [x] 1.5 Labelling tool v0 + G2 — tool built 12-02 00:23; H3 done by the builder (30 of 30, none skipped); G2 precision 21/30 = 0.70, about 1,300 estimated naming incidents against a threshold of 50: pass (week1-gate.md)
 - [x] 1.6 G3 signal test — code and synthetic tests 12-01 23:55 to 12-02 00:01, G3 runner 12-02 00:23; run on the 77-service pilot load 12-02 05:57: p = 0.676, lift 0.88, 6 hits against about 6.8 expected, **fail**; fallback product applies (see week1-gate.md)
 - [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
 - [x] 1.8 G9 VirtualBox — skipped (no VirtualBox), checked 12-02 00:06

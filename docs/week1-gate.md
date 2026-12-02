@@ -78,8 +78,23 @@ cascade. The map shows the edges that pass, or says that none passed. The full 2
 (step 2.4) will be tested under the same pre-registered rule, and that result is reported
 whichever way it falls.
 
-## G2 Keyword prefilter: queue built, precision waits for H3
+## G2 Keyword prefilter: pass
 
-`python -m tools.labeller.g2`, 2026-12-02: 1,881 incidents and 3,484 updates in the pilot data
-name another tracked provider in the update text. 30 hits were drawn into
-`data/labelling/g2.json`. Precision needs the builder's labels (H3), so no number exists yet.
+`python -m tools.labeller.g2` (queue) and `--report` (precision), 2026-12-02, on the 77-service
+pilot load. The keyword pass finds 1,881 incidents (3,484 updates) whose text names another
+tracked provider. The builder labelled 30 of them, drawn at random into the queue (30 of 30
+labelled, none skipped, none `unclear`; stored as round 0, split `dev` in `label`).
+
+| Label | Items |
+|---|---|
+| names a tracked provider | 21 (AWS 8, Cloudflare 4, Google Cloud 3, Azure 2, PayPal 2, GitHub 1, Python infra 1) |
+| `unknown` (a name the pass matched that the builder could not tie to a provider) | 9 |
+| `none` | 0 |
+
+**Precision 21 / 30 = 0.70** (Wilson 95% interval about 0.52 to 0.83). `unknown` counts as not
+correct, so 0.70 is the conservative reading. The PLAN 4 line is at least 50 incidents naming an
+upstream: 0.70 of 1,881 is about 1,300 with an interval of about 980 to 1,560, far above 50.
+
+**G2 decision:** pass. The keyword pass is a recall tool with moderate precision, so extraction
+(step 3.5) and the labelled sets, not the keyword hit, define what counts as naming an upstream.
+These 30 labels were made with the keyword hit in view and are not part of the sealed test set.
