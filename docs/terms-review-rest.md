@@ -1,0 +1,948 @@
+# Terms-of-use review (remaining hosts)
+
+PLAN 3.5: terms are checked per host. Tick a host once you have read its terms and are happy for the collector to fetch its public incident history at 1 request per second. Strike out any host to drop it. **Nothing beyond each host's home page has been fetched.** Links are the first matches on the home page, not a legal review.
+
+Cloud feeds (no terms link collected here): amazon-web-services, google-cloud.
+
+- [ ] **1password** https://status.1password.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **ably** https://status.ably.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://ably.com/privacy)
+- [ ] **acquia** https://status.acquia.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **activecampaign** https://status.activecampaign.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **adjust** https://status.adjust.com
+  - no link found
+- [ ] **aftership** https://www.aftershipstatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **aha** https://status.aha.io
+  - no link found
+- [ ] **aircall** https://status.aircall.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://aircall.io/privacy/)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **airtable** https://status.airtable.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://airtable.com/privacy)
+- [ ] **akeyless** https://status.akeyless.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **alchemy** https://status.alchemy.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **alpaca** https://status.alpaca.markets
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://files.alpaca.markets/disclosures/privacy_notice.pdf)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **api-video** https://status.api.video
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://api.video/privacy-policy)
+- [ ] **appsflyer** https://status.appsflyer.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.appsflyer.com/legal/privacy-policy/)
+- [ ] **aptible** https://status.aptible.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **asana** https://status.asana.com
+  - [Terms & Privacy](https://asana.com/terms)
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+- [ ] **ashby** https://status.ashbyhq.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [support site](https://app.ashbyhq.com/privacy)
+- [ ] **assemblyai** https://status.assemblyai.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **atlassian** https://status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of use](https://www.atlassian.com/legal/customer-agreement)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **atlassian-developer** https://developer.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **aweber** https://status.aweber.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **bandwidth** https://status.bandwidth.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **bird** https://status.bird.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://bird.com/en/legal/privacy)
+- [ ] **bitgo** https://status.bitgo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **box** https://status.box.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **braze** https://braze.statuspage.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **brex** https://status.brex.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://brex.com/privacy)
+- [ ] **browserstack** https://status.browserstack.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Terms of Service](https://www.browserstack.com/terms)
+- [ ] **census** https://status.getcensus.com
+  - no link found
+- [ ] **chili-piper** https://status.chilipiper.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **circle** https://status.circle.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [USDC on Aptos — Deposits and withdrawals temporarily paused](https://status.circle.com/incidents/1b9xt9mcqbjh)
+- [ ] **circle-community** https://status.circle.so
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://app.circle.so/privacy)
+- [ ] **circleci** https://status.circleci.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **cloud-66** https://status.cloud66.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **cloudways** https://status.cloudways.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **cockroachdb-cloud** https://status.cockroachlabs.cloud
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **coda** https://status.coda.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://coda.io/trust/privacy)
+- [ ] **codecov** https://status.codecov.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://about.codecov.io/privacy/)
+- [ ] **codefresh** https://status.codefresh.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **coinbase** https://status.coinbase.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **compass** https://compass.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **confluence** https://confluence.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **confluent** https://status.confluent.cloud
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **constant-contact** https://status.constantcontact.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **convex** https://status.convex.dev
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **coralogix** https://status.coralogix.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://coralogix.com/privacy-policy/)
+- [ ] **courier** https://status.courier.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **cypress-cloud** https://www.cypressstatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **daily** https://status.daily.co
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **deepgram** https://status.deepgram.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://deepgram.com/privacy/)
+- [ ] **dropbox** https://status.dropbox.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Terms](https://www.dropbox.com/terms)
+- [ ] **duo** https://status.duo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **egnyte** https://status.egnyte.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **elastic-cloud** https://status.elastic.co
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **engine-yard** https://status.engineyard.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **equinix-metal** https://status.equinixmetal.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://legal.platformequinix.com/)
+- [ ] **expensify** https://status.expensify.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **expo** https://status.expo.dev
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://expo.dev/privacy)
+- [ ] **figma** https://status.figma.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **fireblocks** https://status.fireblocks.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://fireblocks.com/privacy)
+- [ ] **flagsmith** https://status.flagsmith.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **front** https://www.frontstatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **frontegg** https://status.frontegg.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **fullstory** https://status.fullstory.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **gandi** https://status.gandi.net
+  - [Contracts](https://www.gandi.net/en/contracts/terms-of-service)
+- [ ] **guru** https://status.getguru.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **gusto** https://status.gusto.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://gusto.com/about/privacy)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **hackerone** https://www.hackeronestatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **harvest** https://www.harveststatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **heap** https://status.heap.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://heap.io/privacy)
+- [ ] **help-scout** https://status.helpscout.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **hex** https://status.hex.tech
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://learn.hex.tech/docs/trust/privacy-policy)
+- [ ] **highspot** https://status.highspot.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **hotjar** https://status.hotjar.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **hubspot** https://status.hubspot.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Legal Stuff](https://legal.hubspot.com/legal-stuff)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **imgix** https://status.imgix.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **imperva** https://status.imperva.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **influxdata** https://status.influxdata.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **infura** https://status.infura.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://infura.io/privacy)
+- [ ] **iterable** https://status.iterable.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://iterable.com/trust/privacy-policy/)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **jira-product-discovery** https://jira-product-discovery.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **jira-software** https://jira-software.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **jotform** https://status.jotform.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **jumpcloud** https://status.jumpcloud.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **justworks** https://status.justworks.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://justworks.com/privacy-policy)
+- [ ] **kaltura** https://status.kaltura.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **keeper** https://statuspage.keeper.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **klaviyo** https://status.klaviyo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **kong** https://status.konghq.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://konghq.com/privacy/)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **kustomer** https://status.kustomer.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **lattice** https://status.lattice.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://lattice.com/privacy)
+- [ ] **launchdarkly** https://status.launchdarkly.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://launchdarkly.com/policies/privacy/)
+- [ ] **lever** https://status.lever.co
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **lightstep** https://status.lightstep.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **liquid-web** https://status.liquidweb.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **lithic** https://status.lithic.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://lithic.com/privacy-policy)
+- [ ] **liveblocks** https://liveblocks.statuspage.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **loggly** https://status.loggly.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **logz-io** https://status.logz.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://logz.io/about-us/privacy-policy/)
+- [ ] **lucid** https://status.lucid.co
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **mailjet** https://status.mailjet.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **make** https://status.make.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **mapbox** https://status.mapbox.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Terms](https://www.mapbox.com/legal/tos)
+- [ ] **marqeta** https://status.marqeta.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **medium** https://medium.statuspage.io
+  - no link found
+- [ ] **mend** https://status.mend.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **metabase-cloud** https://status.metabase.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **mezmo** https://status.mezmo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.mezmo.com/privacy-policy)
+- [ ] **monday-com** https://status.monday.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **mural** https://status.mural.co
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://mural.co/terms/privacy-policy/)
+- [ ] **mux** https://status.mux.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **ngrok** https://status.ngrok.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **octopus-deploy** https://status.octopus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://octopus.com/privacy)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **omnisend** https://status.omnisend.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **opsgenie** https://opsgenie.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Terms of use](https://www.opsgenie.com/tos)
+- [ ] **optimizely** https://status.optimizely.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **ovhcloud** https://public-cloud.status-ovhcloud.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **pandadoc** https://status.pandadoc.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **pantheon** https://status.pantheon.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **patreon** https://status.patreon.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **pendo** https://status.pendo.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **pinecone** https://status.pinecone.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **plivo** https://status.plivo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Legal](https://www.plivo.com/legal/tos/)
+- [ ] **postman** https://status.postman.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **postscript** https://status.postscript.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **productboard** https://status.productboard.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **proton** https://status.proton.me
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://proton.me/privacy)
+- [ ] **pulumi** https://status.pulumi.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **qualtrics** https://status.qualtrics.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **qualys** https://status.qualys.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **quickbooks** https://status.quickbooks.intuit.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://security.intuit.com/index.php/privacy)
+- [ ] **quicknode** https://status.quicknode.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **rapid7** https://status.rapid7.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **readme** https://www.readmestatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://readme.com/privacy)
+- [ ] **reddit** https://www.redditstatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **retool** https://status.retool.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **revenuecat** https://status.revenuecat.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **rippling** https://status.rippling.com
+  - [Terms of Service](https://app.rippling.com/tos)
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+- [ ] **rudderstack** https://status.rudderstack.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **sanity** https://www.sanity-status.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **sauce-labs** https://status.saucelabs.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **scaleway** https://status.scaleway.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **scout-apm** https://status.scoutapm.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **segment** https://status.segment.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **shippo** https://status.goshippo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **shipstation** https://status.shipstation.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **shopify** https://www.shopifystatus.com
+  - no link found
+- [ ] **shortcut** https://status.shortcut.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **sigma** https://status.sigmacomputing.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **signnow** https://status.signnow.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **smartrecruiters** https://status.smartrecruiters.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **smartsheet** https://status.smartsheet.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **smarty** https://status.smarty.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **snyk** https://status.snyk.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://snyk.io/policies/privacy/)
+- [ ] **socket** https://status.socket.dev
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://socket.dev/privacy)
+- [ ] **sonatype** https://status.sonatype.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.sonatype.com/privacy-policy)
+- [ ] **spacelift** https://spacelift.statuspage.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://docs.spacelift.io/product/privacy)
+- [ ] **sparkpost** https://status.sparkpost.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **statsig** https://status.statsig.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **statuscake** https://status.statuscake.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **stitch** https://status.stitchdata.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **stream** https://status.getstream.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **substack** https://substack.statuspage.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **surveymonkey** https://status.surveymonkey.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **svix** https://status.svix.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **teamwork** https://status.teamwork.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **teleport** https://status.teleport.sh
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://goteleport.com/legal/privacy/)
+- [ ] **temporal-cloud** https://status.temporal.io
+  - [Terms of service](https://temporal.io/terms-of-service)
+  - [Privacy policy](https://docs.temporal.io/privacy-policy)
+- [ ] **tenable** https://status.tenable.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **thinkific** https://status.thinkific.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **tidio** https://status.tidio.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **toggl** https://status.toggl.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **trackjs** https://status.trackjs.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **travis-ci** https://www.traviscistatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **trello** https://trello.status.atlassian.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **twingate** https://status.twingate.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **twitch** https://status.twitch.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **typeform** https://status.typeform.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **upcloud** https://status.upcloud.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **uploadcare** https://status.uploadcare.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **upstash** https://status.upstash.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **vanta** https://status.vanta.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **veracode** https://status.veracode.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [https://www.veracode.com/legal-privacy/subprocessors-notific](https://www.veracode.com/legal-privacy/subprocessors-notification)
+- [ ] **veriff** https://status.veriff.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **vimeo** https://www.vimeostatus.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms](https://vimeo.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+- [ ] **wasabi** https://status.wasabi.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://wasabi.com/legal/privacy-policy/)
+- [ ] **wise** https://status.wise.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.atlassian.com/legal/privacy-policy)
+- [ ] **wix** https://status.wix.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **wiz** https://status.wiz.io
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **workato** https://status.workato.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **xero** https://status.xero.com
+  - no link found
+- [ ] **xmatters** https://status.xmatters.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **yotpo** https://status.yotpo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)
+  - [Terms of Service](https://www.atlassian.com/legal/product-specific-terms#statuspage-specific-terms)
+  - [Privacy Policy](https://policies.google.com/privacy)
+- [ ] **zoominfo** https://status.zoominfo.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Terms & Conditions](https://www.zoominfo.com/about-zoominfo/LTC)
+  - [Privacy Policy](https://policies.google.com/privacy)
+  - [Privacy Policy](https://www.zoominfo.com/about-zoominfo/privacy-center)
+- [ ] **zuora** https://trust.zuora.com
+  - [Terms of Service](https://policies.google.com/terms)
+  - [Privacy Policy](https://policies.google.com/privacy)

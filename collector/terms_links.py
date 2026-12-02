@@ -6,6 +6,7 @@ Usage: python -m collector.terms_links  (writes docs/terms-review.md; USER_AGENT
 
 import json
 import re
+import sys
 from concurrent.futures import ThreadPoolExecutor
 from html import unescape
 from urllib.parse import urljoin, urlsplit
@@ -39,6 +40,15 @@ def main() -> None:
         pilot = select_pilot(candidates, read_csv(DEPTH))
         PILOT_OUT.write_text(json.dumps(pilot, indent=2) + "\n", encoding="utf-8")
     slugs = pilot["upstream"] + pilot["downstream"]
+    out, title = OUT, "pilot hosts"
+    if sys.argv[1:] == ["--rest"]:  # every other Statuspage host with at least 2 years of history
+        done = set(slugs)
+        slugs = sorted(
+            r["slug"]
+            for r in read_csv(DEPTH)
+            if r["result"] == "ok" and int(r["months_history"]) >= 24 and r["slug"] not in done
+        )
+        out, title = OUT.with_name("terms-review-rest.md"), "remaining hosts"
     rows = {r["slug"]: r for r in candidates}
     fetcher = Fetcher()
 
@@ -51,7 +61,7 @@ def main() -> None:
     with ThreadPoolExecutor(16) as pool:
         results = list(pool.map(one, slugs))
     lines = [
-        "# Terms-of-use review (pilot hosts)",
+        f"# Terms-of-use review ({title})",
         "",
         "PLAN 3.5: terms are checked per host. Tick a host once you have read its terms and are "
         "happy for the collector to fetch its public incident history at 1 request per second. "
@@ -64,7 +74,7 @@ def main() -> None:
     for slug, url, links in sorted(results):
         lines.append(f"- [ ] **{slug}** {url}")
         lines += [f"  - [{label}]({link})" for link, label in links] or ["  - no link found"]
-    OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     missing = sum(not links for _, _, links in results)
     print(f"{len(results)} hosts, {missing} without a terms-like link, 429s {fetcher.throttled}")
 
