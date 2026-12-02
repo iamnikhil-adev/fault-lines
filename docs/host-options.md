@@ -130,3 +130,5 @@ The user approved storing the collector URL in Appwrite and added `NEON_COLLECTO
 Verified run 6b104737cb9e597f6916 (manual, new deployment): completed in 42 s, 285 of 286 hosts ok, 20 open incidents, no errors. Read back from Neon with the read-only role: an `ingest_run` row with `shard = -1`, 285 ok, 0 failed, `rows_new` 4. The Worker keeps running beside it as backup; both write idempotent upserts.
 Scheduled run 15:50 UTC: completed in 102 s, 285 ok. Scheduled runs with the Neon writer are checked next.
 Security note: the variable was created as non-secret, so Appwrite's API returns its value in plain text to anyone with project access. Recreate it with Secret on and consider rotating the collector password (the user's step).
+
+Scheduled runs so far: 15:50:49 UTC (102 s, 285 ok, before the Neon writer), 16:50:49 UTC (47 s, 285 ok, no errors, wrote to Neon: `ingest_run` shard -1, 3 new incidents). The schedule is a steady 60 minutes. Cloudflare keeps running as backup; a third scheduled run is due 17:50 UTC.
