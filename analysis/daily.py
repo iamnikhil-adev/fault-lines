@@ -17,6 +17,8 @@ from typing import Any
 import numpy as np
 import psycopg
 
+from analysis import service_stats
+
 SLO_MINUTES = 60
 WINDOW_DAYS = 30
 STEP_MINUTES = 5
@@ -60,12 +62,14 @@ def snapshot(connection: psycopg.Connection[Any]) -> dict[str, Any]:
     services = connection.execute(
         "select slug, role, category, platform from service order by slug"
     ).fetchall()
+    now = datetime.now(UTC)
     return {
         "schema": 1,
-        "generated_at": datetime.now(UTC).isoformat(),
+        "generated_at": now.isoformat(),
         "services": services,
         "incidents": incidents,
         "updates": updates,
+        "service_stats": service_stats.compute(((i[1], i[4], i[3], i[6]) for i in incidents), now),
     }
 
 

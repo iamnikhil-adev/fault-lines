@@ -55,7 +55,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 4.4 Duration features + leakage tests — part done 12-02 03:52: history_as_of, first-update-only feature input and leakage tests (random as_of, planted future resolution) pass; embeddings and the feature table need the extraction data
 - [x] 4.5 Duration models — first real run 12-02 06:05 on the 77-service pilot load (test n 12,694): C-index hazard net 0.664, XGBoost AFT 0.642, provider median 0.613; the AFT's 80% intervals under-cover (0.63 to 0.75 by bin) and lose to the baseline there; rerun after the full load. Code done 12-02 05:44: provider median, XGBoost AFT (`survival:aft`), hazard net (30 log bins, 5 min to 14 d), metrics and `make models` runner, tests pass on synthetic data; the real run needs the loaded data and the first-update embeddings
 - [ ] 4.6 Serving export — part done 12-02 05:44: trees to JSON, Worker evaluator (`worker/src/trees.ts`), parity within 1e-6 on a generated fixture; hazard-net scores at each `sync` still to do (needs a trained model)
-- [ ] 4.7 Materialised views + release publish
+- [ ] 4.7 Materialised views + release publish — part done 12-02: per-service stats against each service's own trailing 12-month baseline (analysis/service_stats.py) are in the daily snapshot; edge summaries, the release asset with models and the Worker pickup check wait for the dependency map and trained models
 
 ## Phase 5. RAG and backend essentials
 - [x] 5.1 Corpus and indexes — start 12-02 05:00, finish 12-02 04:56: re-run 12-02 05:57 on the 77-service pilot load: 174,819 chunks queued, embeddings done on the GPU (earlier run: 21,142 chunks from 44 services); sizes in capacity.md; re-run after the full load
