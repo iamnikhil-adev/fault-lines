@@ -108,6 +108,7 @@ CPU per run with ETags.
 |---|---|---|---|---|---|---|
 | 10 shards, every 3 minutes (03:48 to 08:45 UTC) | 98 | about 29 | 20.4 ms | **35.0 ms** | 63.3 ms | 32 / 37 |
 | 30 shards, every minute (09:20 to 09:45 UTC, after the reshard settled) | 25 | about 10 | 8.3 ms | **29.8 ms** | 49 ms | 10 / 20 |
+| 30 shards, every minute, the 100 most recent runs (10:27 to 12:07 UTC) | 100 | about 10 | 7.9 ms | **20.3 ms** | 43.2 ms | median 10 |
 
 Smaller shards halved the typical run (median 20.4 to 8.3 ms, under the line), but the tail did
 not move: the slow runs are the ones that process a changed incident (parsing, hashing, a KV
@@ -123,3 +124,5 @@ platform starts enforcing 10 ms, runs that process changes would be cut off. The
 reports freshness, and any non-`success` status will be added to its SLO check. The plan's last
 fallback (collector on the builder's laptop, freshness only while it is on) stays available and is
 not used. This is a judgement call against the plan's wording; the builder can overrule it.
+
+Builder decision (relayed 2026-12-02 12:25 UTC): keep the Cloudflare Worker on the 30-shard setup. The 100-run measurement above does not reach the 10 ms p95 line (p95 20.3 ms, 37% of runs over 10 ms, p99 28.7 ms; every run ended `success`). The laptop fallback was not taken on this measurement; the gap to the pre-registered line stays open and is reported as such.
