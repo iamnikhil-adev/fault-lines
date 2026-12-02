@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -77,6 +77,14 @@ embed: chunks
 # Duration models (step 4.5): provider median, XGBoost AFT, hazard net; writes docs/results-draft.md.
 models:
 	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m analysis.run_models
+
+# Distillation set (step 3.6): `make distill` picks and enqueues it (needs step 3.2 drawn first),
+# `make distill-work` runs the queued extractions with the local model (`ollama serve` running).
+distill:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.distill select
+
+distill-work:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.distill work
 
 # Local cited assistant (step 5.3). Needs `ollama serve` running; QUESTION="..." for one question.
 QUESTION ?=

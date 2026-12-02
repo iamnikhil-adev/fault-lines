@@ -44,7 +44,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 3.3 Human labelling round 1 (H7)
 - [x] 3.4 Job queue — start ~12-02 00:17, finish 12-02 00:19 (tested on a scratch database)
 - [ ] 3.5 Prompt + G4
-- [ ] 3.6 Distillation set via the queue
+- [ ] 3.6 Distillation set via the queue — code and tests done 12-02 (analysis/distill.py: all hits plus a random stratum of at least 1,000, 5,000 to 10,000 in all, dev, stratum and sealed test sets excluded, GPU-hour budget formula at 145 per minute; `make distill`); it refuses to run until step 3.2 has drawn the sets, and the prompt must be frozen after G4 first
 - [ ] 3.7 PyTorch classifier (component 1)
 - [ ] 3.8 Relabel round 2 (H7)
 
