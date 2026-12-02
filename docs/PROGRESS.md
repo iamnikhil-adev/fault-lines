@@ -25,7 +25,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 1.10 Gate decision
 
 ## Phase 2. Foundation
-- [ ] 2.1 Final service list + aliases
+- [ ] 2.1 Final service list + aliases — code and tests done 12-02 (analysis/services_final.py, analysis/language.py, `make services`: depth, English, terms, robots rules; all 270 hosts ticked as cleared); runs after the full load, then the two CSVs are committed and the hash recorded here; the two clouds wait for the GCP history parser and a decision on AWS (10 months)
 - [x] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database and to Neon (shared tables only), finish 12-02 03:29
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
