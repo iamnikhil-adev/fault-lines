@@ -1,6 +1,8 @@
 # Entry points. Run inside WSL2 Ubuntu.
 # The venv lives on the Linux filesystem: /mnt/c is too slow for torch.
 export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
+# uv installs to ~/.local/bin, which a non-login `wsl -- make ...` shell does not have on PATH.
+export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
 .PHONY: setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples

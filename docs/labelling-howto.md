@@ -5,7 +5,7 @@ Rules are in [labelling-guide.md](labelling-guide.md). This page is the 2-minute
 ## Start
 
 ```powershell
-wsl -d Ubuntu --cd C:\path	o\FaultLines -- make label QUEUE=g2
+wsl -d Ubuntu --cd C:\Users\Nikhil\Desktop\Projects\FaultLines -- make label QUEUE=g2
 ```
 
 Open <http://127.0.0.1:8321>. The page is local only. Your labels are saved the moment you press
