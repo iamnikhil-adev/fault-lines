@@ -9,16 +9,10 @@ import torch
 from numpy.typing import NDArray
 from torch import nn
 
-from analysis.dataset import CAP
+from analysis.bins import EDGES, N_BINS, bin_of
 
-N_BINS = 30
-EDGES = np.geomspace(5.0, CAP.total_seconds() / 60, N_BINS + 1)  # N_BINS intervals
+__all__ = ["EDGES", "N_BINS", "bin_of"]  # re-exported: callers and tests import them from here
 Scale = tuple[NDArray[np.float32], NDArray[np.float32]]
-
-
-def bin_of(minutes: NDArray[np.float64]) -> NDArray[np.int64]:
-    """Index of the interval holding each duration; under 5 minutes is bin 0, the cap the last."""
-    return np.clip(np.searchsorted(EDGES, minutes, side="right") - 1, 0, N_BINS - 1)
 
 
 class Hazard(nn.Module):
