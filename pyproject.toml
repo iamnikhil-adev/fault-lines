@@ -48,6 +48,12 @@ files = ["analysis", "collector", "rag", "tests", "tools"]
 module = ["torch", "transformers"]
 ignore_missing_imports = true  # only in the `ml` group, which CI does not install
 
+[[tool.mypy.overrides]]
+module = ["analysis.hazard"]
+disallow_untyped_calls = false  # torch's own annotations are partial when the `ml` group is present
+warn_return_any = false
+disallow_subclassing_any = false  # nn.Module is Any where torch is not installed (CI, dev)
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
