@@ -20,7 +20,7 @@ Each cell says where it came from. "Verified" means read on the host's own page 
 | **GitHub Actions, scheduled workflow (public repo, hosted runner)** | No | Scheduled, not always-on; runs can be delayed or dropped at high load; shortest interval 5 minutes | Standard hosted runner | Permanent for public repositories, but scheduled workflows are switched off after 60 days without repository activity (the repo already has a keep-alive for this) | Yes, Python, cron | **Risk.** Hosted runners may not be used for "any other activity unrelated to the production, testing, deployment, or publication of the software project associated with the repository", nor for activity that places a disproportionate burden; "excessive usage may result in the restriction of access". A 24/7 poller of third-party sites is a data pipeline, which is arguably outside that | Technically yes; terms are a real risk |
 | **Render, free web service** | Not required to create one (the docs speak of a payment method being optional) | **Sleeps**: spins down after 15 minutes without inbound traffic; wakes on the next request in about a minute; may restart at any time | Free instance; local files lost on spin-down | Permanent, 750 free hours a month | **No free cron jobs**: "Other service types don't support Free instances". Would need an outside trigger to keep it awake | Free services may be suspended for "uncommonly high" outbound traffic (this job is small) | No: needs a second scheduler to wake it |
 | **Railway, Free plan** | No | Sleeps after 5 to 10 minutes without outbound traffic | $1 a month of usage buys about 0.05 vCPU or 100 MB RAM around the clock; up to 1 vCPU / 0.5 GB per service | Permanent $1 a month; the $5 trial is one-time for 30 days | **Cron jobs are not available on Free** (only on Trial and Hobby, $5 a month) | Fair-use terms apply | No: no scheduler, and $1 a month is tight |
-| **Appwrite Cloud, Free plan** | Not stated | Scheduled functions; **free projects are paused after 1 week of inactivity** (whether scheduled runs count as activity is not stated) | 0.5 CPU, 512 MB; 2 functions per project; 750K executions a month | Permanent | Python runtime and cron schedules (not verified from the page I could open; the docs host did not resolve) | Not read | Possible; the pause rule is a risk |
+| **Appwrite Cloud, Free plan** | **No card needed so far**: the builder created the account and the free project with no card (organisation on plan tier-0) | Scheduled functions, not always-on. **Free projects are paused after 1 week of inactivity** (pricing page; "activity" is not defined, test in progress below) | 0.5 vCPU / 512 MB runtime; **2 functions per project (tested: the third was rejected)**; 750K executions a month; build limit 15 minutes; one execution up to 900 s | Permanent | Python 3.12 runtime works. **The free plan rejects cron expressions** ("Your current plan doesn't support cron schedules") **and allows intervals of 60 minutes or longer only** ("Your current plan allows intervals of 60 minutes or longer"). Appwrite picks the moment inside each interval | Terms not read | **Tested, see below: scheduling every 60 minutes is too coarse for a 30-minute cycle** |
 | **Hugging Face Spaces** | Not stated | Free hardware "goes to sleep" after a period unused | CPU Basic 2 vCPU, 16 GB | Docker and Gradio Spaces **require a paid plan to create** ("Static Spaces are free for everyone") | Not a scheduler | Not read | **No** |
 | **Koyeb** | n/a | n/a | n/a | **No free tier on its pricing page** (Pro $29 a month; a 5-hour free database only); the company is joining Mistral AI | n/a | n/a | **No** |
 | **Fly.io** | **Yes** for anything lasting: without a card only "$1 of credit that lasts 7 days"; $5 a month needs a card | Machines | n/a | Trial-like | n/a | n/a | **No** (card) |
@@ -70,3 +70,35 @@ move: the per-host ETag and seen-hash state (now in Cloudflare KV; it would go t
 and the two read endpoints the site calls (`/v1/freshness`, `/v1/open-incidents`; the Worker could
 keep serving them from Neon, or the site could read a published file). The Worker keeps running
 unchanged until a replacement is proven, and the G10 deviation stays open until then.
+
+## Appwrite Cloud Free: test results (2026-12-02, in progress)
+
+Run on the builder's own free project FaultLines (id 6b103397001d02998dfe, region Singapore,
+organisation on the free tier-0 plan). Nothing paid was used; no card was involved; no credentials
+were typed by me.
+
+What was created: a TablesDB database `ops` with a table `heartbeat` (ran_at, hosts_ok,
+hosts_tried, total_ms, note), and one Python 3.12 function `heartbeat` (stdlib only, 1 KB, scope
+`rows.write` only, no public execute permission) that requests `history.json?page=1` from the
+first five collector hosts with the project user agent, times each request, and writes one
+heartbeat row. An empty disabled function `probe2` was also created to find the function limit;
+the builder declined its deletion, so it is still there (disabled, empty).
+
+Verified so far:
+
+| Question | Result |
+|---|---|
+| Cron schedule on Free? | **No.** Creating the function with `*/5 * * * *` was refused: "Your current plan doesn't support cron schedules. Use an interval instead." |
+| Shortest interval on Free? | **60 minutes.** An interval of 5 was refused: "Your current plan allows intervals of 60 minutes or longer." |
+| Function limit | **2 per project.** A second function was accepted and a third refused ("The maximum number of functions allowed for the selected plan has reached"). The Free-plan docs page says 5 functions in one place; the account says 2. |
+| Build | A 1 KB Python function builds and deploys in about 5 seconds. |
+| Max execution time | 900 s system-wide (docs); the function's own timeout was set to 60 s. |
+| Project pause rule | Pricing page: "Free projects are paused after 1 week of inactivity." The docs do not define "activity". The project record carries `consoleAccessedAt`, `firstAccessedAt` and `$updatedAt`; baseline right after setup: console 15:04:56, first access 15:19:36. Whether scheduled runs move these is checked below. |
+
+**What this means for the collector.** The plan polls every host every 30 minutes. A free Appwrite
+function can run at most once an hour, at a time Appwrite picks, so a host would be polled hourly
+at best, and the freshness figure (target: p95 under 60 minutes) would sit right at its limit with
+no margin. Two functions could be run at independent intervals to get two polls an hour, but their
+start times are not under our control and could coincide. One run could cover all 286 hosts in
+about a minute (the five-host test shows the real timing below), and the 900-second ceiling is not
+the constraint; the schedule is.
