@@ -7,11 +7,12 @@ an old answer.
 
 import hashlib
 import json
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Collection, Sequence
 from dataclasses import asdict, dataclass
 from datetime import datetime
 from typing import Any, Protocol
 
+from rag.safety import render_safe
 from rag.search import Hit
 
 TTL_SECONDS = 7 * 24 * 3600
@@ -93,6 +94,7 @@ def answer(
     cache: Cache | None = None,
     release_id: str = "none",
     filters: dict[str, str | None] | None = None,
+    allowed_hosts: Collection[str] = (),
 ) -> Answer:
     key = cache_key(question, filters or {}, release_id)
     if cache is not None:
@@ -106,7 +108,9 @@ def answer(
         result = Answer(ABSTAIN_TEXT, True, [])
     else:
         text, citations, abstained = parsed
-        result = Answer(text, abstained, [source(n, hits[n - 1]) for n in citations])
+        result = Answer(
+            render_safe(text, allowed_hosts), abstained, [source(n, hits[n - 1]) for n in citations]
+        )
     if cache is not None:
         cache.setex(key, TTL_SECONDS, json.dumps(asdict(result)))
     return result
