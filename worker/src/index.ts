@@ -77,6 +77,8 @@ export async function scheduled(event: { scheduledTime: number }, env: Env): Pro
     kvWrites++;
   }
   console.log(JSON.stringify({ shard, ...result, changed: result.changed.length, quarantine: result.quarantine.length, flushed, kvWrites }));
+  // A flush that Neon rejected must show as a failed run, not a green one (PLAN 11.5 SLO).
+  if (flushed && !flushed.ok) throw new Error("flush to Neon failed");
 }
 
 const JSON_HEADERS = {

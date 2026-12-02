@@ -124,7 +124,9 @@ export async function flush(
   }
   try {
     await sql(statements(merged, run, now));
-  } catch {
+  } catch (error) {
+    // Kept in the queue and retried, but never silent: the run itself is failed by the caller.
+    console.error(JSON.stringify({ flushFailed: true, error: String(error).slice(0, 300) }));
     return { flushed: 0, kvWrites: 0, ok: false };
   }
   for (const shard of nonEmpty) await kv.put(pendingKey(shard), JSON.stringify(EMPTY));
