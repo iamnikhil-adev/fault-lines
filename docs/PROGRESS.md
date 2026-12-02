@@ -21,15 +21,15 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 1.6 G3 signal test — code and synthetic tests 12-01 23:55 to 12-02 00:01, G3 runner 12-02 00:23; run on the 77-service pilot load 12-02 05:57: p = 0.676, lift 0.88, 6 hits against about 6.8 expected, **fail**; fallback product applies (see week1-gate.md)
 - [x] 1.7 G8 prior work — start 12-01 23:25, finish 12-01 23:26
 - [x] 1.8 G9 VirtualBox — skipped (no VirtualBox), checked 12-02 00:06
-- [x] 1.9 G10 Worker CPU test — measured over the deployed Worker 12-02: failed as written (p95 22.1 ms against 10 ms over the latest 100 runs, 30 shards); the builder accepted the Worker (docs/deviations.md)
-- [x] 1.10 Gate decision — docs/week1-gate.md has a number and a decision for every gate run (G4 and G7 are later or stretch gates and are listed as not yet run); G3 failed, so the fallback product applies; no gate says stop
+- [!] 1.9 G10 Worker CPU test — measured 12-02: failed as written (p95 22.1 ms against 10 ms over the latest 100 runs, 30 shards); open, awaiting the builder (docs/deviations.md)
+- [ ] 1.10 Gate decision — docs/week1-gate.md has a decision table, but G10 is open and G4 and G7 have not run; tick when G10 is decided
 
 ## Phase 2. Foundation
 - [ ] 2.1 Final service list + aliases — code and tests done 12-02 (analysis/services_final.py, analysis/language.py, `make services`: depth, English, terms, robots rules; all 270 hosts ticked as cleared); runs after the full load, then the two CSVs are committed and the hash recorded here; the two clouds wait for the GCP history parser and a decision on AWS (10 months)
 - [x] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database and to Neon (shared tables only), finish 12-02 03:29
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
-- [x] 2.5 Worker collector — deployed 12-02 04:39; every shard runs on schedule (100 of 100 recent runs `success`); freshness endpoint correct; first Neon flush landed 12-02 11:00 UTC; 30 shards a minute. G10 failed as written (CPU p95 22.1 ms against 10 ms over the latest 100 runs, median 8.4 ms) and the builder accepted the Worker on 12-02 ("Accept Worker"): a stated deviation in docs/deviations.md
+- [!] 2.5 Worker collector — deployed 12-02 04:39; every shard runs on schedule (100 of 100 recent runs `success`); freshness endpoint correct; first Neon flush landed 12-02 11:00 UTC; 30 shards a minute. BLOCKED on G10: CPU p95 22.1 ms over the latest 100 runs (median 8.4 ms) against the 10 ms line; the builder has not accepted it (decisions.md correction). Options: (a) laptop fallback, (b) further Worker cuts and a re-measure, (c) a different host
 - [ ] 2.6 Neon seed
 - [x] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); H5 approved by the builder, task FaultLinesNightly created by the lead session (daily 03:00, Ready); the same command run by hand 12-02 03:53 wrote the log and honoured the 20 h skip; the first scheduled run is 03-12-2026 03:00
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
