@@ -49,9 +49,9 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 3.8 Relabel round 2 (H7)
 
 ## Phase 4. Analysis
-- [ ] 4.1 Event clustering + shock bins
-- [ ] 4.2 Window choice
-- [ ] 4.3 Dependency map
+- [ ] 4.1 Event clustering + shock bins — code and tests done earlier (events.py); the real run waits for the full load
+- [ ] 4.2 Window choice — code and tests done 12-02 (analysis/deps/pairs.py: AUC of provider-stated pairs, narrower window wins ties); needs the extraction's stated pairs and the full data
+- [ ] 4.3 Dependency map — code and tests done 12-02 (per-pair week-shift test, n_u and n_d at least 5, one Benjamini-Hochberg run, calibration by shifting real series); the real run is held until the full load so no result is seen early
 - [ ] 4.4 Duration features + leakage tests — part done 12-02 03:52: history_as_of, first-update-only feature input and leakage tests (random as_of, planted future resolution) pass; embeddings and the feature table need the extraction data
 - [x] 4.5 Duration models — first real run 12-02 06:05 on the 77-service pilot load (test n 12,694): C-index hazard net 0.664, XGBoost AFT 0.642, provider median 0.613; the AFT's 80% intervals under-cover (0.63 to 0.75 by bin) and lose to the baseline there; rerun after the full load. Code done 12-02 05:44: provider median, XGBoost AFT (`survival:aft`), hazard net (30 log bins, 5 min to 14 d), metrics and `make models` runner, tests pass on synthetic data; the real run needs the loaded data and the first-update embeddings
 - [ ] 4.6 Serving export — part done 12-02 05:44: trees to JSON, Worker evaluator (`worker/src/trees.ts`), parity within 1e-6 on a generated fixture; hazard-net scores at each `sync` still to do (needs a trained model)
