@@ -66,7 +66,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 5.6 Observability, SLO, capacity, ADRs
 
 ## Phase 6. Frontend build-out
-- [ ] 6.1 Home story
+- [ ] 6.1 Home story — design direction written and the live pages restyled 12-02 (docs/design-direction.md; Lighthouse mobile 100/100/100/100, live open-incident ledger, checked at 375, 768 and 1280); the replayed cascade story, 3D and scroll scenes wait for /lab and H6
 - [ ] 6.2 Live map, assistant, methods, service pages
 - [ ] 6.3 Performance and tiers
 - [ ] 6.4 Accessibility
