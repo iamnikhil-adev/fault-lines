@@ -132,3 +132,8 @@ Scheduled run 15:50 UTC: completed in 102 s, 285 ok. Scheduled runs with the Neo
 Security note: the variable was created as non-secret, so Appwrite's API returns its value in plain text to anyone with project access. Recreate it with Secret on and consider rotating the collector password (the user's step).
 
 Scheduled runs so far: 15:50:49 UTC (102 s, 285 ok, before the Neon writer), 16:50:49 UTC (47 s, 285 ok, no errors, wrote to Neon: `ingest_run` shard -1, 3 new incidents). The schedule is a steady 60 minutes. Cloudflare keeps running as backup; a third scheduled run is due 17:50 UTC.
+
+## Three scheduled runs with the Neon writer (2026-12-02 to 12-03)
+
+Scheduled runs 16:50, 17:50 and 18:50 UTC all completed (47 s, 108 s, 43 s; 285 of 286 hosts ok; no errors) and each wrote an `ingest_run` row with `shard = -1` to Neon (3, 10 and 9 new incidents), read back with the read-only role. The schedule is a steady 60 minutes. Project timestamps visible through the API (`$updatedAt`, console, first and MCP access) did not move during these runs, so whether scheduled runs count as activity for the 7-day pause is still unconfirmed; the daily freshness check reads the latest Appwrite row and will show if the feed stops.
+Retiring the Cloudflare cron: not done. Terraform could not plan it safely from here (without the GitHub and Vercel tokens its plan wanted to replace the KV namespace and the Worker script, so it was discarded unapplied), and a direct Cloudflare API call to clear the schedule was blocked by the session's permission mode. It needs the builder's go-ahead to run one narrow call (clear the schedules of `faultlines-collector`) or a change of permission mode. The Worker keeps running as the backup writer until then.
