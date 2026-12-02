@@ -72,6 +72,10 @@ chunks:
 embed: chunks
 	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.run_embed
 
+# Duration models (step 4.5): provider median, XGBoost AFT, hazard net; writes docs/results-draft.md.
+models:
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m analysis.run_models
+
 # Local cited assistant (step 5.3). Needs `ollama serve` running; QUESTION="..." for one question.
 QUESTION ?=
 assistant:

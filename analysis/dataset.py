@@ -25,6 +25,7 @@ class Row:
     features: dict[str, Any]
     minutes: float  # observed or censored duration
     event: bool  # True = resolution seen within the cap
+    update_uid: str = ""  # the first update, whose text embedding the text-aware model uses
 
 
 def target(
@@ -48,17 +49,19 @@ def build(connection: psycopg.Connection[Any], cutoff: datetime) -> list[Row]:
     store = InMemoryHistory(pasts)
     outcomes = {p.uid: p.resolved_at for p in pasts}
     rows = connection.execute(
-        "select i.uid::text, i.service_slug, f.created_at, f.body,"
+        "select i.uid::text, i.service_slug, f.created_at, f.body, f.uid::text,"
         " coalesce((select array_agg(c.name order by c.name) from incident_component c"
         "   where c.incident_uid = i.uid), '{}')"
-        " from incident i join lateral (select u.created_at, u.body from incident_update u"
+        " from incident i join lateral (select u.uid, u.created_at, u.body from incident_update u"
         "   where u.incident_uid = i.uid order by u.created_at, u.uid limit 1) f on true"
         " where not i.backfilled order by i.uid"
     ).fetchall()
     out = []
-    for uid, service, posted_at, body, components in rows:
+    for uid, service, posted_at, body, update_uid, components in rows:
         first = FirstUpdate(service, posted_at, body, tuple(components))
         history = store.as_of(service, posted_at, exclude=uid)
         minutes, event = target(posted_at, outcomes[uid], cutoff)
-        out.append(Row(uid, service, posted_at, features(first, history), minutes, event))
+        out.append(
+            Row(uid, service, posted_at, features(first, history), minutes, event, update_uid)
+        )
     return out
