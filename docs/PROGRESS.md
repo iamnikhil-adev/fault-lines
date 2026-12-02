@@ -29,14 +29,14 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [x] 2.2 Schema and migrations — start 12-02 00:07, scratch checks pass 12-02 00:09, applied to the VM database and to Neon (shared tables only), finish 12-02 03:29
 - [x] 2.3 Python adapters and normaliser — start 12-02 00:10, finish 12-02 00:14
 - [ ] 2.4 Full backfill
-- [!] 2.5 Worker collector — deployed 12-02 04:39 by Terraform (H4 approved); cron fired and KV state was written; first-run CPU 89 ms (cold start, 45 requests); steady-state CPU, a full 30-minute sweep and the 2-hour check are still to observe
+- [!] 2.5 Worker collector — deployed 12-02 04:39 by Terraform (H4 approved); every shard has run on schedule since (100 of 100 recent runs `success`); freshness endpoint correct; CPU p95 about 30 ms against the 10 ms line, so G10 fails as written (30 shards a minute, Worker kept, builder may overrule: week1-gate.md); a second defect found 12-02 11:00 and fixed (Neon had no service rows, so no flush ever landed: decisions.md). The first flush landed in Neon 12-02 11:00 UTC (75 incidents, heartbeat row); stays blocked only on the builder confirming the CPU decision
 - [ ] 2.6 Neon seed
 - [x] 2.7 `sync` skeleton and scheduling — start 12-02 03:49 (approx), sync and nightly.sh done and tested 12-02 03:49 (two scratch databases; real run Neon to VM pulled 0 rows and wrote a release; 20 h skip works); H5 approved by the builder, task FaultLinesNightly created by the lead session (daily 03:00, Ready); the same command run by hand 12-02 03:53 wrote the log and honoured the 20 h skip; the first scheduled run is 03-12-2026 03:00
 - [x] 2.8 Backups and restore — start ~12-02 03:50, finish 12-02 03:51 (restore test passes on the current small database; re-measure RTO after the full backfill)
-- [!] 2.9 Bare site — deployed 12-02 04:39 to https://fault-lines-eight.vercel.app and reads the live API; Lighthouse (mobile, simulated) saved in docs/results/lighthouse-home.report.html: performance 87, accessibility 100, best practices 96, SEO 100, LCP 3.3 s; real data appears after the first full sweep
+- [x] 2.9 Bare site — live at https://fault-lines-eight.vercel.app and reading the live API; restyled 12-02 to docs/design-direction.md; Lighthouse mobile 100/100/100/100 (docs/results/lighthouse-home.report.html)
 - [ ] 2.10 Scroll test page + design direction
 - [x] 2.11 Terraform — start 12-02 04:15, finish 12-02 04:51: applied (7 created, 0 destroyed), Vercel state re-imported, `terraform plan` clean (exit code 0) after a Worker update
-- [!] 2.12 Daily Actions job — start ~12-02 03:58, workflow built and run once by hand 12-02 03:56: green, release asset data-20261201 (snapshot, sha256, slo.json) published; the p95 number reads no_data until the Worker writes ingest_run rows
+- [x] 2.12 Daily Actions job — workflow built and run by hand 12-02 (release asset data-20261201: snapshot, sha256, slo.json); the SLO number now reads: after the Neon fix the first flush landed 12-02 11:00 UTC and the daily check gave status ok, p95 1.2 minutes (one sample, so the figure firms up over the next days); the per-service stats are in the snapshot
 
 ## Phase 3. Labels and extraction
 - [x] 3.1 Labelling guide — start ~12-02 00:15, finish 12-02 00:19

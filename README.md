@@ -16,7 +16,7 @@ any analysis: [docs/preregistration.md](docs/preregistration.md).
 
 | Part | Where | Notes |
 |---|---|---|
-| Live collector and edge API | Cloudflare Worker (free plan) | polls status pages every 30 minutes, 10 shards; `/v1/freshness`, `/v1/open-incidents` |
+| Live collector and edge API | Cloudflare Worker (free plan) | polls status pages every 30 minutes, in 30 shards (one a minute); `/v1/freshness`, `/v1/open-incidents` |
 | Live site | Vercel (free plan) | static page reading the edge API |
 | Live raw window | Neon Postgres (free plan) | written by the Worker, batched every 30 minutes |
 | Full history, analysis, models, LLM, assistant | a local Linux VM (WSL2) | Postgres 16 with pgvector, Redis, an 8 GB GPU |
