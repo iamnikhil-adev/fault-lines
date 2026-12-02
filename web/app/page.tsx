@@ -1,74 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { type CSSProperties, useEffect, useState } from "react";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "";
-
-type Freshness = { lastSweepAt: string | null; ageMinutes: number | null; stale: boolean };
-type Open = { service: string; id: string; title: string; impact: string; created_at: string };
-type Sev = "critical" | "major" | "minor" | "none";
-
-const ORDER: Sev[] = ["critical", "major", "minor", "none"];
-const LABEL: Record<Sev, string> = {
-  critical: "Critical",
-  major: "Major",
-  minor: "Minor",
-  none: "Notice",
-};
-const IDENTITY = ["var(--id-1)", "var(--id-2)", "var(--id-3)", "var(--id-4)"];
-
-async function get<T>(path: string): Promise<T> {
-  const reply = await fetch(`${API}${path}`);
-  if (!reply.ok) throw new Error(`${path}: HTTP ${reply.status}`);
-  return (await reply.json()) as T;
-}
-
-const sevOf = (impact: string): Sev => (ORDER.includes(impact as Sev) ? (impact as Sev) : "none");
-
-/** A stable hue per service name: colour follows the entity, never its rank. */
-function hueOf(slug: string): string {
-  let hash = 0;
-  for (const ch of slug) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
-  return IDENTITY[hash % IDENTITY.length]!;
-}
-
-const nameOf = (slug: string): string =>
-  slug
-    .split("-")
-    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
-    .join(" ");
-
-const initials = (slug: string): string =>
-  slug
-    .split("-")
-    .map((w) => w.charAt(0))
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-
-function openFor(createdAt: string, now: number): string {
-  const minutes = Math.max(0, Math.round((now - Date.parse(createdAt)) / 60_000));
-  if (minutes < 60) return `${minutes} min`;
-  const hours = Math.floor(minutes / 60);
-  if (hours < 48) return `${hours} h ${minutes % 60} min`;
-  return `${Math.floor(hours / 24)} days`;
-}
-
-/** Shape plus word carries severity; the hue only reinforces it. */
-function SevIcon({ sev }: { sev: Sev }) {
-  return (
-    <svg className="sev-icon" viewBox="0 0 18 18" aria-hidden="true">
-      {sev === "critical" ? (
-        <path d="M9 1.5 16.5 9 9 16.5 1.5 9Z" />
-      ) : sev === "major" ? (
-        <path d="M9 2 16.5 15.5h-15Z" />
-      ) : (
-        <circle cx="9" cy="9" r="6.5" />
-      )}
-    </svg>
-  );
-}
+import { LABEL, Ledger, ORDER, SevIcon, sevOf, sortOpen, useLive } from "./live";
 
 /** Layered rock; the right-hand block slips down once on load. Decoration only. */
 function Strata() {
@@ -122,29 +56,8 @@ function Strata() {
 }
 
 export default function Home() {
-  const [freshness, setFreshness] = useState<Freshness | null>(null);
-  const [open, setOpen] = useState<Open[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    if (!API) {
-      setError("The data service is not configured yet.");
-      return;
-    }
-    get<Freshness>("/v1/freshness").then(setFreshness).catch((e: Error) => setError(e.message));
-    get<{ incidents: Open[] }>("/v1/open-incidents")
-      .then((body) => setOpen(body.incidents))
-      .catch((e: Error) => setError(e.message));
-    const tick = setInterval(() => setNow(Date.now()), 60_000);
-    return () => clearInterval(tick);
-  }, []);
-
-  const sorted = [...(open ?? [])].sort(
-    (a, b) =>
-      ORDER.indexOf(sevOf(a.impact)) - ORDER.indexOf(sevOf(b.impact)) ||
-      Date.parse(b.created_at) - Date.parse(a.created_at),
-  );
+  const { freshness, open, error, now } = useLive();
+  const sorted = sortOpen(open ?? []);
   const counts = ORDER.map((sev) => [sev, sorted.filter((i) => sevOf(i.impact) === sev).length] as const);
 
   return (
@@ -212,30 +125,7 @@ export default function Home() {
         ) : open !== null && open.length === 0 ? (
           <p className="empty">Nothing is open among the tracked services right now.</p>
         ) : (
-          <ul className="rows">
-            {sorted.map((i) => {
-              const sev = sevOf(i.impact);
-              return (
-                <li key={`${i.service}/${i.id}`} className="row" data-sev={sev}>
-                  <span className="tile" style={{ "--hue": hueOf(i.service) } as CSSProperties} aria-hidden="true">
-                    {initials(i.service)}
-                  </span>
-                  <div className="what">
-                    <p className="svc">{nameOf(i.service)}</p>
-                    <p className="ttl">{i.title}</p>
-                  </div>
-                  <p className="sev">
-                    <SevIcon sev={sev} />
-                    <span>{LABEL[sev]}</span>
-                  </p>
-                  <p className="age">
-                    Open {openFor(i.created_at, now)}
-                    <span className="since"> since {i.created_at.replace("T", " ").slice(11, 16)} UTC</span>
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
+          <Ledger incidents={open ?? []} now={now} />
         )}
       </section>
 
