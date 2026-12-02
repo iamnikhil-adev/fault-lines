@@ -128,3 +128,40 @@ not used. This is a judgement call against the plan's wording; the builder can o
 Builder decision (relayed 2026-12-02 12:25 UTC): keep the Cloudflare Worker on the 30-shard setup. The 100-run measurement above does not reach the 10 ms p95 line (p95 20.3 ms, 37% of runs over 10 ms, p99 28.7 ms; every run ended `success`). The laptop fallback was not taken on this measurement; the gap to the pre-registered line stays open and is reported as such.
 
 **G10 final status (2026-12-02):** failed as written; the builder accepted the Worker as the collector with these measured figures ("Accept Worker"). Latest 100 runs (12:34 to 14:13 UTC): p50 8.4 ms, p95 22.1 ms, p99 27.0 ms, 42% of runs over 10 ms, all `success`. Recorded in docs/deviations.md.
+
+## G4 Extraction recall (week 2): not yet run
+
+Needs the hand-labelled dev set (step 3.3, H7). The scoring code is built and tested
+(`make g4`, `analysis/g4.py`). Threshold: at least 80% of dev-set positives recovered; fallback
+(if missed): a second model, or regex plus labels.
+
+## G7 Hosted LLM (stretch): not run
+
+A card-free hosted LLM whose terms allow a public demo. Not pursued: the live default does not
+need it (PLAN 9). Revisit only if a hosted assistant is wanted.
+
+## 1.4 Pilot backfill (counts and 429s)
+
+75 hosts fetched at no more than 1 request per second each, 4 workers per host, robots.txt
+respected. HTTP 429 responses: **0**. Failed items on the first pass: 56 (timeouts on a few large
+hosts), **0** after the resumable retry. Loaded: 77 services (the 75 hosts plus the two clouds'
+placeholders), 54,092 incidents, 237 MB of compressed raw pages (not published). Per-service
+counts and date ranges: `docs/results/pilot_counts.json`.
+
+## Week-1 gate decision (step 1.10)
+
+| Gate | Result | Decision |
+|---|---|---|
+| G1 Coverage | pass (270 Statuspage services with at least 2 years; Google Cloud via history pages; AWS about 10 months) | proceed; AWS left out of the map, stated |
+| G2 Keyword prefilter | pass (21 of 30 = 0.70; about 1,300 estimated incidents against 50) | proceed |
+| G3 Signal | **fail** on the pilot set (p = 0.676, lift 0.88) | continue with the fallback product (PLAN 19.1); the full-set test runs under the same pre-registered rule |
+| G4 Extraction recall | not yet run (needs labels) | week 2 |
+| G5 Toolchain | pass | proceed |
+| G6 Sign-ups | pass, no card requested | proceed |
+| G7 Hosted LLM | stretch, not run | skipped |
+| G8 Prior work | pass with a caveat | state the difference on the site |
+| G9 VM | skipped, WSL2 is the VM | proceed |
+| G10 Live collector | **fail** as written (p95 22.1 ms against 10 ms over the latest 100 runs) | the builder accepted the Worker ("Accept Worker"); deviation recorded |
+
+No gate says stop (G1 is well above 80). G3 failing sends the project down the fallback product,
+as the plan prescribes; nothing about the test was changed after seeing it.
