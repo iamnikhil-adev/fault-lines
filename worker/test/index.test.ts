@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
 import services from "../src/services.json";
+import { SHARDS } from "../src/flush";
 import { handle, shardForMinute, shardOf, shardServices, type Env } from "../src/index";
 
 function env(entries: Record<string, string> = {}): Env {
@@ -12,15 +13,15 @@ function env(entries: Record<string, string> = {}): Env {
 }
 
 test("every service is in exactly one shard and shards stay within the request budget", () => {
-  const sizes = Array.from({ length: 10 }, (_, shard) => shardServices(shard).length);
+  const sizes = Array.from({ length: SHARDS }, (_, shard) => shardServices(shard).length);
   expect(sizes.reduce((a, b) => a + b, 0)).toBe(services.length);
-  expect(Math.max(...sizes)).toBeLessThanOrEqual(35); // 45 requests per run minus detail fetches
+  expect(Math.max(...sizes)).toBeLessThanOrEqual(16); // G10: about 10 hosts per run, never a long tail
   expect(shardOf("github")).toBe(shardOf("github"));
 });
 
 test("the cron minute picks the shard, cycling every 30 minutes", () => {
   const at = (minute: number): number => Date.UTC(2026, 11, 1, 10, minute);
-  expect([0, 3, 27, 30, 57].map((m) => shardForMinute(at(m)))).toEqual([0, 1, 9, 0, 9]);
+  expect([0, 1, 29, 30, 59].map((m) => shardForMinute(at(m)))).toEqual([0, 1, 29, 0, 29]);
 });
 
 test("freshness reports age and flags stale data; no sweep yet counts as stale", async () => {

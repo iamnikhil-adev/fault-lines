@@ -81,6 +81,8 @@ export async function runShard(shard: number, services: Service[], deps: Deps): 
   const before = await deps.kv.get(stateKey(shard));
   const state: State = before ? (JSON.parse(before) as State) : { hosts: {} };
   const originals = structuredClone(state);
+  const own = new Set(services.map((s) => s.slug));
+  for (const slug of Object.keys(state.hosts)) if (!own.has(slug)) delete state.hosts[slug]; // moved by a shard change
 
   for (const service of services) {
     const host = (state.hosts[service.slug] ??= { failures: 0, openUntil: 0, seen: {}, open: {} });
@@ -156,9 +158,11 @@ export async function runShard(shard: number, services: Service[], deps: Deps): 
     }
   }
 
-  const changedState = Object.keys(state.hosts).some(
-    (slug) => !originals.hosts[slug] || !same(originals.hosts[slug]!, state.hosts[slug]!),
-  );
+  const changedState =
+    Object.keys(originals.hosts).length !== Object.keys(state.hosts).length ||
+    Object.keys(state.hosts).some(
+      (slug) => !originals.hosts[slug] || !same(originals.hosts[slug]!, state.hosts[slug]!),
+    );
   if (changedState) {
     await deps.kv.put(stateKey(shard), JSON.stringify(state));
     result.kvWrites++;

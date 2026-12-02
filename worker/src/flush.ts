@@ -15,7 +15,7 @@ export type RunSummary = {
   hostsSkippedBreaker: number;
 };
 
-export const SHARDS = 10;
+export const SHARDS = 30; // G10 fallback: ~10 hosts per run (30 shards, one per minute, a 30-minute cycle)
 const pendingKey = (shard: number): string => `pending:${shard}`;
 const EMPTY: Pending = { incidents: [], quarantine: [] };
 

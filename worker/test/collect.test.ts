@@ -174,4 +174,15 @@ describe("runShard", () => {
     const result = await runShard(0, [A], w.deps);
     expect(result.subrequests).toBe(1);
   });
+
+  test("drops state for hosts that moved to another shard, and writes the pruned state back", async () => {
+    const w = world({
+      "https://a.test/history.json?page=1": () => status(304),
+    });
+    const host = { failures: 0, openUntil: 0, seen: {}, open: {}, etag: '"v1"' };
+    w.store.set("state:0", JSON.stringify({ hosts: { a: host, moved: host } }));
+    const result = await runShard(0, [A], w.deps);
+    expect(result.kvWrites).toBe(1);
+    expect(Object.keys(JSON.parse(w.store.get("state:0")!).hosts)).toEqual(["a"]);
+  });
 });

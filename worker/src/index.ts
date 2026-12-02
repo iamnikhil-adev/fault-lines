@@ -1,4 +1,4 @@
-// Cloudflare Worker entry: the 3-minute cron runs one shard; /v1/* serves the edge API.
+// Cloudflare Worker entry: the every-minute cron runs one shard; /v1/* serves the edge API.
 import { neon } from "@neondatabase/serverless";
 import { type Deps, type KV, type Service, runShard, stateKey, type State } from "./collect";
 import { addPending, flush, SHARDS, type Sql } from "./flush";
@@ -27,7 +27,7 @@ export const shardServices = (shard: number): Service[] =>
   services.filter((s) => shardOf(s.slug) === shard).map((s) => ({ slug: s.slug, url: s.url }));
 
 export const shardForMinute = (scheduledTime: number): number =>
-  Math.floor(new Date(scheduledTime).getUTCMinutes() / 3) % SHARDS;
+  new Date(scheduledTime).getUTCMinutes() % SHARDS;
 
 function depsFor(env: Env): Deps {
   return {

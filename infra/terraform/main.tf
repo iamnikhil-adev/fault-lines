@@ -54,7 +54,7 @@ resource "cloudflare_workers_cron_trigger" "collector" {
   account_id  = var.cloudflare_account_id
   script_name = cloudflare_workers_script.collector.script_name
   schedules = [
-    { cron = "*/3 * * * *" },
+    { cron = "* * * * *" },
   ]
 }
 
