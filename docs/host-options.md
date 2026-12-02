@@ -107,3 +107,13 @@ the constraint; the schedule is.
 
 Function `heartbeat` (renamed "collector"), python-3.12, interval 60 minutes, timeout 600 s. First full run, execution 6b1039f5cade80526f15: completed, 188 s, 282 of 286 hosts ok, 17 open incidents, 286 state rows written, `site/now` row written, heartbeat row appended. 1,120 incident detail fetches were deferred by the per-run budget (1,200) and catch up on later runs. The website, on https://fault-lines-eight.vercel.app, read the public row directly from Appwrite (CORS ok, 17 rows shown, "Updated once an hour. Last full check 8 minutes ago.").
 Not yet shown: that scheduled (not manual) runs fire, and whether they count as activity for the 7-day inactivity pause. Both are checked below as runs arrive.
+
+## Numbers side by side (2026-12-02)
+
+| | Cloudflare Worker (30 shards, one run a minute) | Appwrite function (hourly) |
+|---|---|---|
+| Limit hit | 10 ms CPU line: latest 100 runs p50 8.4 ms, p95 22.1 ms, p99 27.0 ms, **42% of runs over 10 ms**, every run still ended `success` | none: 600 s timeout, 0.5 vCPU, 512 MB |
+| Run time | milliseconds of CPU, a slice of the hosts each minute | first full run 188 s for 286 hosts (heavy: every host's state was new); later runs should be shorter, see below |
+| Freshness | each host every 30 minutes | each host once an hour (deviation logged) |
+| Writes Neon | yes | no (credential stays with the builder) |
+Scheduled-run times are added here as they arrive.
