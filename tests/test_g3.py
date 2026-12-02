@@ -1,10 +1,21 @@
+from pathlib import Path
+
 import numpy as np
 
 from analysis.deps.events import Incident
 from analysis.deps.shift_test import WEEK
-from analysis.g3 import PERIOD_START, SAMPLE_FROM, WEEKS, run
+from analysis.g3 import PERIOD_START, SAMPLE_FROM, WEEKS, roles_from_csv, run
 
 SPAN = WEEKS * WEEK
+
+
+def test_roles_come_from_the_final_service_list(tmp_path: Path) -> None:
+    path = tmp_path / "services.csv"
+    path.write_text(
+        "\n".join(["slug,role", "github,upstream", "acme,downstream", "twilio,upstream"]) + "\n",
+        encoding="utf-8",
+    )
+    assert roles_from_csv(path) == (["github", "twilio"], ["acme"])
 
 
 def incidents(planted: bool) -> tuple[list[Incident], dict[str, int]]:

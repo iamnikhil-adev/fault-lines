@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -55,6 +55,10 @@ label:
 
 g3:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.g3
+
+# The same pre-registered test on the final service list (after step 2.1 and the full load).
+g3-full:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.g3 --full
 
 # Pull from Neon, run the later stages, write a release (step 2.7). Needs NEON_READONLY_URL.
 sync:

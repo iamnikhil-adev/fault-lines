@@ -3,11 +3,14 @@
 Usage: python -m analysis.g3  (DATABASE_URL; writes docs/results/g3.json)
 """
 
+import csv
 import json
 import os
 import random
+import sys
 from collections.abc import Iterable, Mapping
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -20,6 +23,8 @@ from collector.load import DEFAULT_URL
 from collector.probe_candidates import ROOT
 
 OUT = ROOT / "docs" / "results" / "g3.json"
+FULL_OUT = ROOT / "docs" / "results" / "g3-full.json"
+SERVICES = ROOT / "data" / "services.csv"
 SEED = 20261201
 SAMPLE = 20
 WINDOW_MIN = 60
@@ -131,14 +136,30 @@ def read_database(
     return incidents, history_start
 
 
+def roles_from_csv(path: Path) -> tuple[list[str], list[str]]:
+    """(upstream slugs, downstream slugs) of the final service list (step 2.1)."""
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f))
+    return (
+        sorted(r["slug"] for r in rows if r["role"] == "upstream"),
+        sorted(r["slug"] for r in rows if r["role"] == "downstream"),
+    )
+
+
 def main() -> None:
-    pilot = json.loads(PILOT_OUT.read_text(encoding="utf-8"))
-    upstreams = [*pilot["upstream"], "google-cloud", "amazon-web-services"]
+    """Pilot services by default; `--full` runs the same pre-registered test on the final list."""
+    if "--full" in sys.argv[1:]:
+        upstreams, downstreams = roles_from_csv(SERVICES)
+        out = FULL_OUT
+    else:
+        pilot = json.loads(PILOT_OUT.read_text(encoding="utf-8"))
+        upstreams = [*pilot["upstream"], "google-cloud", "amazon-web-services"]
+        downstreams, out = pilot["downstream"], OUT
     url = os.environ.get("DATABASE_URL") or DEFAULT_URL
     with psycopg.connect(url) as connection:
-        incidents, history_start = read_database(connection, upstreams + pilot["downstream"])
-    result = run(incidents, history_start, upstreams, pilot["downstream"])
-    OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        incidents, history_start = read_database(connection, upstreams + downstreams)
+    result = run(incidents, history_start, upstreams, downstreams)
+    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "clusters_sampled"}, indent=2))
 
 
