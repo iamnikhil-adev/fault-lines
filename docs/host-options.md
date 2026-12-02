@@ -16,7 +16,7 @@ Each cell says where it came from. "Verified" means read on the host's own page 
 
 | Host and plan | Card at sign-up | Always-on or sleeps | CPU and RAM | Permanent or trial | Scheduled runs | Terms for scheduled automated fetching | Fits? |
 |---|---|---|---|---|---|---|---|
-| **Modal, Starter** | Not stated on its pricing or billing pages. GPUs need a payment method; this job does not use GPUs. Check at sign-up | Not always-on: a function runs when scheduled, billed per second, nothing for idle time | Per-second billing of CPU and memory from a $30 monthly allowance | Permanent: "$30 / month free credits"; Starter "has no monthly fee"; billed only if the $30 is exceeded | Python-native `modal.Cron` or `modal.Period`; pricing lists "5 deployed crons" on Starter | Terms bar crypto mining, DoS, peer-to-peer sharing and file hosting, and require lawful use; no ban on scheduled fetching. They refer to separate "No-Fee Use Limitations", which I could not find | **Yes, best fit** |
+| **Modal, Starter** | **Yes. Excluded.** Modal's billing page says "you must have a payment method on file in order to use Modal", and its workspaces page mentions a payment method to verify an account (verified 2026-12-02; the $30 of credit comes with the account but a card is still on file) | Not always-on: a function runs when scheduled, billed per second, nothing for idle time | Per-second billing of CPU and memory from a $30 monthly allowance | Permanent: "$30 / month free credits"; Starter "has no monthly fee"; billed only if the $30 is exceeded | Python-native `modal.Cron` or `modal.Period`; pricing lists "5 deployed crons" on Starter | Terms bar crypto mining, DoS, peer-to-peer sharing and file hosting, and require lawful use; no ban on scheduled fetching. They refer to separate "No-Fee Use Limitations", which I could not find | **No: needs a card, so excluded by the zero-spend, no-card rule** |
 | **GitHub Actions, scheduled workflow (public repo, hosted runner)** | No | Scheduled, not always-on; runs can be delayed or dropped at high load; shortest interval 5 minutes | Standard hosted runner | Permanent for public repositories, but scheduled workflows are switched off after 60 days without repository activity (the repo already has a keep-alive for this) | Yes, Python, cron | **Risk.** Hosted runners may not be used for "any other activity unrelated to the production, testing, deployment, or publication of the software project associated with the repository", nor for activity that places a disproportionate burden; "excessive usage may result in the restriction of access". A 24/7 poller of third-party sites is a data pipeline, which is arguably outside that | Technically yes; terms are a real risk |
 | **Render, free web service** | Not required to create one (the docs speak of a payment method being optional) | **Sleeps**: spins down after 15 minutes without inbound traffic; wakes on the next request in about a minute; may restart at any time | Free instance; local files lost on spin-down | Permanent, 750 free hours a month | **No free cron jobs**: "Other service types don't support Free instances". Would need an outside trigger to keep it awake | Free services may be suspended for "uncommonly high" outbound traffic (this job is small) | No: needs a second scheduler to wake it |
 | **Railway, Free plan** | No | Sleeps after 5 to 10 minutes without outbound traffic | $1 a month of usage buys about 0.05 vCPU or 100 MB RAM around the clock; up to 1 vCPU / 0.5 GB per service | Permanent $1 a month; the $5 trial is one-time for 30 days | **Cron jobs are not available on Free** (only on Trial and Hobby, $5 a month) | Fair-use terms apply | No: no scheduler, and $1 a month is tight |
@@ -33,23 +33,34 @@ koyeb.com/pricing, docs.fly.io/about/free-plan, modal.com/pricing and modal.com/
 appwrite.io/pricing, pythonanywhere.com/pricing, docs.github.com (events that trigger workflows;
 GitHub terms for additional products and features).
 
-## Recommendation: Modal, Starter plan
+## Recommendation: no free host fits cleanly; the laptop fallback is the answer
 
-It is the only listed host that meets every stated need on paper: free permanently, Python is the
-native language, a scheduler is built in, and the job is far inside the allowance. Rough size:
-a pass of about a minute at the smallest container, 1,440 passes a month, is well under a dollar
-of the $30 monthly compute, and the terms do not forbid polite scheduled fetching.
+Correction, same day: the first version of this file recommended Modal. That was wrong. Modal's
+own billing page says "you must have a payment method on file in order to use Modal", so it is
+excluded by the no-card rule, and the Modal row above now says so.
 
-Conditions, all to be checked by the builder at sign-up (I will not sign up for anything):
-1. **If any step asks for a card, stop and tell me.** The pages I could read do not say whether
-   Starter needs one. If it does, Modal is out and the choice is GitHub Actions or the laptop.
-2. **Set a spend limit of $0** (Modal bills only if the $30 is exceeded); I will confirm it exists.
-3. The "No-Fee Use Limitations" the terms refer to must not forbid scheduled outbound fetching;
-   I could not find that document.
+With Modal out, here is what is left, in order of how well it fits "zero spend, no card, scheduled,
+Python, within the host's terms":
 
-If Modal fails a condition: **GitHub Actions** is the next technical fit (the repository already
-uses it), but its terms are a real risk for a continuous poller and runs are best-effort; the
-**laptop fallback** is the safe, plan-sanctioned answer, with live status only while it is on.
+1. **The builder's laptop** (the plan's own G10 fallback). Costs nothing, no sign-up, Python as it
+   is, scheduling already in use (the nightly Windows task). Its cost is that live status only
+   updates while the laptop is on, and the site must say so. **This is the one option with no
+   unresolved question, so it is my recommendation.**
+2. **GitHub Actions on a schedule.** No card, Python, free for a public repository, and the
+   repository already uses it. Two problems: (a) the terms limit hosted runners to activity
+   related to the repository's software and bar disproportionate burden, which a 24/7 poller of
+   third-party sites may breach, with "excessive usage" able to restrict the account; (b) runs
+   are best-effort (delayed or dropped at high load, shortest interval 5 minutes) and are switched
+   off after 60 days without repository activity. The first is a judgement the builder would be
+   accepting; I will not decide it for them. Running the same job on a self-hosted runner is the
+   laptop option again.
+3. **Appwrite Cloud, Free plan.** Python and cron on paper, 0.5 CPU and 512 MB, but free projects
+   pause after a week of inactivity (not stated whether scheduled runs count as activity) and I
+   could not confirm whether sign-up wants a card, nor read its terms. Worth a closer read only if
+   the builder wants a hosted option over the laptop.
+
+Nothing here has been signed up for. Whichever the builder picks, the Worker keeps running
+unchanged until a replacement is proven, and the G10 deviation stays open until then.
 
 ## What changes if the collector moves
 
