@@ -118,7 +118,7 @@ Observed on the platform: all 100 of the most recent runs, and every run since d
 `success`; none was stopped for CPU, with a peak of 63 ms. So Cloudflare is not enforcing the 10 ms
 figure on cron runs on this account, whatever the plan's documentation reading says.
 
-**G10 decision:** keep the Cloudflare Worker, at 30 shards a minute, and record the risk: if the
+**G10 status: failed as written; the Worker is running provisionally and the plan's fallback (laptop collector) is NOT yet ruled out. The builder's decision is open (docs/deviations.md).** Interim: the Cloudflare Worker keeps running at 30 shards a minute, and the risk is: if the
 platform starts enforcing 10 ms, runs that process changes would be cut off. The daily job already
 reports freshness, and any non-`success` status will be added to its SLO check. The plan's last
 fallback (collector on the builder's laptop, freshness only while it is on) stays available and is
