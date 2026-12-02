@@ -1,6 +1,16 @@
+from pathlib import Path
+
 import pytest
 
-from analysis.distill import MAX_TOTAL, MIN_STRATUM, MIN_TOTAL, gpu_hours, select, sha
+from analysis.distill import (
+    MAX_TOTAL,
+    MIN_STRATUM,
+    MIN_TOTAL,
+    gpu_hours,
+    select,
+    sha,
+    tracked_providers,
+)
 
 
 def frame(n_hits: int, n_others: int) -> list[tuple[str, bool]]:
@@ -40,3 +50,14 @@ def test_budget_formula_and_cap() -> None:
     assert gpu_hours(10_000, 145) == pytest.approx(10_000 / 145 / 60)
     with pytest.raises(ValueError):
         gpu_hours(10_000_000, 145)
+
+
+def test_only_tracked_providers_are_offered_to_the_model(tmp_path: Path) -> None:
+    path = tmp_path / "services.csv"
+    path.write_text(
+        "\n".join(["slug,name", "github,GitHub", "cloudflare,Cloudflare"]), encoding="utf-8"
+    )
+    offered = tracked_providers(str(path))
+    assert set(offered) == {"github", "cloudflare"} and "fastly" not in offered
+    with pytest.raises(SystemExit):
+        tracked_providers(str(path) + ".missing")

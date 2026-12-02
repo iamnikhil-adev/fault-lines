@@ -9,6 +9,8 @@ Usage: python -m analysis.distill select    pick the set, write the summary, enq
 Called by `make distill` and tests/test_distill.py.
 """
 
+import csv
+import functools
 import hashlib
 import json
 import os
@@ -77,8 +79,22 @@ def excluded_ids() -> set[str]:
     }
 
 
+SERVICES = ROOT / "data" / "services.csv"
+
+
+@functools.cache
+def tracked_providers(path: str = str(SERVICES)) -> tuple[str, ...]:
+    """Providers the model may name: those with aliases that are also tracked services. A provider
+    the project does not collect is `unknown`, never a slug (PLAN 3.2), so it is not offered."""
+    if not os.path.exists(path):
+        raise SystemExit("data/services.csv is missing: run `make services` (step 2.1) first")
+    with open(path, encoding="utf-8") as f:
+        slugs = {row["slug"] for row in csv.DictReader(f)}
+    return tuple(slug for slug in ALIASES if slug in slugs)
+
+
 def handler(connection: psycopg.Connection[Any], uid: Any) -> None:
-    extract.extract_one(connection, str(uid), list(ALIASES), extract.ollama_chat)
+    extract.extract_one(connection, str(uid), list(tracked_providers()), extract.ollama_chat)
 
 
 def main() -> None:
