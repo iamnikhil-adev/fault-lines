@@ -49,6 +49,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <span>Fault Lines</span>
             </Link>
             <nav aria-label="Main" className="nav">
+              <Link href="/map" prefetch={false}>
+                Map
+              </Link>
               <Link href="/services" prefetch={false}>
                 Services
               </Link>
