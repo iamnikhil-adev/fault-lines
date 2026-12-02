@@ -1,16 +1,76 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
+
+const display = Bricolage_Grotesque({
+  subsets: ["latin"],
+  variable: "--font-display",
+  display: "swap",
+});
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Fault Lines",
   description: "Which internet services go down together, from public status pages.",
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#1D211C",
+  colorScheme: "dark",
+};
+
+const REPO = "https://github.com/iamnikhil-adev/fault-lines";
+
+/** Two rock blocks, the right one slipped down: the fault the site is named for. */
+function Mark() {
+  return (
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" className="mark-glyph">
+      <rect x="3" y="3" width="9" height="13" rx="1.5" />
+      <rect x="14" y="10" width="9" height="13" rx="1.5" />
+    </svg>
+  );
+}
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={`${display.variable} ${serif.variable}`}>
+      <body>
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <header className="bar">
+          <div className="wrap bar-in">
+            <Link href="/" prefetch={false} className="mark" aria-label="Fault Lines, live view">
+              <Mark />
+              <span>Fault Lines</span>
+            </Link>
+            <nav aria-label="Main" className="nav">
+              <Link href="/" prefetch={false}>
+                Live
+              </Link>
+              <Link href="/methods" prefetch={false}>
+                Methods
+              </Link>
+            </nav>
+          </div>
+        </header>
+        {children}
+        <footer className="foot">
+          <div className="wrap foot-in">
+            <p>
+              Built from the public status pages of about 250 services. Titles and short excerpts
+              only; raw pages are never republished.
+            </p>
+            <p>
+              <a href={REPO}>Source and plan on GitHub</a>
+            </p>
+          </div>
+        </footer>
+      </body>
     </html>
   );
 }

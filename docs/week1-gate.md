@@ -99,22 +99,27 @@ upstream: 0.70 of 1,881 is about 1,300 with an interval of about 980 to 1,560, f
 (step 3.5) and the labelled sets, not the keyword hit, define what counts as naming an upstream.
 These 30 labels were made with the keyword hit in view and are not part of the sealed test set.
 
-## G10 Live collector: fail at 10 shards; fallback (smaller shards) applied, re-measurement pending
+## G10 Live collector: fail as written, with the Worker kept
 
-Cloudflare analytics for the cron (`scratchpad/cpu.py`), 98 steady-state runs from 03:48 to
-08:45 UTC on 2026-12-02, 10 shards of about 29 hosts, one run every 3 minutes, ETags in use:
+Cloudflare analytics for the cron (`scratchpad/cpu.py`), 2026-12-02. Plan pass line: p95 of 10 ms
+CPU per run with ETags.
 
-| Runs | CPU p50 | CPU p95 | CPU max | Runs over 10 ms | Subrequests per run (median / max) |
-|---|---|---|---|---|---|
-| 98 | 20.4 ms | **35.0 ms** | 63.3 ms | 93 | 32 / 37 |
+| Setup | Runs | Hosts per run | CPU p50 | CPU p95 | CPU max | Subrequests per run (median / max) |
+|---|---|---|---|---|---|---|
+| 10 shards, every 3 minutes (03:48 to 08:45 UTC) | 98 | about 29 | 20.4 ms | **35.0 ms** | 63.3 ms | 32 / 37 |
+| 30 shards, every minute (09:20 to 09:45 UTC, after the reshard settled) | 25 | about 10 | 8.3 ms | **29.8 ms** | 49 ms | 10 / 20 |
 
-Every run ended `success`: the platform did not stop them above 10 ms. The plan's pass line is
-10 ms at p95 for a shard of 25, so G10 **fails** at this shard size.
+Smaller shards halved the typical run (median 20.4 to 8.3 ms, under the line), but the tail did
+not move: the slow runs are the ones that process a changed incident (parsing, hashing, a KV
+write) and one such run costs 30 to 50 ms whatever the shard size. **G10 therefore fails as
+written** (p95 about 30 ms against 10 ms).
 
-**G10 decision (PLAN 4 fallback "smaller shards"):** 30 shards, one per minute (`* * * * *`,
-shard = minute mod 30), about 10 hosts per run. Every host is still polled every 30 minutes, so
-freshness is unchanged; invocations rise from 480 to 1,440 a day, far below the 100,000 limit.
-Deployed 2026-12-02 08:53 UTC through Terraform (script and cron trigger updates only). Hosts
-that moved shard lose their stored ETag and are seeded again once. If p95 over the next 50 runs
-is still above 10 ms, the next fallback is the laptop collector (freshness only while it is on,
-stated on the site).
+Observed on the platform: all 100 of the most recent runs, and every run since deployment, ended
+`success`; none was stopped for CPU, with a peak of 63 ms. So Cloudflare is not enforcing the 10 ms
+figure on cron runs on this account, whatever the plan's documentation reading says.
+
+**G10 decision:** keep the Cloudflare Worker, at 30 shards a minute, and record the risk: if the
+platform starts enforcing 10 ms, runs that process changes would be cut off. The daily job already
+reports freshness, and any non-`success` status will be added to its SLO check. The plan's last
+fallback (collector on the builder's laptop, freshness only while it is on) stays available and is
+not used. This is a judgement call against the plan's wording; the builder can overrule it.

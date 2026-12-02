@@ -1,0 +1,157 @@
+{
+  "seed": 20261201,
+  "window_min": 60,
+  "clusters_available": 1262,
+  "clusters_sampled": [
+    {
+      "service": "bitbucket",
+      "start_min": 26688939
+    },
+    {
+      "service": "grafana-cloud",
+      "start_min": 27082607
+    },
+    {
+      "service": "bitbucket",
+      "start_min": 26711141
+    },
+    {
+      "service": "twilio",
+      "start_min": 27033577
+    },
+    {
+      "service": "python-infrastructure",
+      "start_min": 26889274
+    },
+    {
+      "service": "mongodb-cloud",
+      "start_min": 26781998
+    },
+    {
+      "service": "sentry",
+      "start_min": 26334160
+    },
+    {
+      "service": "netlify",
+      "start_min": 26437823
+    },
+    {
+      "service": "bitbucket",
+      "start_min": 27011922
+    },
+    {
+      "service": "twilio",
+      "start_min": 26682136
+    },
+    {
+      "service": "snowflake",
+      "start_min": 27417638
+    },
+    {
+      "service": "grafana-cloud",
+      "start_min": 26136874
+    },
+    {
+      "service": "sentry",
+      "start_min": 27899366
+    },
+    {
+      "service": "render",
+      "start_min": 26819156
+    },
+    {
+      "service": "bitbucket",
+      "start_min": 26487540
+    },
+    {
+      "service": "linode",
+      "start_min": 27326368
+    },
+    {
+      "service": "twilio",
+      "start_min": 26777213
+    },
+    {
+      "service": "twilio",
+      "start_min": 28149977
+    },
+    {
+      "service": "vonage",
+      "start_min": 28335863
+    },
+    {
+      "service": "vercel",
+      "start_min": 28216089
+    }
+  ],
+  "shock_excluded": [
+    {
+      "service": "linode",
+      "start_min": 27326368
+    },
+    {
+      "service": "sentry",
+      "start_min": 27899366
+    }
+  ],
+  "downstreams": [
+    "apify",
+    "apigee",
+    "appcues",
+    "bigcommerce",
+    "bitrise",
+    "branch",
+    "buildkite",
+    "callrail",
+    "canva",
+    "chargebee",
+    "close",
+    "cloudinary",
+    "contentful",
+    "copper",
+    "coursera",
+    "coveralls",
+    "dialpad",
+    "discord",
+    "doppler",
+    "drip",
+    "dropbox-sign",
+    "duolingo",
+    "dwolla",
+    "easypost",
+    "filestack",
+    "float",
+    "gemini-exchange",
+    "gorgias",
+    "greenhouse",
+    "harness",
+    "instructure-canvas",
+    "jfrog",
+    "kajabi",
+    "kinsta",
+    "kraken",
+    "logrocket",
+    "olark",
+    "onfido",
+    "paperspace",
+    "percy",
+    "ping-identity",
+    "pubnub",
+    "radar",
+    "sift",
+    "sinch",
+    "squarespace",
+    "sucuri",
+    "taxjar",
+    "webflow"
+  ],
+  "n": 882,
+  "hits": 6,
+  "p_null": 0.00772671273233703,
+  "p_value": 0.6759841707008989,
+  "overdispersed": false,
+  "shifts": 254,
+  "lift": 0.8804159445407278,
+  "excess_hits": -0.8149606299212602,
+  "pass": false
+}
