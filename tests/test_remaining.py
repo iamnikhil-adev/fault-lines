@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from analysis.bins import EDGES, N_BINS, bin_of
-from analysis.remaining import remaining_quantiles
+from analysis.remaining import lognormal_remaining, remaining_quantiles
 
 
 def exponential(mean_minutes: float) -> np.ndarray:
@@ -40,3 +40,20 @@ def test_mass_beyond_the_last_edge_runs_to_the_cap() -> None:
 def test_it_stays_silent_when_the_curve_has_nothing_to_say() -> None:
     assert remaining_quantiles(exponential(60.0), EDGES[-1] + 1) is None  # past the cap
     assert remaining_quantiles(np.zeros(N_BINS), 60.0) is None  # no chance of lasting this long
+
+
+def test_the_lognormal_remaining_time_starts_at_the_plain_quantiles_and_grows_with_age() -> None:
+    from statistics import NormalDist
+
+    margin, sigma = np.log(60.0), 1.0
+    fresh = lognormal_remaining(margin, sigma, 1e-6)
+    assert fresh is not None
+    assert fresh[1] == pytest.approx(60.0, rel=1e-3)  # the median of the whole duration
+    assert fresh[2] == pytest.approx(60.0 * np.exp(NormalDist().inv_cdf(0.9)), rel=1e-3)
+    older = lognormal_remaining(margin, sigma, 240.0)
+    assert older is not None and older[1] > fresh[1]  # a heavy tail: the longer, the longer
+    assert 0 < older[0] < older[1] < older[2] <= EDGES[-1]
+
+
+def test_the_lognormal_stays_silent_when_the_model_gives_no_chance() -> None:
+    assert lognormal_remaining(np.log(1.0), 0.1, 1e6) is None

@@ -7,6 +7,8 @@ pure numpy, so it runs without torch.
 """
 
 from collections.abc import Sequence
+from math import exp, log
+from statistics import NormalDist
 
 import numpy as np
 from numpy.typing import NDArray
@@ -39,4 +41,24 @@ def remaining_quantiles(
         # s_edges falls with time, so reverse both arrays for np.interp (needs rising x)
         at = float(np.exp(np.interp(target, s_edges[::-1], log_t[::-1])))
         out.append(max(at - elapsed, 0.0))
+    return out
+
+
+def lognormal_remaining(
+    margin: float,
+    sigma: float,
+    elapsed: float,
+    quantiles: Sequence[float] = (0.1, 0.5, 0.9),
+) -> list[float] | None:
+    """The same question for the XGBoost AFT model, whose duration is log-normal: ln T is
+    Normal(margin, sigma). Given T > elapsed, the remaining time at quantile q solves
+    S(elapsed + x) = (1 - q) S(elapsed). None if the model gives no chance of lasting this long."""
+    normal = NormalDist()
+    here = 1.0 - normal.cdf((log(max(elapsed, 1e-9)) - margin) / sigma)
+    if here <= 1e-12:
+        return None
+    out = []
+    for q in quantiles:
+        total = exp(margin + sigma * normal.inv_cdf(1.0 - (1.0 - q) * here))
+        out.append(min(max(total - elapsed, 0.0), EDGES[-1] - elapsed))
     return out
