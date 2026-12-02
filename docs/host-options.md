@@ -102,3 +102,8 @@ no margin. Two functions could be run at independent intervals to get two polls 
 start times are not under our control and could coincide. One run could cover all 286 hosts in
 about a minute (the five-host test shows the real timing below), and the 900-second ceiling is not
 the constraint; the schedule is.
+
+## Appwrite collector: first manual run (2026-12-02)
+
+Function `heartbeat` (renamed "collector"), python-3.12, interval 60 minutes, timeout 600 s. First full run, execution 6b1039f5cade80526f15: completed, 188 s, 282 of 286 hosts ok, 17 open incidents, 286 state rows written, `site/now` row written, heartbeat row appended. 1,120 incident detail fetches were deferred by the per-run budget (1,200) and catch up on later runs. The website, on https://fault-lines-eight.vercel.app, read the public row directly from Appwrite (CORS ok, 17 rows shown, "Updated once an hour. Last full check 8 minutes ago.").
+Not yet shown: that scheduled (not manual) runs fire, and whether they count as activity for the 7-day inactivity pause. Both are checked below as runs arrive.
