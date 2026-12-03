@@ -21,11 +21,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#14161B",
+  themeColor: "#fff8ec",
 };
 
-// Sets the theme before first paint: the saved choice, else the system's, else dark.
-const THEME_SCRIPT = `try{var t=localStorage.getItem("faultlines-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`;
+// Sets the theme before first paint: the saved choice, else the system's, else light.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("faultlines-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="light"}`;
 
 const REPO = "https://github.com/iamnikhil-adev/fault-lines";
 

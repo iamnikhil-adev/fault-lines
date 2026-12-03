@@ -25,6 +25,7 @@ function Strata() {
   return (
     <svg
       className="strata"
+      data-par="0.18"
       viewBox="0 0 1440 640"
       preserveAspectRatio="xMidYMid slice"
       aria-hidden="true"
@@ -64,6 +65,8 @@ export default function Home() {
     <main id="main">
       <section className="hero" aria-labelledby="top">
         <Strata />
+        <div className="sky-far" data-par="0.32" aria-hidden="true" />
+        <div className="sky-near" data-par="0.1" aria-hidden="true" />
         <div className="wrap hero-in">
           <h1 id="top" className="rise">
             Which internet services fail together?

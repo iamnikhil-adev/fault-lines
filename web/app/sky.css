@@ -54,12 +54,12 @@
 }
 :root[data-theme="light"] .sun {
   opacity: var(--sun-o, 1);
-  animation: rise 800ms var(--ease-out) both;
+  animation: sun-rise 800ms var(--ease-out) both;
 }
 .sun.setting {
   animation: set 650ms cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
 }
-@keyframes rise {
+@keyframes sun-rise {
   from {
     transform: translate3d(0, calc(var(--sun-y, 0px) + 60vh), 0);
     opacity: 0;
@@ -71,12 +71,89 @@
   }
 }
 
-/* Hero strata drift a little slower than the page, in both themes. */
-.strata {
-  top: -8%;
-  height: 116%;
-  transform: translate3d(0, min(calc(var(--sy, 0) * 0.14px), 6%), 0);
+/* Parallax layers (transforms set by sky.tsx). The strata keep their own colours per theme; the
+   sky layers differ: soft clouds by day, stars by night. */
+.strata,
+.sky-far,
+.sky-near {
+  top: -10%;
+  height: 120%;
   will-change: transform;
+}
+.sky-far,
+.sky-near {
+  position: absolute;
+  inset-inline: 0;
+  z-index: -1;
+  pointer-events: none;
+  transition: opacity 600ms var(--ease-out);
+}
+.sky-far {
+  background-image: radial-gradient(2px 2px at 8% 22%, #fff 99%, transparent),
+    radial-gradient(1.5px 1.5px at 22% 64%, #fff 99%, transparent),
+    radial-gradient(2.5px 2.5px at 37% 12%, #ffd23f 99%, transparent),
+    radial-gradient(1.5px 1.5px at 51% 48%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 66% 80%, #fff 99%, transparent),
+    radial-gradient(2.5px 2.5px at 79% 30%, #ff8fd0 99%, transparent),
+    radial-gradient(1.5px 1.5px at 91% 70%, #fff 99%, transparent),
+    radial-gradient(2px 2px at 14% 88%, #7cc4ff 99%, transparent);
+  opacity: 0;
+}
+:root[data-theme="dark"] .sky-far {
+  opacity: 0.9;
+}
+.sky-near {
+  background-image: radial-gradient(14rem 5rem at 12% 30%, #fff 0 60%, transparent 62%),
+    radial-gradient(18rem 6rem at 62% 18%, #fff 0 60%, transparent 62%),
+    radial-gradient(12rem 4rem at 88% 66%, #fff 0 60%, transparent 62%);
+  opacity: 0.7;
+}
+:root[data-theme="dark"] .sky-near {
+  opacity: 0;
+}
+
+/* "Pour": content settles into place as it scrolls in, and a level fills along the left edge.
+   Scroll-driven, transform and opacity only, so it runs off the main thread where supported;
+   elsewhere the page is simply static. */
+.pour-level {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(main .row, main .tile, main .dir-link, main section > .wrap > h2, main .defs > *, main .prose > *) {
+      animation: pour linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .pour-level {
+      display: block;
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 5px;
+      z-index: 4;
+      pointer-events: none;
+      transform-origin: top;
+      background: linear-gradient(var(--sun), var(--seam), var(--id-1), var(--id-4), var(--id-2));
+      animation: fill linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+@keyframes pour {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -26px, 0) scaleY(1.1);
+    transform-origin: top center;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fill {
+  from {
+    transform: scaleY(0);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,8 +166,9 @@
   .cord.pulled svg {
     animation: none;
   }
-  .strata {
-    transform: none;
+  .strata,
+  .sky-far,
+  .sky-near {
     will-change: auto;
   }
 }

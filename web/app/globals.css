@@ -1,60 +1,60 @@
-/* Design direction: docs/design-direction.md. Night and day palettes, reserved status hues. */
+/* Design direction: docs/design-direction.md. */
+/* Fault Lines palette: a bright, warm day (default) and a deep-violet night. Severity is always
+   shape plus word; the hues here only add warmth. Text pairs pass 4.5:1 (checked by script). */
 :root {
-  color-scheme: dark;
-  /* Night: a blue-black ground, warm paper-white ink, four identity hues of one lightness. */
-  --ground: #14161b;
-  --raised: #1d2027;
-  --higher: #272b35;
-  --rule: #3a404d;
-  --ink: #f4f1ea;
-  --ink-2: #c5c2b9;
-  --ink-3: #9a9ca6;
-  --minor: #ffc145;
-  --major: #ff8552;
-  --critical: #ff5a5f;
-  --id-1: #f58ab5;
-  --id-2: #3fd9a4;
-  --id-3: #b5e061;
-  --id-4: #7fb7f0;
-  --s1: #181b21;
-  --s2: #1b1f26;
-  --s3: #1f232b;
-  --s4: #232830;
-  --s5: #282d36;
-  --seam: #ff8552;
-  --sun: #ffc145;
-  --sun-glow: rgb(255 193 69 / 0.35);
+  color-scheme: light;
+  --ground: #fff8ec;
+  --raised: #ffffff;
+  --higher: #ffe9c7;
+  --rule: #efc9a4;
+  --ink: #241a33;
+  --ink-2: #4a3d5e;
+  --ink-3: #65577a;
+  --minor: #946000;
+  --major: #c2410c;
+  --critical: #c8102e;
+  --id-1: #c2185b;
+  --id-2: #00796b;
+  --id-3: #5f7d00;
+  --id-4: #1d4ed8;
+  --s1: #ffe0cc;
+  --s2: #ffd1e3;
+  --s3: #cdf0e6;
+  --s4: #d3e0ff;
+  --s5: #ffeaa6;
+  --seam: #ff6b4a;
+  --sun: #ffb020;
+  --sun-glow: rgb(255 176 32 / 0.45);
   --font-ui: var(--font-display), "Segoe UI", system-ui, sans-serif;
   --font-read: var(--font-serif), Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
-  /* Day: warm paper, ink-black text, the same hues darkened until they pass 4.5:1. */
-  --ground: #faf6ee;
-  --raised: #ffffff;
-  --higher: #f0eadb;
-  --rule: #d3c9b3;
-  --ink: #1d1b17;
-  --ink-2: #4a463d;
-  --ink-3: #625c4f;
-  --minor: #9a6a00;
-  --major: #c2410c;
-  --critical: #c62828;
-  --id-1: #b8336f;
-  --id-2: #0b7f5e;
-  --id-3: #4f7a0c;
-  --id-4: #1f5fae;
-  --s1: #f5efe2;
-  --s2: #f1eada;
-  --s3: #ece4d1;
-  --s4: #e7dec9;
-  --s5: #e1d7bf;
-  --seam: #e8a33d;
-  --sun: #f5a524;
-  --sun-glow: rgb(245 165 36 / 0.4);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #17112b;
+  --raised: #221a40;
+  --higher: #2d2552;
+  --rule: #463d78;
+  --ink: #fff6e8;
+  --ink-2: #d9d0f0;
+  --ink-3: #aaa1ca;
+  --minor: #ffd23f;
+  --major: #ff8a4c;
+  --critical: #ff6b81;
+  --id-1: #ff8fd0;
+  --id-2: #3ee6c4;
+  --id-3: #c6f05a;
+  --id-4: #7cc4ff;
+  --s1: #1f1640;
+  --s2: #281c4c;
+  --s3: #33226a;
+  --s4: #1e3266;
+  --s5: #432266;
+  --seam: #ff8a4c;
+  --sun: #ffd23f;
+  --sun-glow: rgb(255 210 63 / 0.35);
 }
 
 *,
