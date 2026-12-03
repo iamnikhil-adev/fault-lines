@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import dynamic from "next/dynamic";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import "./lab.css";
 import type { Tier } from "./scene";
 
@@ -24,6 +24,32 @@ const NUMBERS = [
   { to: 38, label: "pairs that passed the corrected test (placeholder)" },
   { to: 7, label: "days of prospective data (placeholder)" },
 ];
+
+/** Mounts its children (the 3D canvas) only once the section is near the screen, so the first paint is text. */
+function NearScreen({ children }: { children: ReactNode }) {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setNear(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={box} className="lab-canvas">
+      {near ? children : null}
+    </div>
+  );
+}
 
 /** One scroll driver for the whole page: Lenis feeds ScrollTrigger, gsap's ticker drives Lenis. */
 function useScrollDriver(reduced: boolean) {
@@ -217,9 +243,9 @@ export function Lab() {
 
       <section ref={coreRoot} className={reduced ? "lab-static" : "lab-tall"} aria-labelledby="a">
         <div className="lab-stage">
-          <div className="lab-canvas">
+          <NearScreen>
             <Core turb={turb} temp={temp} tier={tier} />
-          </div>
+          </NearScreen>
           <div className="wrap lab-over">
             <h2 id="a">A. Pinned core</h2>
             <p>
@@ -252,9 +278,9 @@ export function Lab() {
         aria-labelledby="b"
       >
         <div className="lab-stage">
-          <div className="lab-canvas">
+          <NearScreen>
             <Cascade minute={minute} tier={tier} onTier={setAuto} />
-          </div>
+          </NearScreen>
           <div className="wrap lab-over">
             <h2 id="b">B. Cascade replay</h2>
             <p>
