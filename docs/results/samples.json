@@ -1,0 +1,11 @@
+{
+  "seed": 20261202,
+  "frame_updates": 434232,
+  "frame_keyword_hits": 11516,
+  "excluded_already_labelled": 30,
+  "sizes": {
+    "test": 200,
+    "dev": 100,
+    "stratum": 100
+  }
+}

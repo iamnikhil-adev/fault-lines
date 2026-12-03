@@ -40,7 +40,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 
 ## Phase 3. Labels and extraction
 - [x] 3.1 Labelling guide — start ~12-02 00:15, finish 12-02 00:19
-- [ ] 3.2 Samples
+- [x] 3.2 Samples — drawn 12-03 on the full load (seed 20261202; 434,232 updates in the frame, 11,516 keyword hits, 30 already labelled in G2 left out): dev 100, stratum 100, test 200; the test ids are committed only as hashes (data/test_ids.sha256), the sets are disjoint; summary in docs/results/samples.json. Labelling itself is H7
 - [ ] 3.3 Human labelling round 1 (H7)
 - [x] 3.4 Job queue — start ~12-02 00:17, finish 12-02 00:19 (tested on a scratch database)
 - [ ] 3.5 Prompt + G4 — G4 scoring code and tests done 12-02 (analysis/g4.py, `make g4`: recall on dev positives against the 80% line, precision, population-reweighted figures); prompt v1 exists; the G4 number needs the labelled dev set (H7)
