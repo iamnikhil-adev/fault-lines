@@ -107,8 +107,9 @@ export default function Results() {
           minutes and 0.625 at 30). 5,955 pairs tested; 42 pass a 5% false discovery rate. On
           shifted real series nothing passes (0 of 5,955; 2.5% below p = 0.05, as expected). In
           2024 to 2026, 27 of the 42 edges are also individually significant, and stated pairs rank
-          above unstated ones with AUC 0.643. Hand check: 11 of 20 chosen edges were checked against
-          public documentation, 8 not yet checked
+          above unstated ones with AUC 0.643. Hand check of the top 20 edges against public
+          documentation: 4 are documented technical dependencies, 2 documented but not
+          service-critical uses, 6 are products of one owner, and 8 have no documentation found
           ({" "}
           <a href={FILE("docs/edge-checks.md")}>edge-checks.md</a>). Several of the strongest edges
           join products of one company (Bitbucket, Jira, Confluence), which is shared ownership, not

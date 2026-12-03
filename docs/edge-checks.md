@@ -18,13 +18,20 @@ read, so "not documented" means "not found in that look", not "no dependency".
 | bitbucket to jira-service-management | same owner and platform (Jira family), as above | same |
 | bitbucket to jira-product-discovery | same owner and platform, as above | same |
 | bitbucket to trello | same owner, but Trello runs on the non-Micros platform, so a shared platform does not explain it | same |
-| linode to infura | not documented in a quick search | none found |
-| twilio to bandwidth | not checked (competitors; no documented link known) | none |
-| twilio to sinch, vonage to sinch | not checked (competitors; a shared carrier or a common cause is possible) | none |
-| mailgun to harvest, github to assemblyai, snowflake to vimeo, workos to frontegg, crates-io to substack | not checked | none |
+| linode to infura | no public documentation found | search "Infura Linode hosting" (3 results read), none relevant |
+| snowflake to vimeo | documented use only: Vimeo uses Snowflake as a marketing and BI platform (its real-time video analytics run elsewhere), so an outage there would not stop the product | https://www.casestudies.com/company/snowflake/case-study/how-vimeo-leverages-billions-of-streaming-events-to-generate-customer-insights-with-snowflake |
+| twilio to bandwidth, twilio to sinch, vonage to sinch | no independent source: competitors; only vendor marketing mentions shared aggregators, so a common upstream carrier cause is possible but undocumented | https://www.bandwidth.com/twilio-plateau/ (vendor claim, not evidence) |
+| mailgun to harvest | no public documentation that Harvest sends through Mailgun; only third-party automation connectors | none found |
+| github to assemblyai | no first-party integration found; AssemblyAI has a guide for transcribing files hosted on GitHub | https://www.assemblyai.com/docs/pre-recorded-audio/guides/transcribing-github-files |
+| workos to frontegg | no integration; they are competing SSO products | https://workos.com/compare/frontegg |
+| crates-io to substack | no link found | none |
 
-Result: 11 of 20 chosen edges checked with a source (6 shared-owner or platform, 5 documented
-technical dependency or integration), 1 searched and not found, 8 not checked. The 20-edge check of
-step 4.3 is therefore not complete. Edges between members of one company's product family (the
-Atlassian rows) are a known weakness of a correlation map: shared owners explain them, not provider
-dependence.
+Result (20 edges listed above, counting the five Bitbucket rows separately): 4 documented technical
+dependencies (Cloudways, Spacelift, Codefresh, Gorgias), 2 documented uses that are not
+service-critical (LaunchDarkly, Vimeo), 6 shared-owner pairs (Twilio to Segment, five from
+Bitbucket), 8 with no public documentation found. Only the first look was made (a few search results
+each), so "not found" does not mean "no dependency". The 20 edges were chosen from the top of the
+list by q-value without regard to whether they would pass; about half the checked edges have an
+explanation in public documentation, and the rest are unexplained correlations. Edges between
+members of one company's product family (the Atlassian rows) are a known weakness of a correlation
+map: shared owners explain them, not provider dependence.
