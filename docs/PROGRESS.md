@@ -49,7 +49,7 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 3.8 Relabel round 2 (H7)
 
 ## Phase 4. Analysis
-- [ ] 4.1 Event clustering + shock bins — code and tests done earlier (events.py); the real run waits for the full load
+- [x] 4.1 Event clustering + shock bins — real run 12-03 (`make events`, docs/results/events.json): 106,130 incidents on the final list (25 upstream, 244 downstream) cluster into 104,615 events (0.986 per incident); 15,075 shock hours (at least 5 upstreams in incident), by year 2018: 3, 2020: 12, 2021: 264, 2022: 1,544, 2023: 2,888, 2024: 2,044 and so on; 5 hand-made-sequence tests pass
 - [ ] 4.2 Window choice — code and tests done 12-02 (analysis/deps/pairs.py: AUC of provider-stated pairs, narrower window wins ties); needs the extraction's stated pairs and the full data
 - [ ] 4.3 Dependency map — code and tests done 12-02 (per-pair week-shift test, n_u and n_d at least 5, one Benjamini-Hochberg run, calibration by shifting real series); the real run is held until the full load so no result is seen early
 - [ ] 4.4 Duration features + leakage tests — part done 12-02 03:52: history_as_of, first-update-only feature input and leakage tests (random as_of, planted future resolution) pass; embeddings and the feature table need the extraction data

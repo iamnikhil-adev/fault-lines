@@ -1,0 +1,60 @@
+{
+  "incidents": 106130,
+  "events": 104615,
+  "events_per_incident": 0.986,
+  "upstreams": 25,
+  "downstreams": 244,
+  "shock_bins": 15075,
+  "shock_bins_by_year": {
+    "2018": 3,
+    "2020": 12,
+    "2021": 264,
+    "2022": 1544,
+    "2023": 2888,
+    "2024": 2044,
+    "2025": 2139,
+    "2026": 6181
+  },
+  "busiest_bins": [
+    {
+      "hour_since_epoch": 489154,
+      "upstreams_in_incident": 18
+    },
+    {
+      "hour_since_epoch": 489164,
+      "upstreams_in_incident": 18
+    },
+    {
+      "hour_since_epoch": 489162,
+      "upstreams_in_incident": 17
+    },
+    {
+      "hour_since_epoch": 489163,
+      "upstreams_in_incident": 17
+    },
+    {
+      "hour_since_epoch": 486044,
+      "upstreams_in_incident": 16
+    },
+    {
+      "hour_since_epoch": 489153,
+      "upstreams_in_incident": 16
+    },
+    {
+      "hour_since_epoch": 489161,
+      "upstreams_in_incident": 16
+    },
+    {
+      "hour_since_epoch": 489165,
+      "upstreams_in_incident": 16
+    },
+    {
+      "hour_since_epoch": 486043,
+      "upstreams_in_incident": 15
+    },
+    {
+      "hour_since_epoch": 489155,
+      "upstreams_in_incident": 15
+    }
+  ]
+}
