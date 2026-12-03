@@ -1,0 +1,149 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Results · Fault Lines",
+  description:
+    "Every headline number with its baseline, the losses, the gates that failed and the limits.",
+};
+
+const REPO = "https://github.com/iamnikhil-adev/fault-lines";
+const FILE = (path: string) => `${REPO}/blob/main/${path}`;
+const PREREG = "b4df4fb705ca943a07c3f4c7302c8b37af2ef070";
+
+function Table(props: { caption: string; head: string[]; rows: string[][] }) {
+  return (
+    <div className="table-wrap" tabIndex={0} role="region" aria-label={props.caption}>
+      <table>
+        <caption>{props.caption}</caption>
+        <thead>
+          <tr>
+            {props.head.map((h) => (
+              <th key={h} scope="col">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {props.rows.map((r) => (
+            <tr key={r[0]}>
+              {r.map((c, i) =>
+                i === 0 ? (
+                  <th key={c} scope="row">
+                    {c}
+                  </th>
+                ) : (
+                  <td key={c + i}>{c}</td>
+                ),
+              )}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+export default function Results() {
+  return (
+    <main id="main" className="wrap read">
+      <h1>Results</h1>
+      <div className="prose">
+        <p>
+          Thresholds were committed before any analysis (commit{" "}
+          <a href={`${REPO}/commit/${PREREG}`}>{PREREG.slice(0, 10)}</a>, the{" "}
+          <a href={FILE("docs/preregistration.md")}>pre-registration</a>). Two pre-registered gates
+          failed; both are reported first.
+        </p>
+
+        <h2>Gates that failed</h2>
+        <Table
+          caption="Failed gates"
+          head={["Gate", "Result", "Line", "What changed"]}
+          rows={[
+            [
+              "G3 signal: do upstream outages precede downstream outages?",
+              "p = 0.42, lift 1.06 (22 hits, 20.7 expected)",
+              "p < 0.05",
+              "The project is incident analytics, duration estimates and a cited assistant. The dependency map below is exploratory.",
+            ],
+            [
+              "G4 extraction: does the local model name the upstream?",
+              "Sealed test: 77.1% recall (84 of 109), 95.5% precision",
+              "80% recall",
+              "Shipped on a fallback: the gazetteer fills the model's gaps. The fallback was not scored on the sealed test.",
+            ],
+          ]}
+        />
+        <p>
+          Prompt history: v1 23.1% on dev; v2 73.1% on dev (tuned on dev, so reported as tuned);
+          then v5, chosen on a second hand-labelled set (92.0% recall) with dev as a single check
+          (90.4%) and the sealed test scored once (77.1%). The sealed test number is the one that
+          counts; it is lower than the two sets used while choosing the prompt. One shell slip ran an interim prompt on
+          dev; it is logged in the{" "}
+          <a href={FILE("docs/decisions.md")}>decisions</a>. Scripts: <code>analysis/g4.py</code>,
+          outputs in <a href={FILE("docs/results/g4-test-v5.json")}>docs/results</a>.
+        </p>
+
+        <h2>Duration of an open incident</h2>
+        <Table
+          caption="Test set, incidents from 2025 onward (n = 26,855)"
+          head={["Model", "C-index", "Median abs log error", "80% interval coverage"]}
+          rows={[
+            ["Provider median (baseline)", "0.610", "0.897", "0.76 to 0.78"],
+            ["XGBoost AFT", "0.635", "0.904", "0.57 to 0.70 (under-covers)"],
+            ["Hazard net", "0.650", "0.845", "0.74 to 0.77"],
+          ]}
+        />
+        <p>
+          The hazard net ranks incidents best, but the gain over the provider median is small, and
+          the AFT loses to the baseline on error and on interval coverage. Source:{" "}
+          <a href={FILE("docs/results-draft.md")}>results-draft.md</a>, <code>make models</code>.
+        </p>
+
+        <h2>Dependency map (exploratory)</h2>
+        <p>
+          Window 60 minutes, chosen by the AUC of provider-stated pairs (0.644, against 0.631 at 15
+          minutes and 0.625 at 30). 5,955 pairs tested; 42 pass a 5% false discovery rate. On
+          shifted real series nothing passes (0 of 5,955; 2.5% below p = 0.05, as expected). In
+          2024 to 2026, 27 of the 42 edges are also individually significant, and stated pairs rank
+          above unstated ones with AUC 0.643. Hand check: 11 of 20 chosen edges were checked against
+          public documentation, 8 not yet checked
+          ({" "}
+          <a href={FILE("docs/edge-checks.md")}>edge-checks.md</a>). Several of the strongest edges
+          join products of one company (Bitbucket, Jira, Confluence), which is shared ownership, not
+          provider dependence. The pooled test (G3) did not support a general upstream link, so
+          treat single edges as leads. Stated pairs come from the local model with the fallback on a
+          10,000-update sample.
+        </p>
+
+        <h2>Upstream-naming classifier</h2>
+        <Table
+          caption="Hand labels, distilled classifier (bge-small), not the sealed test"
+          head={["Set", "Named recall", "Named precision"]}
+          rows={[
+            ["dev (100)", "92.3%", "78.7%"],
+            ["tune (100)", "96.6%", "86.7%"],
+            ["stratum (100, non-keyword)", "2 of 3", "25.0%"],
+          ]}
+        />
+        <p>
+          Prefilter recall on dev plus stratum is 75.3%: the classifier mostly misses updates that
+          point at an outside party without naming it. It has no sealed-test score. Model card:{" "}
+          <a href={FILE("docs/models.md")}>models.md</a>.
+        </p>
+
+        <h2>Not done yet</h2>
+        <ul>
+          <li>Prospective duration test on incidents collected since launch (too little time).</li>
+          <li>Retrieval and answer-faithfulness numbers: the 100-question set awaits the author&apos;s check.</li>
+          <li>Scoring the classifier and the fallback on the sealed test.</li>
+        </ul>
+        <p>
+          Every deviation from the plan is in the{" "}
+          <a href={FILE("docs/deviations.md")}>deviations file</a>.
+        </p>
+      </div>
+    </main>
+  );
+}

@@ -5,16 +5,29 @@ about 250 status pages, measures which services' outages tend to follow another 
 estimates how long an open incident will last, and answers questions about past incidents with
 cited sources.
 
-**Status: work in progress.** The collector, the database, the local assistant and the site are
-built, and the first results exist. The pre-registered signal test (G3, `make g3-full`) found no
-pooled link between upstream and downstream outages on the full load (p = 0.42, lift 1.06), so the
-project continues as incident analytics, duration estimates and a cited assistant, not as a
-dependency map; see [docs/week1-gate.md](docs/week1-gate.md). Duration models are reported in
-[docs/results-draft.md](docs/results-draft.md), including where they lose to the baseline. The
-hand-labelled sets and the sealed test have not been scored yet. The plan is in [docs/PLAN.md](docs/PLAN.md), the
-decisions and open problems in [docs/decisions.md](docs/decisions.md), and per-step progress with
-times in [docs/PROGRESS.md](docs/PROGRESS.md). The pre-registered thresholds were committed before
-any analysis: [docs/preregistration.md](docs/preregistration.md).
+**Status: work in progress, with two pre-registered gates failed.**
+
+- **G3 (is there an upstream-to-downstream signal?):** failed on the full load (p = 0.42, lift
+  1.06). The project is therefore incident analytics, duration estimates and a cited assistant.
+  The dependency map (42 edges at a 5% false discovery rate, window 60 minutes) is exploratory,
+  and several of its strongest edges join products of one company.
+- **G4 (does the local model name the upstream?):** failed on the sealed test set, 77.1% recall
+  against the 80% line (95.5% precision). The extraction used downstream is the model plus a
+  gazetteer fallback that was not scored on the sealed test. A distilled classifier (bge-small)
+  reaches 92.3% named recall on the dev set and has no sealed-test score.
+- **Duration models:** the hazard net ranks best (C-index 0.650 against 0.610 for the provider
+  median) but the gain is small, and the XGBoost AFT loses to the baseline on error and interval
+  coverage.
+
+All numbers, baselines and losses: [docs/results-draft.md](docs/results-draft.md) and the site's
+Results page (`web/app/results`). Not done: the prospective duration test, retrieval and
+faithfulness numbers (the 100-question set awaits the author's check), `make reproduce`, and the
+demo video. Scoring the classifier and fallback on the sealed test was ruled out after G4 failed.
+The plan is in [docs/PLAN.md](docs/PLAN.md), decisions and open problems in
+[docs/decisions.md](docs/decisions.md), deviations in [docs/deviations.md](docs/deviations.md),
+per-step progress in [docs/PROGRESS.md](docs/PROGRESS.md), model cards in
+[docs/models.md](docs/models.md). The pre-registered thresholds were committed before any
+analysis: [docs/preregistration.md](docs/preregistration.md).
 
 ## What runs where
 

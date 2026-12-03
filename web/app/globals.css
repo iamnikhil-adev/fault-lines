@@ -540,6 +540,32 @@ a {
 }
 
 
+/* Results tables */
+.table-wrap {
+  margin-top: 1rem;
+  overflow-x: auto;
+  font: 400 0.95rem/1.4 var(--font-ui);
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.table-wrap caption {
+  padding-bottom: 0.4rem;
+  text-align: left;
+  font-weight: 600;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 0.45rem 0.6rem;
+  border-top: 1px solid currentColor;
+  text-align: left;
+  vertical-align: top;
+}
+.table-wrap thead th {
+  border-top: 0;
+}
+
 /* Services directory and service pages */
 .sr {
   position: absolute;

@@ -65,6 +65,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/methods" prefetch={false}>
                 Methods
               </Link>
+              <Link href="/results" prefetch={false}>
+                Results
+              </Link>
             </nav>
             <SkyControls />
           </div>
