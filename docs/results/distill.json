@@ -1,0 +1,9 @@
+{
+  "seed": 20261203,
+  "frame_updates": 437967,
+  "selected": 10000,
+  "selected_keyword_hits": 9000,
+  "per_minute": 145,
+  "gpu_hours": 1.15,
+  "gpu_hours_cap": 60
+}
