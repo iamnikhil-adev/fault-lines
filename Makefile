@@ -101,6 +101,7 @@ services:
 
 # G4 (step 3.5): the local LLM against the hand-labelled dev set; needs round-1 dev labels.
 g4:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.g4 extract
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.g4
 
 # Distillation set (step 3.6): `make distill` picks and enqueues it (needs step 3.2 drawn first),

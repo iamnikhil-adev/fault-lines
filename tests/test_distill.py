@@ -52,12 +52,13 @@ def test_budget_formula_and_cap() -> None:
         gpu_hours(10_000_000, 145)
 
 
-def test_only_tracked_providers_are_offered_to_the_model(tmp_path: Path) -> None:
+def test_tracked_providers_and_the_three_clouds_are_offered_to_the_model(tmp_path: Path) -> None:
     path = tmp_path / "services.csv"
     path.write_text(
         "\n".join(["slug,name", "github,GitHub", "cloudflare,Cloudflare"]), encoding="utf-8"
     )
     offered = tracked_providers(str(path))
-    assert set(offered) == {"github", "cloudflare"} and "fastly" not in offered
+    clouds = {"amazon-web-services", "microsoft-azure", "google-cloud"}
+    assert set(offered) == {"github", "cloudflare"} | clouds and "fastly" not in offered
     with pytest.raises(SystemExit):
         tracked_providers(str(path) + ".missing")

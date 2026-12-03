@@ -1,0 +1,18 @@
+{
+  "note": "G4 first run, prompt v1, frozen as written. Not tuned on dev. Provider list = tracked services only; the three clouds were not offered.",
+  "items": 100,
+  "unclear_left_out": 4,
+  "positives": 52,
+  "recovered": 12,
+  "recall": 0.23076923076923078,
+  "model_named": 22,
+  "model_named_correctly": 12,
+  "precision": 0.5454545454545454,
+  "wrong_provider": 8,
+  "missed_as": {"unknown": 20, "none": 12},
+  "pass": false,
+  "reweighted_recall": 0.11466962563682795,
+  "reweighted_precision": 0.5454545454545454,
+  "model_revision": "500a1f067a9f",
+  "prompt_version": "v1"
+}

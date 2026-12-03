@@ -5,11 +5,13 @@ Recovered means the model answered that same provider. Precision and the populat
 figures are reported beside it (dev = 60 keyword hits + 40 others, drawn from a frame whose real
 mix is in docs/results/samples.json). Called by `make g4` and tests/test_g4.py.
 
-Usage: python -m analysis.g4   (DATABASE_URL; after the dev set is labelled, round 1)
+Usage: python -m analysis.g4 extract   (run the model on the dev items first, needs ollama)
+       python -m analysis.g4           (DATABASE_URL; after the dev set is labelled, round 1)
 """
 
 import json
 import os
+import sys
 from collections import Counter
 from collections.abc import Sequence
 from typing import Any
@@ -70,8 +72,24 @@ def score(items: Sequence[Item], population_hit_share: float | None = None) -> d
     return out
 
 
+def extract_dev(url: str) -> None:
+    """Run the frozen prompt over the 100 dev items (resumable: finished ones are skipped)."""
+    from analysis.distill import tracked_providers
+    from analysis.extract import extract_one, ollama_chat
+
+    dev = json.loads((ROOT / "data" / "labelling" / "dev.json").read_text())["items"]
+    providers = list(tracked_providers())
+    with psycopg.connect(url, autocommit=True) as connection:
+        for n, uid in enumerate(dev, 1):
+            extract_one(connection, uid, providers, ollama_chat)
+            if n % 20 == 0:
+                print(n, "of", len(dev), flush=True)
+
+
 def main() -> None:
     url = os.environ.get("DATABASE_URL") or DEFAULT_URL
+    if len(sys.argv) > 1 and sys.argv[1] == "extract":
+        return extract_dev(url)
     with psycopg.connect(url) as connection:
         rows = connection.execute(
             "select l.fields_jsonb->>'upstream_named', coalesce(e.upstream_named, 'missing'),"

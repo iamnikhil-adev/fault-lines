@@ -19,3 +19,7 @@
 ## Google Cloud history is parsed from HTML, severity is derived (2026-12-03)
 
 `status.cloud.google.com/incidents.json` returns only 8 recent incidents, so older Google Cloud incidents are read from the public incident pages linked from each product's history page (`collector/gcp_html.py`). Those pages have no severity field, so severity is taken from the worst status icon in the incident's updates (information = low, disruption = medium, outage = high) and `status_impact` is that same status. Real severity can differ for some incidents; the 739 loaded incidents split 73 critical, 180 major, 486 minor. Times on the pages are US/Pacific and are converted to UTC. Merged pages (19) are skipped because the target incident carries the data. Where the JSON feed also has an incident, the feed wins.
+
+## G4: prompt tuned on the dev set (12-03)
+
+Pre-registration freezes the prompt after G4 first runs. G4 v1 failed (recall 23.1%, 12 of 52). The provider list offered to the model lacked the three clouds, which 26 of the 52 positives name, so the failure was an input-list defect, not a model-quality result. The list was changed (prompt v2) after looking at dev misses; this is tuning on dev, and v2's G4 figure is labelled that way. v1's figure stays the pre-registered G4 result and is not replaced. v2 must not be scored on the sealed test set as a frozen prompt without the builder's decision.

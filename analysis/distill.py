@@ -80,6 +80,9 @@ def excluded_ids() -> set[str]:
 
 
 SERVICES = ROOT / "data" / "services.csv"
+# The three clouds are loaded but still out of services.csv (terms not cleared); updates blame them
+# constantly, so they must be offered or the model can only answer "unknown" (G4 v1: recall 23%).
+CLOUDS = frozenset({"amazon-web-services", "microsoft-azure", "google-cloud"})
 
 
 @functools.cache
@@ -90,7 +93,7 @@ def tracked_providers(path: str = str(SERVICES)) -> tuple[str, ...]:
         raise SystemExit("data/services.csv is missing: run `make services` (step 2.1) first")
     with open(path, encoding="utf-8") as f:
         slugs = {row["slug"] for row in csv.DictReader(f)}
-    return tuple(slug for slug in ALIASES if slug in slugs)
+    return tuple(slug for slug in ALIASES if slug in slugs or slug in CLOUDS)
 
 
 def handler(connection: psycopg.Connection[Any], uid: Any) -> None:
