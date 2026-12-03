@@ -16,15 +16,17 @@ import psycopg
 
 from analysis.deps.events import busy_bins, cluster_events
 from analysis.deps.pairs import choose_window, starts_by_service
+from analysis.extract import PROMPT_VERSION
+from analysis.fallback import fill
 from analysis.g3 import read_database, roles_from_csv
 
 OUT = Path("docs/results/window.json")
 PERIOD_START = datetime(2017, 1, 2, tzinfo=UTC)  # a Monday
 PERIOD_END = datetime(2024, 1, 1, tzinfo=UTC)
 STATED = (
-    "select distinct e.upstream_named, i.service_slug from extraction e"
+    "select e.upstream_named, i.service_slug, u.body from extraction e"
     " join incident_update u on u.uid = e.update_uid join incident i on i.uid = u.incident_uid"
-    " where e.upstream_named not in ('none', 'unknown')"
+    " where e.prompt_version = %s"
 )
 
 
@@ -39,7 +41,10 @@ def main() -> None:
     upstream, downstream = roles_from_csv(Path("data/services.csv"))
     with psycopg.connect(os.environ["DATABASE_URL"]) as connection:
         incidents, _ = read_database(connection, upstream + downstream)
-        rows = [(str(u), str(d)) for u, d in connection.execute(STATED).fetchall()]
+        rows = [
+            (fill(named, body, poster), poster)  # the G4 fallback: gazetteer fills the model's gaps
+            for named, poster, body in connection.execute(STATED, (PROMPT_VERSION,)).fetchall()
+        ]
     stated = stated_pairs(rows, set(upstream), set(downstream))
     if not stated:
         raise SystemExit("no stated pairs: run the extraction (steps 3.5 to 3.7) first")

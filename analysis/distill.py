@@ -36,6 +36,7 @@ MIN_STRATUM = 1_000  # others, so the classifier also sees what the prefilter wo
 PER_MINUTE = 145  # batched throughput at 4 parallel requests (docs/week1-gate.md); re-measure
 GPU_HOURS_CAP = 60
 KIND = "distill"
+LABELLED = ("dev", "stratum", "test", "tune", "g2")  # every hand-labelled set stays out
 OUT = ROOT / "docs" / "results" / "distill.json"
 IDS = LABELLING / "distill.json"
 
@@ -72,12 +73,12 @@ def gpu_hours(n: int, per_minute: float = PER_MINUTE) -> float:
 
 
 def excluded_ids() -> set[str]:
-    for split in ("dev", "stratum", "test"):
+    for split in LABELLED:
         if not (LABELLING / f"{split}.json").exists():
             raise SystemExit(f"step 3.2 has not drawn the {split} set yet; no distillation run")
     return {
         uid
-        for split in ("dev", "stratum", "test")
+        for split in LABELLED
         for uid in json.loads((LABELLING / f"{split}.json").read_text())["items"]
     }
 

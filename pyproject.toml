@@ -49,10 +49,16 @@ module = ["torch", "transformers"]
 ignore_missing_imports = true  # only in the `ml` group, which CI does not install
 
 [[tool.mypy.overrides]]
-module = ["analysis.hazard"]
+module = ["analysis.hazard", "analysis.classifier"]
 disallow_untyped_calls = false  # torch's own annotations are partial when the `ml` group is present
 warn_return_any = false
 disallow_subclassing_any = false  # nn.Module is Any where torch is not installed (CI, dev)
+warn_unused_ignores = false
+disallow_untyped_decorators = false
+
+[[tool.mypy.overrides]]
+module = ["neon", "normalise"]
+ignore_missing_imports = true  # appwrite/collector modules, put on sys.path by the test
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
