@@ -10,21 +10,9 @@ import type { Tier } from "./scene";
 
 // 3D is lazy-loaded so the text above it never waits for it (PLAN 13.3).
 const Cascade = dynamic(() => import("./scene").then((m) => m.Cascade), { ssr: false });
-const Core = dynamic(() => import("./scene").then((m) => m.Core), { ssr: false });
 
 const NAMES = ["cloud-a", "dns", "cdn", "auth", "pay", "chat", "ci", "mail"];
 const FAIL_AT = [4, 9, 14, 19, 27, 33, 41, 48];
-const LAYERS = [
-  { speed: -18, tone: "var(--s2)", text: "Layer 3: most distant, moves least" },
-  { speed: -40, tone: "var(--s3)", text: "Layer 2: middle" },
-  { speed: -70, tone: "var(--s5)", text: "Layer 1: nearest, moves most" },
-];
-const NUMBERS = [
-  { to: 1473, label: "incident pairs tested (placeholder)" },
-  { to: 38, label: "pairs that passed the corrected test (placeholder)" },
-  { to: 7, label: "days of prospective data (placeholder)" },
-];
-
 /** Mounts its children (the 3D canvas) only once the section is near the screen, so the first paint is text. */
 function NearScreen({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
@@ -110,16 +98,10 @@ export function Lab() {
   const fps = useFps();
   const tier: Tier = override === "auto" ? auto : override;
 
-  const turb = useRef(0.1);
-  const temp = useRef(0.1);
   const minute = useRef(0);
-  const coreRoot = useRef<HTMLElement>(null);
   const cascadeRoot = useRef<HTMLElement>(null);
-  const countOut = useRef<HTMLSpanElement>(null);
-  const shareOut = useRef<HTMLSpanElement>(null);
   const minuteOut = useRef<HTMLSpanElement>(null);
   const failedOut = useRef<HTMLOListElement>(null);
-  const depthRoot = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -141,31 +123,15 @@ export function Lab() {
     );
   }, []);
 
-  const setCore = useCallback((p: number) => {
-    turb.current = 0.1 + 0.9 * p;
-    temp.current = 0.1 + 0.8 * p;
-    if (countOut.current) countOut.current.textContent = String(Math.round(2 + 38 * p));
-    if (shareOut.current) shareOut.current.textContent = `${Math.round(8 + 52 * p)}%`;
-  }, []);
-
   // Scroll-linked scenes. In reduced motion nothing is scrubbed; sliders set the state instead.
   useEffect(() => {
     if (reduced) {
-      setCore(1);
       setMinute(60);
       return;
     }
     gsap.registerPlugin(ScrollTrigger);
-    setCore(0);
     setMinute(0);
     const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: coreRoot.current,
-        start: "top top",
-        end: "bottom bottom",
-        scrub: true,
-        onUpdate: (s) => setCore(s.progress),
-      });
       ScrollTrigger.create({
         trigger: cascadeRoot.current,
         start: "top top",
@@ -173,42 +139,17 @@ export function Lab() {
         scrub: true,
         onUpdate: (s) => setMinute(s.progress * 60),
       });
-      gsap.utils.toArray<HTMLElement>("[data-speed]").forEach((el) => {
-        gsap.to(el, {
-          y: Number(el.dataset.speed),
-          ease: "none",
-          scrollTrigger: {
-            trigger: depthRoot.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: true,
-          },
-        });
-      });
-      gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
-        const to = Number(el.dataset.count);
-        const o = { v: 0 };
-        gsap.to(o, {
-          v: to,
-          duration: 1.4,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 85%", once: true },
-          onUpdate: () => {
-            el.textContent = Math.round(o.v).toLocaleString("en");
-          },
-        });
-      });
     });
     return () => ctx.revert();
-  }, [reduced, setCore, setMinute]);
+  }, [reduced, setMinute]);
 
   return (
     <main id="main" className="lab">
       <section className="wrap lab-intro">
         <h1>Scroll lab</h1>
         <p>
-          Four ways to show the data while scrolling, on placeholder numbers. Scroll slowly
-          through each, then note which you would keep. Nothing here is real data.
+          The chosen scroll scene: a cascade replayed minute by minute, on placeholder numbers.
+          The other three candidates were cut. Nothing here is real data.
         </p>
         <div className="lab-panel" role="group" aria-label="Test controls">
           <p>
@@ -241,37 +182,6 @@ export function Lab() {
         </div>
       </section>
 
-      <section ref={coreRoot} className={reduced ? "lab-static" : "lab-tall"} aria-labelledby="a">
-        <div className="lab-stage">
-          <NearScreen>
-            <Core turb={turb} temp={temp} tier={tier} />
-          </NearScreen>
-          <div className="wrap lab-over">
-            <h2 id="a">A. Pinned core</h2>
-            <p>
-              Turbulence follows the open-incident count; colour warms as more upstreams are in
-              incident.
-            </p>
-            <p className="lab-big">
-              <span ref={countOut}>2</span> open · <span ref={shareOut}>8%</span> of upstreams
-            </p>
-            {reduced ? (
-              <label>
-                Open incidents{" "}
-                <input
-                  type="range"
-                  min={0}
-                  max={1}
-                  step={0.01}
-                  defaultValue={1}
-                  onChange={(e) => setCore(Number(e.target.value))}
-                />
-              </label>
-            ) : null}
-          </div>
-        </div>
-      </section>
-
       <section
         ref={cascadeRoot}
         className={reduced ? "lab-static" : "lab-tall"}
@@ -282,7 +192,7 @@ export function Lab() {
             <Cascade minute={minute} tier={tier} onTier={setAuto} />
           </NearScreen>
           <div className="wrap lab-over">
-            <h2 id="b">B. Cascade replay</h2>
+            <h2 id="b">Cascade replay</h2>
             <p>
               Scroll moves a placeholder cascade forward minute by minute. Services turn red as
               they fail and the thread to the next one lights.
@@ -309,38 +219,6 @@ export function Lab() {
         </div>
       </section>
 
-      <section ref={depthRoot} className="lab-depth" aria-labelledby="c">
-        <div className="wrap">
-          <h2 id="c">C. Depth layers</h2>
-          <p>Cut first if it costs frames: layers of strata that drift at different speeds.</p>
-        </div>
-        <div className="lab-layers" aria-hidden="true">
-          {LAYERS.map((l) => (
-            <div
-              key={l.text}
-              data-speed={reduced ? undefined : l.speed}
-              className="lab-layer"
-              style={{ background: l.tone }}
-            >
-              {l.text}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap lab-numbers" aria-labelledby="d">
-        <h2 id="d">D. Number reveals</h2>
-        <ul>
-          {NUMBERS.map((n) => (
-            <li key={n.label}>
-              <span className="lab-big" data-count={reduced ? undefined : n.to}>
-                {n.to.toLocaleString("en")}
-              </span>
-              <span>{n.label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
     </main>
   );
 }
