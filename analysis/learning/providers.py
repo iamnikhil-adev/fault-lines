@@ -18,6 +18,12 @@ from analysis.extract import RULES, parse
 GEMINI_KEY, XAI_KEY = "GEMINI_API_KEY", "XAI_API_KEY"
 GEMINI_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")  # primary, then fallback
 GROK_MODEL = os.environ.get("XAI_MODEL", "grok-4.3")
+GROQ_KEY = "GROQ_API_KEY"  # Groq (groq.com), not xAI's Grok; its keys start with gsk_
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
+XAI_URL = "https://api.x.ai/v1/chat/completions"
+XAI_MODELS_URL = "https://api.x.ai/v1/models"
 PROMPT_VERSION = "pl1"  # batch wrapper around the v5 extractor rules
 TIMEOUT = 90
 
@@ -93,11 +99,13 @@ def gemini(model: str) -> Call:
     return call
 
 
-def grok(model: str) -> Call:
+def chat(url: str, key_env: str, model: str) -> Call:
+    """Any OpenAI-compatible chat endpoint (Groq, xAI Grok)."""
+
     def call(system: str, user: str) -> str:
         reply = send(
-            "https://api.x.ai/v1/chat/completions",
-            {"Authorization": f"Bearer {secret(XAI_KEY)}", "Content-Type": "application/json"},
+            url,
+            {"Authorization": f"Bearer {secret(key_env)}", "Content-Type": "application/json"},
             {
                 "model": model,
                 "temperature": 0,
@@ -120,11 +128,15 @@ def chain() -> list[Provider]:
     """Order of use. Gemini caps are below the 500 a day documented in AI Studio; the Grok cap is
     a guess (its free limit is unknown) and is set by GROK_DAILY_CAP."""
     primary, fallback = GEMINI_MODELS
-    cap = int(os.environ.get("GROK_DAILY_CAP", "50"))
+    groq_cap = int(os.environ.get("GROQ_DAILY_CAP", "100"))
+    grok_cap = int(os.environ.get("GROK_DAILY_CAP", "50"))
     return [
         Provider("gemini", primary, gemini(primary), 450),
         Provider("gemini", fallback, gemini(fallback), 450),
-        Provider("grok", GROK_MODEL, grok(GROK_MODEL), cap),
+        Provider("groq", GROQ_MODEL, chat(GROQ_URL, GROQ_KEY, GROQ_MODEL), groq_cap),
+        Provider(
+            "grok", GROK_MODEL, chat(XAI_URL, XAI_KEY, GROK_MODEL), grok_cap
+        ),  # no key: skipped
     ]
 
 
@@ -135,13 +147,14 @@ def listed_models() -> dict[str, list[str]]:
         url = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"
         names = send(url, {"x-goog-api-key": secret(GEMINI_KEY)})["models"]
         out["gemini"] = [m["name"].removeprefix("models/") for m in names]
-    except (Unavailable, RateLimited, KeyError) as err:
+    except (Unavailable, RateLimited, KeyError, RuntimeError) as err:
         out["gemini"] = [f"unavailable: {err}"]
-    try:
-        data = send("https://api.x.ai/v1/models", {"Authorization": f"Bearer {secret(XAI_KEY)}"})
-        out["grok"] = [m["id"] for m in data["data"]]
-    except (Unavailable, RateLimited, KeyError) as err:
-        out["grok"] = [f"unavailable: {err}"]
+    for name, url, env in (("groq", GROQ_MODELS_URL, GROQ_KEY), ("grok", XAI_MODELS_URL, XAI_KEY)):
+        try:
+            data = send(url, {"Authorization": f"Bearer {secret(env)}"})
+            out[name] = [m["id"] for m in data["data"]]
+        except (Unavailable, RateLimited, KeyError, RuntimeError) as err:
+            out[name] = [f"unavailable: {err}"]
     return out
 
 

@@ -28,7 +28,11 @@ def main() -> None:
         print("ready" if site_ready.run() else "not ready (see data/state/loop.log)")
     elif command == "models":
         live = providers.listed_models()
-        wanted = {"gemini": list(providers.GEMINI_MODELS), "grok": [providers.GROK_MODEL]}
+        wanted = {
+            "gemini": list(providers.GEMINI_MODELS),
+            "groq": [providers.GROQ_MODEL],
+            "grok": [providers.GROK_MODEL],
+        }
         for name, models in wanted.items():
             print(name, {m: m in live[name] for m in models})
     elif command == "resume":

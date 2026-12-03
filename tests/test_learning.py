@@ -55,14 +55,14 @@ def test_a_missing_key_is_named_and_a_present_key_never_appears_in_errors(
     monkeypatch.delenv(providers.GEMINI_KEY, raising=False)
     with pytest.raises(providers.Unavailable, match=providers.GEMINI_KEY):
         providers.gemini("m")("system", "user")
-    monkeypatch.setenv(providers.XAI_KEY, "sk-secret-value")
+    monkeypatch.setenv(providers.GROQ_KEY, "sk-secret-value")
 
     def down(*_a: Any, **_k: Any) -> Any:
         raise providers.Unavailable("HTTP 503")
 
     monkeypatch.setattr(providers, "send", down)
     with pytest.raises(providers.Unavailable) as why:
-        providers.grok("g")("system", "user")
+        providers.chat(providers.GROQ_URL, providers.GROQ_KEY, "g")("system", "user")
     assert "sk-secret-value" not in str(why.value)
 
 
