@@ -41,3 +41,15 @@ def test_test_ids_are_stored_only_as_sorted_hashes() -> None:
     out = hashes(["update-b", "update-a"])
     assert out == sorted(hashlib.sha256(x.encode()).hexdigest() for x in ("update-a", "update-b"))
     assert "update" not in "".join(out)
+
+
+def test_tune_draw_takes_only_unqueued_hits_and_is_seeded() -> None:
+    from analysis.tune_queue import SIZE, draw_tune
+
+    rows = frame()
+    skip = [f"h{i:04d}" for i in range(0, 400, 2)]
+    a = draw_tune(rows, skip)
+    assert len(a) == len(set(a)) == SIZE and not set(a) & set(skip)
+    assert all(u.startswith("h") for u in a) and a == draw_tune(rows, skip)
+    with pytest.raises(ValueError):
+        draw_tune(rows, [f"h{i:04d}" for i in range(400)])
