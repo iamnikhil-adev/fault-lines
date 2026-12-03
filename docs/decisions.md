@@ -109,3 +109,16 @@ Not changed yet; each must be settled before the step named. Limits checked by w
 - Every keyword hit names a provider other than the poster, so drawing only from hits is the weighting toward provider-name updates (the stratum had 3 positives of 100).
 - `label.split` now allows `'tune'` (migration `20261203000003_label_split_tune`), so tune labels stay out of stratum and dev scoring.
 - Use: tune prompts on tune and stratum only. Dev stays a frozen check and test is sealed. Record each prompt version and its score here.
+
+- Tune labels in, prompt tuned on tune and stratum only (12-03): 100 tune labels (builder, round 1, none missing, 0 unclear): 88 name a provider, 10 none, 2 unknown. Stratum has 3 positives, so tune carries the recall figure; stratum is the false-positive check. Every version, with its extraction cached under its own prompt_version:
+
+  | version | change | tune recall | tune precision | stratum recall (3 pos) |
+  |---|---|---|---|---|
+  | v2 | frozen as in the G4 deviation (clouds offered) | 68 of 88 = 77.3% | 90.7% | 1 of 3 |
+  | v3 | reworded rules (another provider's outage or status link counts; regions and services name their cloud) | 68 of 88 = 77.3% | 85.0% | not run |
+  | v4 | v3 + every upstream the labellers could pick is offered | 81 of 88 = 92.0% | 89.0% | 1 of 3 |
+  | v5 | v2 wording + that list | 81 of 88 = 92.0% | 91.0% | 1 of 3 |
+
+  The gain is the provider list: 13 of the 88 tune positives name providers that were not in the extractor's list (Cloudflare 6, PayPal 2, Datadog, Docker, GitLab, OpenAI, Adyen, Stripe) so the model could never output them. Rewording alone (v3) changed nothing and cost precision. Chosen: v5 (same recall as v4, higher precision, shorter prompt). Results: docs/results/g4-tune-v*.json, g4-stratum-v*.json.
+- Chosen prompt v5 run once on the frozen dev set (12-03): recall 47 of 52 = 90.4%, precision 88.7% (docs/results/g4.json), so G4 passes on dev (80% line). Test: not run, because the test set has no round-1 labels yet (the scorer refused). v5 extractions for the 200 test items were produced by that attempt (model output only, no labels read); they are cached and unchanged. G4 on test is scored once when test is labelled.
+- Protocol slip, disclosed: while checking v3 a shell loop variable did not reach WSL, so `g4 extract/score` ran on dev instead of tune/stratum and produced a dev result for prompt v3 (recall 37 of 52 = 71.2%, precision 75.5%, docs/results/g4-dev-v3-accidental.json). It was not used to choose anything (v3 was already known to be no better on tune), and v5 was selected from tune and stratum only. Dev has therefore seen v3 (accidentally) and v5 (the chosen run). The scorer now writes one file per split, and the dev result file g4.json is overwritten only by a dev run.

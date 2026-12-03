@@ -23,3 +23,7 @@
 ## G4: prompt tuned on the dev set (12-03)
 
 Pre-registration freezes the prompt after G4 first runs. G4 v1 failed (recall 23.1%, 12 of 52). The provider list offered to the model lacked the three clouds, which 26 of the 52 positives name, so the failure was an input-list defect, not a model-quality result. The list was changed (prompt v2) after looking at dev misses; this is tuning on dev, and v2's G4 figure is labelled that way. v1's figure stays the pre-registered G4 result and is not replaced. v2 must not be scored on the sealed test set as a frozen prompt without the builder's decision.
+
+## 2026-12-03: extractor offered every labellable upstream (prompt v4/v5)
+
+PLAN 3.2 says a provider the project does not collect is `unknown`, never a slug. G4 compares the extractor to hand labels, and the labellers could pick any upstream in the candidate list, so 13 of 88 tune positives (and 19 of 52 dev positives, e.g. Cloudflare 10) name a provider outside the extractor's list; the model could not output them and recall was capped at 85%. Prompt v5 offers the tracked services, the three clouds and every upstream the labellers could choose (analysis/distill.tracked_providers). Downstream tracked-service logic is unchanged: the classifier and dependency analysis still use only cleared providers. Effect: dev recall 73.1% (v2) to 90.4% (v5). v5 was chosen on the tune and stratum sets; dev was its single check. Needs the builder's acceptance because it departs from the plan wording.

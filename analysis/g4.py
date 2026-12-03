@@ -109,8 +109,9 @@ def main() -> None:
     items = [(h, m, bool(named_providers(body, slug))) for h, m, slug, body in rows]
     result = score(items, hits / total if hits and total else None)
     result |= {"model_revision": MODEL_REVISION, "prompt_version": PROMPT_VERSION}
-    OUT.write_text(json.dumps(result, indent=2) + "\n")
-    print(OUT.read_text())
+    out = OUT if split == "dev" else OUT.with_name(f"g4-{split}-{PROMPT_VERSION}.json")
+    out.write_text(json.dumps(result, indent=2) + "\n")
+    print(out.read_text())
 
 
 if __name__ == "__main__":

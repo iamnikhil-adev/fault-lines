@@ -17,7 +17,8 @@ import psycopg
 
 MODEL = "qwen3:8b"
 MODEL_REVISION = "500a1f067a9f"  # digest prefix of the model pinned in docs/week1-gate.md
-PROMPT_VERSION = "v2"  # v2: the clouds are in the provider list (v1 could not name them)
+# v2: clouds offered; v3: reworded rules; v4: v3 + all labellable upstreams; v5: v2 + all of them
+PROMPT_VERSION = "v5"
 HOST = os.environ.get("OLLAMA_HOST", "127.0.0.1:11434")
 START = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}")
 

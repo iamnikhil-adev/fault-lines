@@ -17,6 +17,7 @@ import os
 import random
 import sys
 from collections.abc import Collection, Iterable
+from pathlib import Path
 from typing import Any
 
 import psycopg
@@ -24,7 +25,9 @@ import psycopg
 from analysis import extract, jobs
 from analysis.keywords import ALIASES, named_providers
 from analysis.samples import HASHES, LABELLING
+from collector.backfill import read_csv
 from collector.load import DEFAULT_URL
+from collector.probe_candidates import OUT as CANDIDATES
 from collector.probe_candidates import ROOT
 
 SEED = 20261203
@@ -86,14 +89,18 @@ CLOUDS = frozenset({"amazon-web-services", "microsoft-azure", "google-cloud"})
 
 
 @functools.cache
-def tracked_providers(path: str = str(SERVICES)) -> tuple[str, ...]:
-    """Providers the model may name: those with aliases that are also tracked services. A provider
-    the project does not collect is `unknown`, never a slug (PLAN 3.2), so it is not offered."""
+def tracked_providers(path: str = str(SERVICES), candidates: Path = CANDIDATES) -> tuple[str, ...]:
+    """Providers the model may name: the tracked services with aliases, the three clouds, and every
+    upstream the labellers could pick (v4: G4 scores against those labels, and tune labels named
+    Cloudflare, Stripe, PayPal and others the extractor could not output; PLAN 3.2 would call
+    them `unknown`, a deviation recorded in docs/deviations.md)."""
     if not os.path.exists(path):
         raise SystemExit("data/services.csv is missing: run `make services` (step 2.1) first")
     with open(path, encoding="utf-8") as f:
         slugs = {row["slug"] for row in csv.DictReader(f)}
-    return tuple(slug for slug in ALIASES if slug in slugs or slug in CLOUDS)
+    base = [slug for slug in ALIASES if slug in slugs or slug in CLOUDS]
+    labelled = [r["slug"] for r in read_csv(candidates) if r["role"] == "upstream"]
+    return tuple(dict.fromkeys([*base, *sorted(labelled)]))
 
 
 def handler(connection: psycopg.Connection[Any], uid: Any) -> None:

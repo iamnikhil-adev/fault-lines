@@ -2,19 +2,18 @@
   "items": 100,
   "unclear_left_out": 4,
   "positives": 52,
-  "recovered": 38,
-  "recall": 0.7307692307692307,
-  "model_named": 45,
-  "model_named_correctly": 38,
-  "precision": 0.8444444444444444,
+  "recovered": 47,
+  "recall": 0.9038461538461539,
+  "model_named": 53,
+  "model_named_correctly": 47,
+  "precision": 0.8867924528301887,
   "wrong_provider": 2,
   "missed_as": {
-    "unknown": 2,
-    "none": 10
+    "none": 3
   },
-  "pass": false,
-  "reweighted_recall": 0.36312048118328855,
-  "reweighted_precision": 0.3891510330974811,
+  "pass": true,
+  "reweighted_recall": 0.44912270041090946,
+  "reweighted_precision": 0.4448715954685068,
   "model_revision": "500a1f067a9f",
-  "prompt_version": "v2"
+  "prompt_version": "v5"
 }
