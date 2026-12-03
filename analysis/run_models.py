@@ -25,6 +25,8 @@ from collector.load import DEFAULT_URL
 
 OUT = Path("docs/results-draft.md")
 MARK = "## Duration models"
+SAVED = Path("data/models/hazard.pt")  # served by analysis.score_open
+SAVED = Path("data/models/hazard.pt")  # served by analysis.score_open
 Results = dict[str, dict[str, dict[str, Any]]]
 
 
@@ -93,6 +95,8 @@ def render(results: Results) -> str:
 
 
 def main() -> None:
+    import torch
+
     from analysis import hazard  # needs torch
 
     with psycopg.connect(os.environ.get("DATABASE_URL") or DEFAULT_URL) as connection:
@@ -123,7 +127,16 @@ def main() -> None:
         results["hazard net"][name] = evaluate(part, hazard.predict_quantiles(surv))
     text = render(results)
     old = OUT.read_text(encoding="utf-8") if OUT.exists() else ""
-    OUT.write_text(old.split(MARK)[0].rstrip() + "\n\n" + text, encoding="utf-8")
+    head, _, rest = old.partition(MARK)
+    later = rest[rest.find("\n## ") + 1 :] if "\n## " in rest else ""  # keep later sections
+    OUT.write_text(
+        head.rstrip() + "\n\n" + text + ("\n" + later if later else ""), encoding="utf-8"
+    )
+    SAVED.parent.mkdir(parents=True, exist_ok=True)
+    torch.save(
+        {"state": net.state_dict(), "scale": scale, "fill": fill, "width": net.net[0].in_features},
+        SAVED,
+    )
     print(text)
 
 

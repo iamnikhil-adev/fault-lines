@@ -143,3 +143,7 @@ Not changed yet; each must be settled before the step named. Limits checked by w
 - 5.2/5.3 draft figures (12-03, `make rag-eval`, docs/results/rag-recall.json): on the 100 drafted questions (gold not yet verified, H8): recall@5 35 of 80 answerable = 43.8% (title 53%, snippet 40%, upstream 35%); the assistant answered 75 of 80 answerable and abstained on 20 of 20 unanswerable; 31 of 75 answers cite a gold update. These are draft figures and 5.2 to 5.4 stay unticked until the builder verifies the set (H8) and 50 answers (H9). Low recall@5 is reported as is, not tuned: the retriever and eval set were not changed after seeing it.
 
 - 4.3 hand check finished (12-03): 20 edges checked, 4 documented dependencies, 2 documented non-critical uses, 6 same owner, 8 none found (docs/edge-checks.md). 4.3 ticked: the recorded checks (m, edge count, agreement, calibration, `dependency_edge` rows with a release id, 20 hand checks) are all in place; the map is still exploratory after the G3 failure.
+
+## 2026-12-03: step 4.6 serving
+
+Open incidents are scored with the saved hazard net at each sync (remaining-time quantiles conditional on elapsed time), model version `hazard-net-1`. `make models` retrained on the same split: hazard net test C-index 0.647, AFT 0.635, provider median 0.610. It also no longer overwrites sections after "Duration models" in docs/results-draft.md (a first run did, and the G4 section was restored from git).
