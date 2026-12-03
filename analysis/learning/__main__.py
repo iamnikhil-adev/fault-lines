@@ -35,6 +35,9 @@ def main() -> None:
         }
         for name, models in wanted.items():
             print(name, {m: m in live[name] for m in models})
+            if not all(m in live[name] for m in models):  # say why: a rejected key or a wrong id
+                shown = live[name][:40]
+                print("  reported by the API:", shown if shown else "nothing")
     elif command == "resume":
         state.HALT.unlink(missing_ok=True)
         state.log("resume")
