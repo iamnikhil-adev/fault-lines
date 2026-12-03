@@ -66,7 +66,10 @@ def secret(env: str) -> str:
 
 def send(url: str, headers: dict[str, str], body: dict[str, Any] | None = None) -> Any:
     data = json.dumps(body).encode() if body is not None else None
-    request = urllib.request.Request(url, data=data, headers=headers)
+    # a named client: some API firewalls (Groq's) refuse urllib's default agent with 403
+    request = urllib.request.Request(
+        url, data=data, headers={"User-Agent": "FaultLinesResearch/0.1", **headers}
+    )
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
             return json.loads(reply.read())
