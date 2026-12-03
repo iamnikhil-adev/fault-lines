@@ -21,3 +21,14 @@ This is not the real RTO: the database holds almost no data yet. Re-measure afte
 | Table `embedding` with index | 41 MB; table `chunk` with indexes 20 MB |
 
 The corpus will be larger after the full backfill; sizes are re-measured then.
+
+## Full-load sizes (step 2.4 and 5.1, 2026-12-03)
+
+| Item | Value |
+|---|---|
+| VM database, all tables and indexes | 1,875 MB |
+| Chunks (one per incident update) | 439,163, table with indexes 389 MB (GIN full-text 60 MB) |
+| Embeddings, bge-small-en-v1.5, halfvec(384) | 439,163, table with indexes 858 MB (HNSW 423 MB) |
+| Incidents loaded | 134,837 from 271 services; the last 12 months hold 15,864 incidents and 58,626 updates, so the Neon seed (step 2.6) is small |
+
+The VM figure is for the whole history with text and embeddings; Neon holds only the live subset.

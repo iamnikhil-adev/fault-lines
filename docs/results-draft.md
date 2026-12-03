@@ -8,16 +8,16 @@ Split: train <=2023, validate 2024, test 2025 onward (PLAN 8.3).
 
 | model | n | censored | C-index | median abs log error | 80% coverage by bin |
 |---|---|---|---|---|---|
-| provider median | 6297 | 0.8% | 0.618 | 0.772 | 0.78, 0.76, 0.81, 0.76, 0.82 |
-| XGBoost AFT | 6297 | 0.8% | 0.649 | 0.748 | 0.71, 0.65, 0.67, 0.75, 0.75 |
-| hazard net | 6297 | 0.8% | 0.668 | 0.719 | 0.77, 0.76, 0.76, 0.80, 0.78 |
+| provider median | 13215 | 1.1% | 0.627 | 0.853 | 0.78, 0.76, 0.79, 0.77, 0.79 |
+| XGBoost AFT | 13215 | 1.1% | 0.643 | 0.857 | 0.69, 0.66, 0.60, 0.64, 0.68 |
+| hazard net | 13215 | 1.1% | 0.664 | 0.815 | 0.78, 0.77, 0.77, 0.79, 0.77 |
 
 ### test
 
 | model | n | censored | C-index | median abs log error | 80% coverage by bin |
 |---|---|---|---|---|---|
-| provider median | 12694 | 1.0% | 0.613 | 0.795 | 0.80, 0.75, 0.79, 0.78, 0.79 |
-| XGBoost AFT | 12694 | 1.0% | 0.642 | 0.783 | 0.75, 0.66, 0.63, 0.72, 0.70 |
-| hazard net | 12694 | 1.0% | 0.664 | 0.739 | 0.79, 0.78, 0.77, 0.76, 0.77 |
+| provider median | 26855 | 1.3% | 0.610 | 0.897 | 0.78, 0.76, 0.77, 0.77, 0.77 |
+| XGBoost AFT | 26855 | 1.3% | 0.635 | 0.904 | 0.70, 0.66, 0.57, 0.58, 0.66 |
+| hazard net | 26855 | 1.3% | 0.650 | 0.845 | 0.77, 0.77, 0.75, 0.77, 0.74 |
 
 Highest test C-index: **hazard net**. Every model is reported, including losses.
