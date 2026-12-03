@@ -42,6 +42,11 @@ backfill:
 load:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m collector.load
 
+# Older Google Cloud incidents from the public incident pages (step 2.4); then `make load`.
+gcp-history:
+	$(UV_RUN) python -m collector.gcp_html fetch
+	$(UV_RUN) python -m collector.gcp_html build
+
 jobs-status:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.jobs status
 
