@@ -1,0 +1,19 @@
+{
+  "items": 200,
+  "unclear_left_out": 0,
+  "positives": 109,
+  "recovered": 84,
+  "recall": 0.7706422018348624,
+  "model_named": 88,
+  "model_named_correctly": 84,
+  "precision": 0.9545454545454546,
+  "wrong_provider": 2,
+  "missed_as": {
+    "none": 23
+  },
+  "pass": false,
+  "reweighted_recall": 0.14542763114864432,
+  "reweighted_precision": 0.967665491138615,
+  "model_revision": "500a1f067a9f",
+  "prompt_version": "v5"
+}
