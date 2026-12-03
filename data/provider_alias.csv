@@ -1,0 +1,5 @@
+alias,service_slug
+Anthropic,anthropic
+Sentry,sentry
+Snowflake,snowflake
+npm registry,npm

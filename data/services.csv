@@ -1,0 +1,270 @@
+slug,name,role,category,status_url,platform,months_history,earliest_month,english_share
+1password,1Password,downstream,security,https://status.1password.com,statuspage,132,2015-12,0.402
+ably,Ably,downstream,messaging,https://status.ably.com,statuspage,53,2022-07,0.405
+acquia,Acquia,downstream,hosting,https://status.acquia.com,statuspage,156,2013-12,0.378
+activecampaign,ActiveCampaign,downstream,marketing,https://status.activecampaign.com,statuspage,163,2013-05,0.406
+adjust,Adjust,downstream,saas,https://status.adjust.com,statuspage,96,2018-12,0.421
+aftership,AfterShip,downstream,saas,https://www.aftershipstatus.com,statuspage,125,2016-07,0.385
+aha,Aha,downstream,saas,https://status.aha.io,statuspage,103,2018-05,0.42
+aircall,Aircall,downstream,saas,https://status.aircall.com,statuspage,131,2016-01,0.413
+airtable,Airtable,downstream,collaboration,https://status.airtable.com,statuspage,77,2020-07,0.436
+akamai,Akamai,upstream,cdn,https://www.akamaistatus.com,statuspage,62,2021-10,0.378
+akeyless,Akeyless,downstream,infra,https://status.akeyless.io,statuspage,72,2020-12,0.452
+alchemy,Alchemy,downstream,saas,https://status.alchemy.com,statuspage,80,2020-04,0.375
+alpaca,Alpaca,downstream,saas,https://status.alpaca.markets,statuspage,88,2019-08,0.414
+anthropic,Anthropic,upstream,ai,https://status.claude.com,statuspage,45,2023-03,0.397
+api-video,api.video,downstream,dev-tools,https://status.api.video,statuspage,84,2019-12,0.42
+apify,Apify,downstream,dev-tools,https://status.apify.com,statuspage,117,2017-03,0.429
+apigee,Apigee,downstream,dev-tools,https://status.apigee.com,statuspage,153,2014-03,0.358
+appcues,Appcues,downstream,saas,https://status.appcues.com,statuspage,125,2016-07,0.375
+appsflyer,AppsFlyer,downstream,saas,https://status.appsflyer.com,statuspage,70,2021-02,0.429
+aptible,Aptible,downstream,infra,https://status.aptible.com,statuspage,150,2014-06,0.387
+asana,Asana,downstream,collaboration,https://status.asana.com,statuspage,113,2017-07,0.453
+ashby,Ashby,downstream,saas,https://status.ashbyhq.com,statuspage,70,2021-02,0.386
+assemblyai,AssemblyAI,downstream,ai,https://status.assemblyai.com,statuspage,62,2021-10,0.417
+atlassian,Atlassian,downstream,saas,https://status.atlassian.com,statuspage,91,2019-05,0.381
+atlassian-developer,Atlassian Developer,downstream,dev-tools,https://developer.status.atlassian.com,statuspage,153,2014-03,0.401
+aweber,AWeber,downstream,saas,https://status.aweber.com,statuspage,154,2014-02,0.444
+bandwidth,Bandwidth,downstream,messaging,https://status.bandwidth.com,statuspage,119,2017-01,0.345
+bigcommerce,BigCommerce,downstream,commerce,https://status.bigcommerce.com,statuspage,182,2011-10,0.372
+bird,Bird,downstream,messaging,https://status.bird.com,statuspage,126,2016-06,0.399
+bitbucket,Bitbucket,upstream,code-hosting,https://bitbucket.status.atlassian.com,statuspage,161,2013-07,0.391
+bitgo,BitGo,downstream,saas,https://status.bitgo.com,statuspage,84,2019-12,0.406
+bitrise,Bitrise,downstream,infra,https://status.bitrise.io,statuspage,132,2015-12,0.373
+box,Box,downstream,storage,https://status.box.com,statuspage,147,2014-09,0.395
+branch,Branch,downstream,saas,https://status.branch.io,statuspage,137,2015-07,0.377
+braze,Braze,downstream,marketing,https://braze.statuspage.io,statuspage,153,2014-03,0.411
+brex,Brex,downstream,finance,https://status.brex.com,statuspage,56,2022-04,0.429
+browserstack,BrowserStack,downstream,testing,https://status.browserstack.com,statuspage,94,2019-02,0.399
+buildkite,Buildkite,downstream,ci,https://www.buildkitestatus.com,statuspage,149,2014-07,0.375
+bunny-net,Bunny.net,upstream,cdn,https://status.bunny.net,statuspage,87,2019-09,0.418
+callrail,CallRail,downstream,saas,https://status.callrail.com,statuspage,125,2016-07,0.408
+canva,Canva,downstream,design,https://www.canvastatus.com,statuspage,140,2015-04,0.412
+census,Census,downstream,data,https://status.getcensus.com,statuspage,68,2021-04,0.407
+chargebee,Chargebee,downstream,billing,https://status.chargebee.com,statuspage,139,2015-05,0.405
+chili-piper,Chili Piper,downstream,saas,https://status.chilipiper.com,statuspage,88,2019-08,0.422
+circle,Circle,downstream,saas,https://status.circle.com,statuspage,77,2020-07,0.357
+circle-community,Circle Community,downstream,saas,https://status.circle.so,statuspage,81,2020-03,0.472
+circleci,CircleCI,downstream,ci,https://status.circleci.com,statuspage,162,2013-06,0.394
+close,Close,downstream,sales,https://status.close.com,statuspage,158,2013-10,0.371
+cloud-66,Cloud 66,downstream,infra,https://status.cloud66.com,statuspage,54,2022-06,0.361
+cloudinary,Cloudinary,downstream,media,https://status.cloudinary.com,statuspage,160,2013-08,0.389
+cloudways,Cloudways,downstream,infra,https://status.cloudways.com,statuspage,152,2014-04,0.423
+cockroachdb-cloud,CockroachDB Cloud,downstream,database,https://status.cockroachlabs.cloud,statuspage,68,2021-04,0.377
+coda,Coda,downstream,collaboration,https://status.coda.io,statuspage,104,2018-04,0.431
+codecov,Codecov,downstream,ci,https://status.codecov.com,statuspage,136,2015-08,0.402
+codefresh,Codefresh,downstream,infra,https://status.codefresh.io,statuspage,117,2017-03,0.352
+coinbase,Coinbase,downstream,finance,https://status.coinbase.com,statuspage,159,2013-09,0.37
+compass,Compass,downstream,saas,https://compass.status.atlassian.com,statuspage,55,2022-05,0.39
+confluence,Confluence,downstream,collaboration,https://confluence.status.atlassian.com,statuspage,97,2018-11,0.399
+confluent,Confluent,downstream,data,https://status.confluent.cloud,statuspage,104,2018-04,0.406
+constant-contact,Constant Contact,downstream,marketing,https://status.constantcontact.com,statuspage,50,2022-10,0.425
+contentful,Contentful,downstream,cms,https://www.contentfulstatus.com,statuspage,155,2014-01,0.412
+convex,Convex,downstream,dev-tools,https://status.convex.dev,statuspage,50,2022-10,0.382
+copper,Copper,downstream,saas,https://status.copper.com,statuspage,118,2017-02,0.403
+coralogix,Coralogix,downstream,observability,https://status.coralogix.com,statuspage,96,2018-12,0.395
+courier,Courier,downstream,dev-tools,https://status.courier.com,statuspage,78,2020-06,0.382
+coursera,Coursera,downstream,education,https://status.coursera.org,statuspage,179,2012-01,0.414
+coveralls,Coveralls,downstream,ci,https://status.coveralls.io,statuspage,138,2015-06,0.407
+crates-io,crates.io,upstream,packages,https://status.crates.io,statuspage,93,2019-03,0.398
+cypress-cloud,Cypress Cloud,downstream,testing,https://www.cypressstatus.com,statuspage,99,2018-09,0.35
+daily,Daily,downstream,communication,https://status.daily.co,statuspage,76,2020-08,0.368
+deepgram,Deepgram,downstream,ai,https://status.deepgram.com,statuspage,59,2022-01,0.282
+dialpad,Dialpad,downstream,saas,https://status.dialpad.com,statuspage,139,2015-05,0.4
+digitalocean,DigitalOcean,upstream,cloud,https://status.digitalocean.com,statuspage,167,2013-01,0.382
+discord,Discord,downstream,communication,https://discordstatus.com,statuspage,135,2015-09,0.38
+doppler,Doppler,downstream,infra,https://www.dopplerstatus.com,statuspage,96,2018-12,0.388
+drip,Drip,downstream,saas,https://status.drip.com,statuspage,127,2016-05,0.471
+dropbox,Dropbox,downstream,storage,https://status.dropbox.com,statuspage,134,2015-10,0.448
+dropbox-sign,Dropbox Sign,downstream,saas,https://status.hellosign.com,statuspage,159,2013-09,0.418
+duo,Duo,downstream,security,https://status.duo.com,statuspage,146,2014-10,0.386
+duolingo,Duolingo,downstream,consumer,https://duolingo.statuspage.io,statuspage,119,2017-01,0.378
+dwolla,Dwolla,downstream,saas,https://status.dwolla.com,statuspage,138,2015-06,0.363
+easypost,EasyPost,downstream,saas,https://www.easypoststatus.com,statuspage,158,2013-10,0.373
+egnyte,Egnyte,downstream,storage,https://status.egnyte.com,statuspage,202,2010-02,0.422
+elastic-cloud,Elastic Cloud,downstream,observability,https://status.elastic.co,statuspage,157,2013-11,0.4
+engine-yard,Engine Yard,downstream,hosting,https://status.engineyard.com,statuspage,156,2013-12,0.375
+equinix-metal,Equinix Metal,downstream,hosting,https://status.equinixmetal.com,statuspage,136,2015-08,0.398
+expensify,Expensify,downstream,saas,https://status.expensify.com,statuspage,107,2018-01,0.404
+expo,Expo,downstream,infra,https://status.expo.dev,statuspage,110,2017-10,0.373
+figma,Figma,downstream,design,https://status.figma.com,statuspage,123,2016-09,0.422
+filestack,Filestack,downstream,dev-tools,https://status.filestack.com,statuspage,136,2015-08,0.399
+fireblocks,Fireblocks,downstream,saas,https://status.fireblocks.com,statuspage,68,2021-04,0.394
+flagsmith,Flagsmith,downstream,dev-tools,https://status.flagsmith.com,statuspage,74,2020-10,0.431
+float,Float,downstream,saas,https://status.float.com,statuspage,125,2016-07,0.35
+front,Front,downstream,support,https://www.frontstatus.com,statuspage,139,2015-05,0.411
+frontegg,Frontegg,downstream,security,https://status.frontegg.com,statuspage,78,2020-06,0.431
+fullstory,FullStory,downstream,analytics,https://status.fullstory.com,statuspage,131,2016-01,0.39
+gandi,Gandi,downstream,infra,https://status.gandi.net,statuspage,85,2019-11,0.397
+gemini-exchange,Gemini Exchange,downstream,finance,https://status.gemini.com,statuspage,110,2017-10,0.337
+github,GitHub,upstream,code-hosting,https://www.githubstatus.com,statuspage,202,2010-02,0.283
+gorgias,Gorgias,downstream,support,https://status.gorgias.com,statuspage,115,2017-05,0.429
+grafana-cloud,Grafana Cloud,upstream,observability,https://status.grafana.com,statuspage,111,2017-09,0.405
+greenhouse,Greenhouse,downstream,hr,https://status.greenhouse.io,statuspage,161,2013-07,0.414
+guru,Guru,downstream,saas,https://status.getguru.com,statuspage,141,2015-03,0.451
+gusto,Gusto,downstream,hr,https://status.gusto.com,statuspage,115,2017-05,0.449
+hackerone,HackerOne,downstream,security,https://www.hackeronestatus.com,statuspage,109,2017-11,0.449
+harness,Harness,downstream,infra,https://status.harness.io,statuspage,106,2018-02,0.4
+harvest,Harvest,downstream,saas,https://www.harveststatus.com,statuspage,155,2014-01,0.413
+heap,Heap,downstream,analytics,https://status.heap.io,statuspage,160,2013-08,0.41
+help-scout,Help Scout,downstream,support,https://status.helpscout.com,statuspage,153,2014-03,0.381
+hex,Hex,downstream,data,https://status.hex.tech,statuspage,52,2022-08,0.432
+highspot,Highspot,downstream,saas,https://status.highspot.com,statuspage,69,2021-03,0.365
+honeycomb,Honeycomb,upstream,observability,https://status.honeycomb.io,statuspage,110,2017-10,0.405
+hotjar,Hotjar,downstream,analytics,https://status.hotjar.com,statuspage,136,2015-08,0.424
+hubspot,HubSpot,downstream,marketing,https://status.hubspot.com,statuspage,129,2016-03,0.425
+imgix,imgix,downstream,media,https://status.imgix.com,statuspage,152,2014-04,0.38
+imperva,Imperva,downstream,infra,https://status.imperva.com,statuspage,131,2016-01,0.282
+influxdata,InfluxData,downstream,database,https://status.influxdata.com,statuspage,84,2019-12,0.448
+infura,Infura,downstream,saas,https://status.infura.io,statuspage,98,2018-10,0.395
+instructure-canvas,Instructure Canvas,downstream,education,https://status.instructure.com,statuspage,160,2013-08,0.408
+iterable,Iterable,downstream,marketing,https://status.iterable.com,statuspage,138,2015-06,0.417
+jfrog,JFrog,downstream,packages,https://status.jfrog.io,statuspage,128,2016-04,0.409
+jira-product-discovery,Jira Product Discovery,downstream,saas,https://jira-product-discovery.status.atlassian.com,statuspage,66,2021-06,0.383
+jira-service-management,Jira Service Management,downstream,saas,https://jira-service-management.status.atlassian.com,statuspage,97,2018-11,0.388
+jira-software,Jira Software,downstream,collaboration,https://jira-software.status.atlassian.com,statuspage,94,2019-02,0.396
+jotform,Jotform,downstream,forms,https://status.jotform.com,statuspage,70,2021-02,0.341
+jumpcloud,JumpCloud,downstream,security,https://status.jumpcloud.com,statuspage,118,2017-02,0.368
+justworks,Justworks,downstream,saas,https://status.justworks.com,statuspage,82,2020-02,0.439
+kajabi,Kajabi,downstream,saas,https://status.kajabi.com,statuspage,99,2018-09,0.417
+kaltura,Kaltura,downstream,saas,https://status.kaltura.com,statuspage,102,2018-06,0.378
+keeper,Keeper,downstream,security,https://statuspage.keeper.io,statuspage,95,2019-01,0.377
+kinsta,Kinsta,downstream,hosting,https://status.kinsta.com,statuspage,99,2018-09,0.411
+klaviyo,Klaviyo,downstream,marketing,https://status.klaviyo.com,statuspage,124,2016-08,0.388
+kong,Kong,downstream,dev-tools,https://status.konghq.com,statuspage,86,2019-10,0.395
+kraken,Kraken,downstream,finance,https://status.kraken.com,statuspage,130,2016-02,0.416
+kustomer,Kustomer,downstream,support,https://status.kustomer.com,statuspage,120,2016-12,0.417
+lattice,Lattice,downstream,hr,https://status.lattice.com,statuspage,90,2019-06,0.416
+launchdarkly,LaunchDarkly,downstream,dev-tools,https://status.launchdarkly.com,statuspage,142,2015-02,0.391
+lever,Lever,downstream,hr,https://status.lever.co,statuspage,133,2015-11,0.409
+lightstep,Lightstep,downstream,observability,https://status.lightstep.com,statuspage,112,2017-08,0.416
+linode,Linode,upstream,cloud,https://status.linode.com,statuspage,151,2014-05,0.433
+liquid-web,Liquid Web,downstream,infra,https://status.liquidweb.com,statuspage,113,2017-07,0.421
+lithic,Lithic,downstream,saas,https://status.lithic.com,statuspage,62,2021-10,0.387
+liveblocks,Liveblocks,downstream,dev-tools,https://liveblocks.statuspage.io,statuspage,65,2021-07,0.397
+loggly,Loggly,downstream,observability,https://status.loggly.com,statuspage,135,2015-09,0.411
+logrocket,LogRocket,downstream,observability,https://status.logrocket.com,statuspage,119,2017-01,0.4
+logz-io,Logz.io,downstream,observability,https://status.logz.io,statuspage,136,2015-08,0.386
+lucid,Lucid,downstream,collaboration,https://status.lucid.co,statuspage,94,2019-02,0.464
+mailgun,Mailgun,upstream,messaging,https://status.mailgun.com,statuspage,159,2013-09,0.393
+mailjet,Mailjet,downstream,messaging,https://status.mailjet.com,statuspage,126,2016-06,0.44
+make,Make,downstream,automation,https://status.make.com,statuspage,58,2022-02,0.415
+mapbox,Mapbox,downstream,dev-tools,https://status.mapbox.com,statuspage,135,2015-09,0.368
+marqeta,Marqeta,downstream,saas,https://status.marqeta.com,statuspage,44,2023-04,0.404
+medium,Medium,downstream,consumer,https://medium.statuspage.io,statuspage,145,2014-11,0.371
+mend,Mend,downstream,security,https://status.mend.io,statuspage,65,2021-07,0.365
+metabase-cloud,Metabase Cloud,downstream,data,https://status.metabase.com,statuspage,66,2021-06,0.427
+mezmo,Mezmo,downstream,observability,https://status.mezmo.com,statuspage,108,2017-12,0.419
+monday-com,monday.com,downstream,collaboration,https://status.monday.com,statuspage,86,2019-10,0.42
+mongodb-cloud,MongoDB Cloud,upstream,database,https://status.mongodb.com,statuspage,83,2020-01,0.364
+mural,Mural,downstream,collaboration,https://status.mural.co,statuspage,147,2014-09,0.432
+mux,Mux,downstream,media,https://status.mux.com,statuspage,122,2016-10,0.397
+netlify,Netlify,upstream,cloud,https://www.netlifystatus.com,statuspage,131,2016-01,0.408
+new-relic,New Relic,upstream,observability,https://status.newrelic.com,statuspage,86,2019-10,0.433
+ngrok,ngrok,downstream,network,https://status.ngrok.com,statuspage,68,2021-04,0.42
+npm,npm,upstream,packages,https://status.npmjs.org,statuspage,152,2014-04,0.416
+octopus-deploy,Octopus Deploy,downstream,infra,https://status.octopus.com,statuspage,81,2020-03,0.392
+olark,Olark,downstream,saas,https://status.olark.com,statuspage,141,2015-03,0.423
+omnisend,Omnisend,downstream,saas,https://status.omnisend.com,statuspage,76,2020-08,0.429
+onfido,Onfido,downstream,security,https://status.onfido.com,statuspage,127,2016-05,0.39
+opsgenie,Opsgenie,downstream,ops,https://opsgenie.status.atlassian.com,statuspage,154,2014-02,0.383
+optimizely,Optimizely,downstream,analytics,https://status.optimizely.com,statuspage,158,2013-10,0.372
+pandadoc,PandaDoc,downstream,productivity,https://status.pandadoc.com,statuspage,112,2017-08,0.436
+pantheon,Pantheon,downstream,hosting,https://status.pantheon.io,statuspage,161,2013-07,0.368
+paperspace,Paperspace,downstream,infra,https://status.paperspace.com,statuspage,116,2017-04,0.41
+patreon,Patreon,downstream,consumer,https://status.patreon.com,statuspage,98,2018-10,0.424
+pendo,Pendo,downstream,saas,https://status.pendo.io,statuspage,107,2018-01,0.413
+percy,Percy,downstream,testing,https://status.percy.io,statuspage,110,2017-10,0.403
+pinecone,Pinecone,downstream,ai,https://status.pinecone.io,statuspage,53,2022-07,0.404
+ping-identity,Ping Identity,downstream,security,https://status.pingidentity.com,statuspage,166,2013-02,0.336
+plivo,Plivo,downstream,messaging,https://status.plivo.com,statuspage,162,2013-06,0.391
+postman,Postman,downstream,dev-tools,https://status.postman.com,statuspage,101,2018-07,0.399
+postscript,Postscript,downstream,saas,https://status.postscript.io,statuspage,73,2020-11,0.369
+productboard,Productboard,downstream,saas,https://status.productboard.com,statuspage,99,2018-09,0.466
+proton,Proton,downstream,security,https://status.proton.me,statuspage,50,2022-10,0.419
+pubnub,PubNub,downstream,messaging,https://status.pubnub.com,statuspage,138,2015-06,0.412
+pulumi,Pulumi,downstream,infra,https://status.pulumi.com,statuspage,93,2019-03,0.383
+pusher,Pusher,upstream,messaging,https://status.pusher.com,statuspage,146,2014-10,0.422
+python-infrastructure,Python Infrastructure,upstream,packages,https://status.python.org,statuspage,161,2013-07,0.375
+qualtrics,Qualtrics,downstream,saas,https://status.qualtrics.com,statuspage,55,2022-05,0.415
+qualys,Qualys,downstream,security,https://status.qualys.com,statuspage,131,2016-01,0.358
+quickbooks,QuickBooks,downstream,finance,https://status.quickbooks.intuit.com,statuspage,98,2018-10,0.449
+quicknode,QuickNode,downstream,saas,https://status.quicknode.com,statuspage,65,2021-07,0.391
+radar,Radar,downstream,dev-tools,https://status.radar.com,statuspage,119,2017-01,0.375
+rapid7,Rapid7,downstream,security,https://status.rapid7.com,statuspage,128,2016-04,0.404
+readme,ReadMe,downstream,dev-tools,https://www.readmestatus.com,statuspage,136,2015-08,0.402
+reddit,Reddit,downstream,consumer,https://www.redditstatus.com,statuspage,145,2014-11,0.382
+render,Render,upstream,cloud,https://status.render.com,statuspage,94,2019-02,0.392
+retool,Retool,downstream,dev-tools,https://status.retool.com,statuspage,83,2020-01,0.377
+revenuecat,RevenueCat,downstream,saas,https://status.revenuecat.com,statuspage,93,2019-03,0.411
+rippling,Rippling,downstream,hr,https://status.rippling.com,statuspage,64,2021-08,0.418
+rubygems,RubyGems,upstream,packages,https://status.rubygems.org,statuspage,133,2015-11,0.401
+rudderstack,RudderStack,downstream,saas,https://status.rudderstack.com,statuspage,54,2022-06,0.395
+sanity,Sanity,downstream,cms,https://www.sanity-status.com,statuspage,111,2017-09,0.421
+sauce-labs,Sauce Labs,downstream,testing,https://status.saucelabs.com,statuspage,70,2021-02,0.359
+scaleway,Scaleway,downstream,hosting,https://status.scaleway.com,statuspage,72,2020-12,0.396
+scout-apm,Scout APM,downstream,observability,https://status.scoutapm.com,statuspage,164,2013-04,0.356
+segment,Segment,downstream,analytics,https://status.segment.com,statuspage,163,2013-05,0.391
+sentry,Sentry,upstream,observability,https://status.sentry.io,statuspage,159,2013-09,0.407
+shippo,Shippo,downstream,saas,https://status.goshippo.com,statuspage,148,2014-08,0.372
+shipstation,ShipStation,downstream,saas,https://status.shipstation.com,statuspage,122,2016-10,0.399
+shopify,Shopify,downstream,commerce,https://www.shopifystatus.com,statuspage,161,2013-07,0.427
+shortcut,Shortcut,downstream,collaboration,https://status.shortcut.com,statuspage,122,2016-10,0.414
+sift,Sift,downstream,security,https://status.sift.com,statuspage,98,2018-10,0.396
+sigma,Sigma,downstream,data,https://status.sigmacomputing.com,statuspage,77,2020-07,0.354
+signnow,signNow,downstream,saas,https://status.signnow.com,statuspage,88,2019-08,0.408
+sinch,Sinch,downstream,messaging,https://status.sinch.com,statuspage,147,2014-09,0.376
+smartrecruiters,SmartRecruiters,downstream,saas,https://status.smartrecruiters.com,statuspage,136,2015-08,0.423
+smartsheet,Smartsheet,downstream,collaboration,https://status.smartsheet.com,statuspage,146,2014-10,0.395
+smarty,Smarty,downstream,dev-tools,https://status.smarty.com,statuspage,143,2015-01,0.386
+snowflake,Snowflake,upstream,database,https://status.snowflake.com,statuspage,79,2020-05,0.377
+snyk,Snyk,downstream,security,https://status.snyk.io,statuspage,121,2016-11,0.435
+socket,Socket,downstream,security,https://status.socket.dev,statuspage,34,2024-02,0.41
+sonatype,Sonatype,downstream,packages,https://status.sonatype.com,statuspage,69,2021-03,0.468
+spacelift,Spacelift,downstream,infra,https://spacelift.statuspage.io,statuspage,84,2019-12,0.378
+sparkpost,SparkPost,downstream,messaging,https://status.sparkpost.com,statuspage,127,2016-05,0.409
+squarespace,Squarespace,downstream,web,https://status.squarespace.com,statuspage,133,2015-11,0.393
+statsig,Statsig,downstream,dev-tools,https://status.statsig.com,statuspage,58,2022-02,0.347
+statuscake,StatusCake,downstream,monitoring,https://status.statuscake.com,statuspage,77,2020-07,0.424
+stitch,Stitch,downstream,data,https://status.stitchdata.com,statuspage,122,2016-10,0.389
+stream,Stream,downstream,messaging,https://status.getstream.io,statuspage,145,2014-11,0.397
+substack,Substack,downstream,saas,https://substack.statuspage.io,statuspage,83,2020-01,0.434
+sucuri,Sucuri,downstream,infra,https://status.sucuri.net,statuspage,129,2016-03,0.419
+surveymonkey,SurveyMonkey,downstream,forms,https://status.surveymonkey.com,statuspage,77,2020-07,0.42
+svix,Svix,downstream,dev-tools,https://status.svix.com,statuspage,64,2021-08,0.426
+taxjar,TaxJar,downstream,saas,https://status.taxjar.com,statuspage,135,2015-09,0.388
+teamwork,Teamwork,downstream,saas,https://status.teamwork.com,statuspage,107,2018-01,0.469
+teleport,Teleport,downstream,infra,https://status.teleport.sh,statuspage,65,2021-07,0.383
+temporal-cloud,Temporal Cloud,downstream,dev-tools,https://status.temporal.io,statuspage,61,2021-11,
+tenable,Tenable,downstream,security,https://status.tenable.com,statuspage,103,2018-05,0.416
+thinkific,Thinkific,downstream,education,https://status.thinkific.com,statuspage,114,2017-06,0.439
+tidio,Tidio,downstream,saas,https://status.tidio.com,statuspage,110,2017-10,0.465
+toggl,Toggl,downstream,saas,https://status.toggl.com,statuspage,27,2024-09,0.388
+trackjs,TrackJS,downstream,observability,https://status.trackjs.com,statuspage,107,2018-01,0.43
+travis-ci,Travis CI,downstream,ci,https://www.traviscistatus.com,statuspage,166,2013-02,0.363
+trello,Trello,downstream,collaboration,https://trello.status.atlassian.com,statuspage,126,2016-06,0.414
+twilio,Twilio,upstream,messaging,https://status.twilio.com,statuspage,137,2015-07,0.37
+twingate,Twingate,downstream,network,https://status.twingate.com,statuspage,83,2020-01,0.414
+twitch,Twitch,downstream,consumer,https://status.twitch.com,statuspage,78,2020-06,0.382
+typeform,Typeform,downstream,forms,https://status.typeform.com,statuspage,154,2014-02,0.46
+upcloud,UpCloud,downstream,hosting,https://status.upcloud.com,statuspage,160,2013-08,0.404
+uploadcare,Uploadcare,downstream,dev-tools,https://status.uploadcare.com,statuspage,124,2016-08,0.362
+upstash,Upstash,downstream,database,https://status.upstash.com,statuspage,69,2021-03,0.385
+vanta,Vanta,downstream,security,https://status.vanta.com,statuspage,73,2020-11,0.413
+veracode,Veracode,downstream,security,https://status.veracode.com,statuspage,79,2020-05,0.391
+vercel,Vercel,upstream,cloud,https://www.vercel-status.com,statuspage,110,2017-10,0.365
+veriff,Veriff,downstream,security,https://status.veriff.com,statuspage,85,2019-11,0.476
+vimeo,Vimeo,downstream,media,https://www.vimeostatus.com,statuspage,162,2013-06,0.427
+vonage,Vonage,upstream,messaging,https://vonageapi.statuspage.io,statuspage,54,2022-06,0.377
+wasabi,Wasabi,downstream,storage,https://status.wasabi.com,statuspage,96,2018-12,0.406
+webflow,Webflow,downstream,web,https://status.webflow.com,statuspage,145,2014-11,0.398
+wise,Wise,downstream,finance,https://status.wise.com,statuspage,93,2019-03,0.424
+wix,Wix,downstream,web,https://status.wix.com,statuspage,70,2021-02,0.363
+wiz,Wiz,downstream,security,https://status.wiz.io,statuspage,71,2021-01,0.399
+workato,Workato,downstream,automation,https://status.workato.com,statuspage,105,2018-03,0.388
+workos,WorkOS,upstream,auth,https://status.workos.com,statuspage,77,2020-07,0.391
+xero,Xero,downstream,finance,https://status.xero.com,statuspage,129,2016-03,0.46
+xmatters,xMatters,downstream,observability,https://status.xmatters.com,statuspage,125,2016-07,0.409
+yotpo,Yotpo,downstream,saas,https://status.yotpo.com,statuspage,141,2015-03,0.399
+zoominfo,ZoomInfo,downstream,saas,https://status.zoominfo.com,statuspage,86,2019-10,0.415
+zuora,Zuora,downstream,billing,https://trust.zuora.com,statuspage,150,2014-06,0.403
