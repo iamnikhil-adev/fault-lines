@@ -1,0 +1,561 @@
+{
+  "window_min": 60,
+  "release_id": "map-20261203",
+  "m": 5955,
+  "edges": 42,
+  "stated_pairs": 216,
+  "stated_among_edges": 16,
+  "stated_among_tested": 214,
+  "auc_stated_all_years": 0.6640751798426469,
+  "validation_2024_2026": {
+    "m": 5095,
+    "auc_stated": 0.6434434221762407,
+    "edges_testable_in_2024_2026": 42,
+    "edges_also_p_below_005": 27
+  },
+  "per_year": {
+    "2018": {
+      "m": 1160,
+      "edges": 10
+    },
+    "2019": {
+      "m": 1781,
+      "edges": 12
+    },
+    "2020": {
+      "m": 2862,
+      "edges": 28
+    },
+    "2021": {
+      "m": 3545,
+      "edges": 8
+    },
+    "2022": {
+      "m": 3641,
+      "edges": 19
+    },
+    "2023": {
+      "m": 3844,
+      "edges": 29
+    },
+    "2024": {
+      "m": 3910,
+      "edges": 31
+    },
+    "2025": {
+      "m": 4156,
+      "edges": 27
+    }
+  },
+  "calibration": {
+    "m": 5955.0,
+    "rejected": 0.0,
+    "share_p_below_005": 0.02468513853904282
+  },
+  "top_edges": [
+    {
+      "upstream": "bitbucket",
+      "downstream": "confluence",
+      "n_u": 318,
+      "n_d": 222,
+      "hits": 29,
+      "p_null": 0.006887409051670983,
+      "p_value": 0.0,
+      "q_value": 0.0,
+      "lift": 13.240823634735898,
+      "stated": true
+    },
+    {
+      "upstream": "bitbucket",
+      "downstream": "jira-software",
+      "n_u": 318,
+      "n_d": 274,
+      "hits": 30,
+      "p_null": 0.009002343075595018,
+      "p_value": 3.745825841661175e-21,
+      "q_value": 1.1153196443546147e-17,
+      "lift": 10.479452054794521,
+      "stated": true
+    },
+    {
+      "upstream": "bitbucket",
+      "downstream": "jira-service-management",
+      "n_u": 318,
+      "n_d": 227,
+      "hits": 21,
+      "p_null": 0.007417684054753977,
+      "p_value": 2.479061400606497e-11,
+      "q_value": 4.9209368802038966e-08,
+      "lift": 8.902743142144638,
+      "stated": true
+    },
+    {
+      "upstream": "linode",
+      "downstream": "cloudways",
+      "n_u": 383,
+      "n_d": 278,
+      "hits": 15,
+      "p_null": 0.006972815235754876,
+      "p_value": 1.3160199263339465e-07,
+      "q_value": 0.0001959224665329663,
+      "lift": 5.616740088105727,
+      "stated": false
+    },
+    {
+      "upstream": "mailgun",
+      "downstream": "gorgias",
+      "n_u": 140,
+      "n_d": 311,
+      "hits": 10,
+      "p_null": 0.010812324929971988,
+      "p_value": 3.4940094427650233e-06,
+      "q_value": 0.004161365246333143,
+      "lift": 6.606217616580311,
+      "stated": true
+    },
+    {
+      "upstream": "github",
+      "downstream": "spacelift",
+      "n_u": 606,
+      "n_d": 46,
+      "hits": 8,
+      "p_null": 0.0015013266032485601,
+      "p_value": 5.022305637344579e-06,
+      "q_value": 0.004984638345064495,
+      "lift": 8.793103448275863,
+      "stated": true
+    },
+    {
+      "upstream": "twilio",
+      "downstream": "bandwidth",
+      "n_u": 9213,
+      "n_d": 1330,
+      "hits": 504,
+      "p_null": 0.036031353820156084,
+      "p_value": 6.1787620863063e-06,
+      "q_value": 0.0052563611748505734,
+      "lift": 1.518269560183818,
+      "stated": true
+    },
+    {
+      "upstream": "bitbucket",
+      "downstream": "trello",
+      "n_u": 318,
+      "n_d": 73,
+      "hits": 7,
+      "p_null": 0.0025218892588481936,
+      "p_value": 2.000242372187626e-05,
+      "q_value": 0.010828584842161194,
+      "lift": 8.728606356968214,
+      "stated": true
+    },
+    {
+      "upstream": "github",
+      "downstream": "assemblyai",
+      "n_u": 606,
+      "n_d": 46,
+      "hits": 8,
+      "p_null": 0.0017795897236782502,
+      "p_value": 1.6907636810357602e-05,
+      "q_value": 0.010828584842161194,
+      "lift": 7.418181818181818,
+      "stated": false
+    },
+    {
+      "upstream": "linode",
+      "downstream": "infura",
+      "n_u": 383,
+      "n_d": 486,
+      "hits": 18,
+      "p_null": 0.01226130138739569,
+      "p_value": 1.9684078368720215e-05,
+      "q_value": 0.010828584842161194,
+      "lift": 3.832985386221294,
+      "stated": false
+    },
+    {
+      "upstream": "snowflake",
+      "downstream": "vimeo",
+      "n_u": 248,
+      "n_d": 228,
+      "hits": 10,
+      "p_null": 0.0072343453510436435,
+      "p_value": 1.666134530128855e-05,
+      "q_value": 0.010828584842161194,
+      "lift": 5.573770491803279,
+      "stated": false
+    },
+    {
+      "upstream": "workos",
+      "downstream": "frontegg",
+      "n_u": 51,
+      "n_d": 40,
+      "hits": 3,
+      "p_null": 0.0010380622837370243,
+      "p_value": 2.2440840249520087e-05,
+      "q_value": 0.011136266973824345,
+      "lift": 56.666666666666664,
+      "stated": false
+    },
+    {
+      "upstream": "snowflake",
+      "downstream": "launchdarkly",
+      "n_u": 248,
+      "n_d": 337,
+      "hits": 13,
+      "p_null": 0.010942441492726123,
+      "p_value": 2.8784785119362333e-05,
+      "q_value": 0.0131856457989079,
+      "lift": 4.790462427745665,
+      "stated": true
+    },
+    {
+      "upstream": "mailgun",
+      "downstream": "harvest",
+      "n_u": 140,
+      "n_d": 31,
+      "hits": 4,
+      "p_null": 0.0013025210084033612,
+      "p_value": 3.830671698869372e-05,
+      "q_value": 0.016294035690547937,
+      "lift": 21.935483870967744,
+      "stated": true
+    },
+    {
+      "upstream": "crates-io",
+      "downstream": "substack",
+      "n_u": 24,
+      "n_d": 100,
+      "hits": 3,
+      "p_null": 0.002859477124183007,
+      "p_value": 4.5239556178540965e-05,
+      "q_value": 0.017470309430260185,
+      "lift": 43.71428571428571,
+      "stated": false
+    },
+    {
+      "upstream": "twilio",
+      "downstream": "sinch",
+      "n_u": 9213,
+      "n_d": 2860,
+      "hits": 1475,
+      "p_null": 0.06807643930252011,
+      "p_value": 4.6939538351664645e-05,
+      "q_value": 0.017470309430260185,
+      "lift": 2.351766052034289,
+      "stated": false
+    },
+    {
+      "upstream": "vonage",
+      "downstream": "sinch",
+      "n_u": 1964,
+      "n_d": 2794,
+      "hits": 619,
+      "p_null": 0.06670660117407451,
+      "p_value": 6.460032886601574e-05,
+      "q_value": 0.02262911519983081,
+      "lift": 4.724766522988506,
+      "stated": false
+    },
+    {
+      "upstream": "github",
+      "downstream": "codefresh",
+      "n_u": 606,
+      "n_d": 132,
+      "hits": 13,
+      "p_null": 0.0049407881964667055,
+      "p_value": 7.398562227967087e-05,
+      "q_value": 0.024476910037524446,
+      "lift": 4.341846758349705,
+      "stated": true
+    },
+    {
+      "upstream": "twilio",
+      "downstream": "segment",
+      "n_u": 9213,
+      "n_d": 322,
+      "hits": 126,
+      "p_null": 0.009046041080059507,
+      "p_value": 7.827355037370864e-05,
+      "q_value": 0.024532578551338682,
+      "lift": 1.5118577075098814,
+      "stated": true
+    },
+    {
+      "upstream": "pusher",
+      "downstream": "aircall",
+      "n_u": 101,
+      "n_d": 274,
+      "hits": 7,
+      "p_null": 0.01019219569015725,
+      "p_value": 8.516213309655206e-05,
+      "q_value": 0.025357025129498372,
+      "lift": 6.800000000000002,
+      "stated": false
+    },
+    {
+      "upstream": "anthropic",
+      "downstream": "expo",
+      "n_u": 378,
+      "n_d": 168,
+      "hits": 9,
+      "p_null": 0.004761904761904762,
+      "p_value": 0.00010320758005517081,
+      "q_value": 0.025645049088436282,
+      "lift": 4.999999999999999,
+      "stated": false
+    },
+    {
+      "upstream": "bitbucket",
+      "downstream": "jira-product-discovery",
+      "n_u": 318,
+      "n_d": 20,
+      "hits": 4,
+      "p_null": 0.000715254655321248,
+      "p_value": 9.148668595116119e-05,
+      "q_value": 0.025645049088436282,
+      "lift": 17.586206896551726,
+      "stated": true
+    },
+    {
+      "upstream": "bunny-net",
+      "downstream": "paperspace",
+      "n_u": 95,
+      "n_d": 241,
+      "hits": 6,
+      "p_null": 0.0078018575851393195,
+      "p_value": 0.00010828786521940391,
+      "q_value": 0.025645049088436282,
+      "lift": 8.095238095238095,
+      "stated": false
+    },
+    {
+      "upstream": "grafana-cloud",
+      "downstream": "alchemy",
+      "n_u": 476,
+      "n_d": 299,
+      "hits": 19,
+      "p_null": 0.009713297083539298,
+      "p_value": 0.00010779927066861816,
+      "q_value": 0.025645049088436282,
+      "lift": 4.10941475826972,
+      "stated": false
+    },
+    {
+      "upstream": "mailgun",
+      "downstream": "pandadoc",
+      "n_u": 140,
+      "n_d": 132,
+      "hits": 6,
+      "p_null": 0.00515406162464986,
+      "p_value": 9.753558879547408e-05,
+      "q_value": 0.025645049088436282,
+      "lift": 8.315217391304348,
+      "stated": true
+    },
+    {
+      "upstream": "npm",
+      "downstream": "aftership",
+      "n_u": 144,
+      "n_d": 239,
+      "hits": 6,
+      "p_null": 0.0051742919389978215,
+      "p_value": 0.00011627478176117206,
+      "q_value": 0.025645049088436282,
+      "lift": 8.052631578947368,
+      "stated": false
+    },
+    {
+      "upstream": "workos",
+      "downstream": "make",
+      "n_u": 51,
+      "n_d": 73,
+      "hits": 3,
+      "p_null": 0.0018069973087274126,
+      "p_value": 0.00011514553680974898,
+      "q_value": 0.025645049088436282,
+      "lift": 32.5531914893617,
+      "stated": false
+    },
+    {
+      "upstream": "digitalocean",
+      "downstream": "kraken",
+      "n_u": 178,
+      "n_d": 1419,
+      "hits": 24,
+      "p_null": 0.03523903943599912,
+      "p_value": 0.00014047400388594866,
+      "q_value": 0.029235749302343704,
+      "lift": 3.826195686151922,
+      "stated": false
+    },
+    {
+      "upstream": "mailgun",
+      "downstream": "omnisend",
+      "n_u": 140,
+      "n_d": 56,
+      "hits": 4,
+      "p_null": 0.0018347338935574228,
+      "p_value": 0.00014237392607354616,
+      "q_value": 0.029235749302343704,
+      "lift": 15.572519083969468,
+      "stated": true
+    },
+    {
+      "upstream": "twilio",
+      "downstream": "aircall",
+      "n_u": 9213,
+      "n_d": 321,
+      "hits": 145,
+      "p_null": 0.009531288907617752,
+      "p_value": 0.00015376228171071205,
+      "q_value": 0.03052181291957634,
+      "lift": 1.6512593783494103,
+      "stated": true
+    },
+    {
+      "upstream": "honeycomb",
+      "downstream": "smartrecruiters",
+      "n_u": 96,
+      "n_d": 145,
+      "hits": 5,
+      "p_null": 0.005351307189542483,
+      "p_value": 0.00017902950150116165,
+      "q_value": 0.033316271294981804,
+      "lift": 9.732824427480917,
+      "stated": false
+    },
+    {
+      "upstream": "netlify",
+      "downstream": "dialpad",
+      "n_u": 292,
+      "n_d": 215,
+      "hits": 11,
+      "p_null": 0.008125167875369326,
+      "p_value": 0.0001735346878838362,
+      "q_value": 0.033316271294981804,
+      "lift": 4.636363636363636,
+      "stated": false
+    },
+    {
+      "upstream": "akamai",
+      "downstream": "kraken",
+      "n_u": 236,
+      "n_d": 1577,
+      "hits": 28,
+      "p_null": 0.03984712529079429,
+      "p_value": 0.00024390134279017595,
+      "q_value": 0.04350760791461565,
+      "lift": 2.977481234361968,
+      "stated": false
+    },
+    {
+      "upstream": "github",
+      "downstream": "rippling",
+      "n_u": 606,
+      "n_d": 68,
+      "hits": 9,
+      "p_null": 0.002591729761211415,
+      "p_value": 0.00027763041154582613,
+      "q_value": 0.04350760791461565,
+      "lift": 5.730337078651686,
+      "stated": false
+    },
+    {
+      "upstream": "mongodb-cloud",
+      "downstream": "wiz",
+      "n_u": 219,
+      "n_d": 44,
+      "hits": 4,
+      "p_null": 0.0013698630136986301,
+      "p_value": 0.00025967961264689824,
+      "q_value": 0.04350760791461565,
+      "lift": 13.333333333333332,
+      "stated": false
+    },
+    {
+      "upstream": "netlify",
+      "downstream": "gandi",
+      "n_u": 292,
+      "n_d": 538,
+      "hits": 20,
+      "p_null": 0.017479183454203597,
+      "p_value": 0.00027620571890818457,
+      "q_value": 0.04350760791461565,
+      "lift": 3.9185555128697658,
+      "stated": false
+    },
+    {
+      "upstream": "twilio",
+      "downstream": "sparkpost",
+      "n_u": 9213,
+      "n_d": 219,
+      "hits": 107,
+      "p_null": 0.006672796112909508,
+      "p_value": 0.00027115491656048984,
+      "q_value": 0.04350760791461565,
+      "lift": 1.7405033011195101,
+      "stated": false
+    },
+    {
+      "upstream": "vercel",
+      "downstream": "circleci",
+      "n_u": 280,
+      "n_d": 449,
+      "hits": 15,
+      "p_null": 0.016407563025210084,
+      "p_value": 0.0002540096463011787,
+      "q_value": 0.04350760791461565,
+      "lift": 3.265044814340589,
+      "stated": false
+    },
+    {
+      "upstream": "mailgun",
+      "downstream": "greenhouse",
+      "n_u": 140,
+      "n_d": 280,
+      "hits": 8,
+      "p_null": 0.011820728291316526,
+      "p_value": 0.0002860027005374192,
+      "q_value": 0.043670412351290544,
+      "lift": 4.834123222748816,
+      "stated": true
+    },
+    {
+      "upstream": "github",
+      "downstream": "kraken",
+      "n_u": 606,
+      "n_d": 1416,
+      "hits": 47,
+      "p_null": 0.03750404452209927,
+      "p_value": 0.00032965116884220436,
+      "q_value": 0.04787982220622749,
+      "lift": 2.0679837805193686,
+      "stated": false
+    },
+    {
+      "upstream": "twilio",
+      "downstream": "jira-software",
+      "n_u": 9213,
+      "n_d": 325,
+      "hits": 137,
+      "p_null": 0.008683807833347167,
+      "p_value": 0.00032258019366326884,
+      "q_value": 0.04787982220622749,
+      "lift": 1.7124160580363708,
+      "stated": false
+    },
+    {
+      "upstream": "mongodb-cloud",
+      "downstream": "discord",
+      "n_u": 219,
+      "n_d": 265,
+      "hits": 9,
+      "p_null": 0.00977706150953532,
+      "p_value": 0.0003515949070574603,
+      "q_value": 0.049851135036361335,
+      "lift": 4.2032967032967035,
+      "stated": false
+    }
+  ]
+}

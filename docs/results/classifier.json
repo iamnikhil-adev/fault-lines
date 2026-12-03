@@ -1,0 +1,35 @@
+{
+  "train_items": 10000,
+  "epoch_loss": [
+    1.176185159444809,
+    0.3315428044557571,
+    0.20944212316274644
+  ],
+  "classes": 54,
+  "dev": {
+    "accuracy": 0.81,
+    "named_recall": 0.9230769230769231,
+    "named_precision": 0.7868852459016393,
+    "flagged_recall": 0.9206349206349206,
+    "items": 100
+  },
+  "stratum": {
+    "accuracy": 0.79,
+    "named_recall": 0.6666666666666666,
+    "named_precision": 0.25,
+    "flagged_recall": 0.16666666666666666,
+    "items": 100
+  },
+  "tune": {
+    "accuracy": 0.85,
+    "named_recall": 0.9659090909090909,
+    "named_precision": 0.8673469387755102,
+    "flagged_recall": 1.0,
+    "items": 100
+  },
+  "prefilter_recall_dev_plus_stratum": 0.7530864197530864,
+  "model_revision": "fd26df9c1e01",
+  "corpus_updates": 437967,
+  "encoder": "BAAI/bge-small-en-v1.5",
+  "device": "cuda"
+}

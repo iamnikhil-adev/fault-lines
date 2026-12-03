@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -120,3 +120,11 @@ assistant:
 # Seeded label samples (step 3.2). Run once, after the service list and data are final.
 samples:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.samples
+
+# Distilled classifier (step 3.7): train on the distillation labels, check on dev, run over the corpus.
+classifier:
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m analysis.run_classifier
+
+# Dependency map (step 4.3) at the frozen window; writes dependency_edge.
+map:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.run_map
