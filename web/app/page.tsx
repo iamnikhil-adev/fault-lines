@@ -11,14 +11,14 @@ function Strata() {
     [50, 70, "var(--s4)"],
     [120, 120, "var(--s1)"],
     [240, 280, "var(--s3)"],
-    [520, 12, "var(--id-3)"],
+    [520, 12, "var(--seam)"],
     [532, 90, "var(--s5)"],
     [622, 260, "var(--s2)"],
   ];
   const draw = (clip: string) => (
     <g clipPath={`url(#${clip})`}>
       {bands.map(([y, h, fill], i) => (
-        <rect key={i} x="0" y={y} width="1440" height={h} fill={fill} opacity={fill === "var(--id-3)" ? 0.28 : 1} />
+        <rect key={i} x="0" y={y} width="1440" height={h} fill={fill} opacity={fill === "var(--seam)" ? 0.28 : 1} />
       ))}
     </g>
   );

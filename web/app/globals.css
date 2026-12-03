@@ -1,29 +1,60 @@
-/* Design direction: docs/design-direction.md. Dark only; basalt ground, bone ink, reserved status hues. */
+/* Design direction: docs/design-direction.md. Night and day palettes, reserved status hues. */
 :root {
   color-scheme: dark;
-  --ground: #1d211c;
-  --raised: #262b24;
-  --higher: #2f352c;
-  --rule: #3b4237;
-  --ink: #ede6d8;
-  --ink-2: #b9b4a4;
-  --ink-3: #9a9686;
-  --minor: #fab219;
-  --major: #ec835a;
-  --critical: #d03b3b;
-  --id-1: #d55181;
-  --id-2: #199e70;
-  --id-3: #c98500;
-  --id-4: #0ca30c;
-  --s1: #232821;
-  --s2: #272c23;
-  --s3: #2c3227;
-  --s4: #30362a;
-  --s5: #343b2e;
+  /* Night: a blue-black ground, warm paper-white ink, four identity hues of one lightness. */
+  --ground: #14161b;
+  --raised: #1d2027;
+  --higher: #272b35;
+  --rule: #3a404d;
+  --ink: #f4f1ea;
+  --ink-2: #c5c2b9;
+  --ink-3: #9a9ca6;
+  --minor: #ffc145;
+  --major: #ff8552;
+  --critical: #ff5a5f;
+  --id-1: #f58ab5;
+  --id-2: #3fd9a4;
+  --id-3: #b5e061;
+  --id-4: #7fb7f0;
+  --s1: #181b21;
+  --s2: #1b1f26;
+  --s3: #1f232b;
+  --s4: #232830;
+  --s5: #282d36;
+  --seam: #ff8552;
+  --sun: #ffc145;
+  --sun-glow: rgb(255 193 69 / 0.35);
   --font-ui: var(--font-display), "Segoe UI", system-ui, sans-serif;
   --font-read: var(--font-serif), Georgia, "Times New Roman", serif;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  /* Day: warm paper, ink-black text, the same hues darkened until they pass 4.5:1. */
+  --ground: #faf6ee;
+  --raised: #ffffff;
+  --higher: #f0eadb;
+  --rule: #d3c9b3;
+  --ink: #1d1b17;
+  --ink-2: #4a463d;
+  --ink-3: #625c4f;
+  --minor: #9a6a00;
+  --major: #c2410c;
+  --critical: #c62828;
+  --id-1: #b8336f;
+  --id-2: #0b7f5e;
+  --id-3: #4f7a0c;
+  --id-4: #1f5fae;
+  --s1: #f5efe2;
+  --s2: #f1eada;
+  --s3: #ece4d1;
+  --s4: #e7dec9;
+  --s5: #e1d7bf;
+  --seam: #e8a33d;
+  --sun: #f5a524;
+  --sun-glow: rgb(245 165 36 / 0.4);
 }
 
 *,
@@ -433,7 +464,7 @@ a {
     background: var(--raised);
   }
   .btn:hover {
-    background: #fff;
+    background: var(--ink-2);
   }
   a:hover {
     text-decoration-color: var(--ink);

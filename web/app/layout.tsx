@@ -3,6 +3,8 @@ import { Bricolage_Grotesque, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import "./globals.css";
+import "./sky.css";
+import { SkyControls } from "./sky";
 
 const display = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -19,9 +21,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#1D211C",
-  colorScheme: "dark",
+  themeColor: "#14161B",
 };
+
+// Sets the theme before first paint: the saved choice, else the system's, else dark.
+const THEME_SCRIPT = `try{var t=localStorage.getItem("faultlines-theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme="dark"}`;
 
 const REPO = "https://github.com/iamnikhil-adev/fault-lines";
 
@@ -37,7 +41,10 @@ function Mark() {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${serif.variable}`}>
+    <html lang="en" className={`${display.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <a className="skip" href="#main">
           Skip to content
@@ -59,6 +66,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
                 Methods
               </Link>
             </nav>
+            <SkyControls />
           </div>
         </header>
         {children}
