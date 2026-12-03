@@ -1,77 +1,24 @@
 "use client";
 
 import { createPortal } from "react-dom";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
 const THEME_KEY = "faultlines-theme"; // the same key is read by the inline script in layout.tsx
-const SUN = 64; // px, matches .sun in sky.css
 
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const smooth = (a: number, b: number, x: number) => {
-  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
-  return t * t * (3 - 2 * t);
-};
-
-/** The light-switch cord in the header, plus the sun it controls and the scroll value the
- * parallax uses. One passive scroll listener, throttled to animation frames. */
+/** The light-switch cord in the header, plus the sun it controls. The sun and the parallax
+ * follow the scroll in CSS (sky.css), so no scroll handler runs here. */
 export function SkyControls() {
   const [theme, setTheme] = useState<Theme>("light");
   const [pulled, setPulled] = useState(false);
   const [setting, setSetting] = useState(false);
-  const sun = useRef<HTMLDivElement>(null);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     setMounted(true);
   }, []);
-
-  // Sun position and the parallax layers follow the scroll; both stop with reduced motion.
-  useEffect(() => {
-    let frame = 0;
-    const layers = document.querySelectorAll<HTMLElement>("[data-par]");
-    let room = 1;
-    const measure = () => {
-      room = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    };
-    const update = () => {
-      frame = 0;
-      if (reduced()) {
-        layers.forEach((el) => (el.style.transform = ""));
-        sun.current?.style.setProperty("--sun-y", "0px");
-        sun.current?.style.setProperty("--sun-o", "1");
-        return;
-      }
-      const p = Math.min(1, Math.max(0, window.scrollY / room));
-      // parallax: each layer moves at its own fraction of the scroll, by transform only
-      layers.forEach((el) => {
-        el.style.transform = `translate3d(0, ${(window.scrollY * Number(el.dataset.par)).toFixed(1)}px, 0)`;
-      });
-      const y = Math.round(p * (window.innerHeight - SUN - 16));
-      sun.current?.style.setProperty("--sun-y", `${y}px`);
-      sun.current?.style.setProperty("--sun-o", String(1 - smooth(0.9, 1, p)));
-    };
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const resize = () => {
-      measure();
-      queue();
-    };
-    measure();
-    update();
-    // the page grows as live rows load, so the height is re-read now and then, not per frame
-    const grow = setInterval(measure, 2000);
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", resize, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", resize);
-      clearInterval(grow);
-      cancelAnimationFrame(frame);
-    };
-  }, [mounted]);;
 
   const apply = useCallback((next: Theme) => {
     document.documentElement.dataset.theme = next;
@@ -120,7 +67,7 @@ export function SkyControls() {
           // outside the header: its backdrop filter would otherwise contain the fixed sun
           <>
             <div className="pour-level" aria-hidden="true" />
-            <div ref={sun} className={setting ? "sun setting" : "sun"} aria-hidden="true" />
+            <div className={setting ? "sun setting" : "sun"} aria-hidden="true" />
           </>,
           document.body,
         )}
