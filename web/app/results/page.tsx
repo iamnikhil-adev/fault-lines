@@ -133,10 +133,21 @@ export default function Results() {
           <a href={FILE("docs/models.md")}>models.md</a>.
         </p>
 
+        <h2>Retrieval and answers (draft, unverified)</h2>
+        <p>
+          On the 100 drafted questions (gold ids drafted from the data; the author has not yet
+          checked them): hybrid retrieval puts a gold update in the top 5 for 35 of 80 answerable
+          questions (43.8%; titles 53%, snippets 40%, &quot;is it upstream&quot; 35%). The assistant
+          answered 75 of the 80 and abstained on all 20 unanswerable questions. Only 31 of its 75
+          answers cite a gold update, so citation quality is not shown to be good; the 50-answer
+          faithfulness check is still to be done by hand. Script <code>rag/run_eval.py</code>,
+          output <a href={FILE("docs/results/rag-recall.json")}>rag-recall.json</a>.
+        </p>
+
         <h2>Not done yet</h2>
         <ul>
           <li>Prospective duration test on incidents collected since launch (too little time).</li>
-          <li>Retrieval and answer-faithfulness numbers: the 100-question set awaits the author&apos;s check.</li>
+          <li>The hand check of the question set and of 50 answers for faithfulness.</li>
           <li>Scoring the classifier and the fallback on the sealed test.</li>
         </ul>
         <p>

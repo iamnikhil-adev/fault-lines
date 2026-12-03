@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -128,3 +128,7 @@ classifier:
 # Dependency map (step 4.3) at the frozen window; writes dependency_edge.
 map:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.run_map
+
+# Retrieval recall@5 on the drafted eval set (step 5.2); the gold ids are unverified (H8).
+rag-eval:
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.run_eval
