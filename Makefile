@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -90,6 +90,10 @@ models:
 # Event clustering and shock bins on the loaded data (step 4.1); writes docs/results/events.json.
 events:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.run_events
+
+# Window choice by AUC of stated pairs (step 4.2); needs extractions (steps 3.5 to 3.7).
+window:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.run_deps
 
 # Final service list and aliases (step 2.1), after the full load; commit the two CSVs afterwards.
 services:
