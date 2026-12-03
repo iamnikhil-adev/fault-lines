@@ -5,9 +5,13 @@ about 250 status pages, measures which services' outages tend to follow another 
 estimates how long an open incident will last, and answers questions about past incidents with
 cited sources.
 
-**Status: work in progress.** The collector, the database, the local assistant and a first site
-are built. No analysis result has been computed yet; this page will link every number to the
-script that produced it once there are numbers. The plan is in [docs/PLAN.md](docs/PLAN.md), the
+**Status: work in progress.** The collector, the database, the local assistant and the site are
+built, and the first results exist. The pre-registered signal test (G3, `make g3-full`) found no
+pooled link between upstream and downstream outages on the full load (p = 0.42, lift 1.06), so the
+project continues as incident analytics, duration estimates and a cited assistant, not as a
+dependency map; see [docs/week1-gate.md](docs/week1-gate.md). Duration models are reported in
+[docs/results-draft.md](docs/results-draft.md), including where they lose to the baseline. The
+hand-labelled sets and the sealed test have not been scored yet. The plan is in [docs/PLAN.md](docs/PLAN.md), the
 decisions and open problems in [docs/decisions.md](docs/decisions.md), and per-step progress with
 times in [docs/PROGRESS.md](docs/PROGRESS.md). The pre-registered thresholds were committed before
 any analysis: [docs/preregistration.md](docs/preregistration.md).
@@ -16,9 +20,10 @@ any analysis: [docs/preregistration.md](docs/preregistration.md).
 
 | Part | Where | Notes |
 |---|---|---|
-| Live collector and edge API | Cloudflare Worker (free plan) | polls status pages every 30 minutes, in 30 shards (one a minute); `/v1/freshness`, `/v1/open-incidents` |
-| Live site | Vercel (free plan) | static page reading the edge API |
-| Live raw window | Neon Postgres (free plan) | written by the Worker, batched every 30 minutes |
+| Live collector | Appwrite Cloud function (free plan) | polls all status pages once an hour (the free plan allows nothing faster); writes a public row the site reads and the same upserts to Neon |
+| Backup collector and edge API | Cloudflare Worker (free plan) | 30 shards, one a minute; `/v1/freshness`, `/v1/open-incidents`; over its CPU limit on the free plan in a measured test, so kept as a backup, see [docs/host-options.md](docs/host-options.md) |
+| Live site | Vercel (free plan) | static pages (live view, map, services, methods) reading the Appwrite row, with the Worker as fallback |
+| Live raw window | Neon Postgres (free plan) | written by both collectors |
 | Full history, analysis, models, LLM, assistant | a local Linux VM (WSL2) | Postgres 16 with pgvector, Redis, an 8 GB GPU |
 | Daily dataset publication | GitHub Actions | derived snapshot as a release asset, freshness check |
 
