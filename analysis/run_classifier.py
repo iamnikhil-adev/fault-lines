@@ -14,6 +14,7 @@ import hashlib
 import json
 import os
 import random
+import sys
 from typing import Any
 
 import psycopg
@@ -32,6 +33,9 @@ EPOCHS, LR, BATCH = 3, 3e-5, 32
 MODEL, VERSION = "distilled-bge-small", "clf1"
 WEIGHTS = ROOT / "data" / "models" / "clf1.pt"
 OUT = ROOT / "docs" / "results" / "classifier.json"
+CANDIDATE_OUT = ROOT / "docs" / "results" / "classifier-candidate.json"
+EXTRA_HUMAN = "--extra-human" in sys.argv  # learning loop: add weekly human labels to training
+CANDIDATE = "--candidate" in sys.argv  # learning loop: train and score only
 
 
 def to_class(name: str, classes: list[str]) -> int:
@@ -57,6 +61,14 @@ def main() -> None:
         ).fetchall()
         texts = [b for _, _, b in train]
         labels = [to_class(fill(n, b, s), classes) for n, s, b in train]
+        if EXTRA_HUMAN:  # the weekly human-checked labels join training; the dev gate never does
+            for h, b in db.execute(
+                "select l.fields_jsonb->>'upstream_named', u.body from label l"
+                " join incident_update u on u.uid = l.update_uid"
+                " where l.split = 'weekly' and l.round = 1"
+            ):
+                texts.append(b)
+                labels.append(to_class(h, classes))
         held = {
             split: db.execute(
                 "select l.fields_jsonb->>'upstream_named', u.body from label l"
@@ -85,6 +97,10 @@ def main() -> None:
     result["prefilter_recall_dev_plus_stratum"] = clf.score(
         [t for t, _ in dev_stratum], pred, n_prov
     ).flagged_recall
+    if CANDIDATE:  # score only: nothing is saved or written to the corpus
+        CANDIDATE_OUT.write_text(json.dumps(result, indent=2, default=float) + "\n")
+        print(CANDIDATE_OUT.read_text())
+        return
     WEIGHTS.parent.mkdir(parents=True, exist_ok=True)
     torch.save(model.state_dict(), WEIGHTS)
     revision = hashlib.sha256(WEIGHTS.read_bytes()).hexdigest()[:12]

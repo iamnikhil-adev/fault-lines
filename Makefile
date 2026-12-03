@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -132,3 +132,21 @@ map:
 # Retrieval recall@5 on the drafted eval set (step 5.2); the gold ids are unverified (H8).
 rag-eval:
 	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.run_eval
+
+# Learning loop (docs/decisions.md 2026-12-03). Keys: GEMINI_API_KEY and XAI_API_KEY, environment only.
+loop-ready:
+	$(UV_RUN) python -m analysis.learning ready
+loop-prelabel:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.learning prelabel
+loop-sample:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.learning sample
+loop-report:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.learning report $(WEEK)
+loop-gate:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.learning gate
+loop-retrain:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) --group ml python -m analysis.learning retrain
+loop-models:
+	$(UV_RUN) python -m analysis.learning models
+loop-resume:
+	$(UV_RUN) python -m analysis.learning resume

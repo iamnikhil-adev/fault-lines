@@ -79,3 +79,6 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 - [ ] 7.5 Demo video and write-up
 - [ ] 7.6 Feedback (H10)
 - [ ] 7.7 Final audit. 12-03 part: gitleaks over the full history (133 commits): no leaks; the other audit items are open
+
+## Learning loop (added 12-03)
+- [ ] L.1 Gemini/Grok pre-label loop built and tested with fake providers (analysis/learning, tests/test_learning*.py); site-ready gate passes (flag written 12-03 17:16 UTC: site 200, collector 0.4 h old, 4.6 tests pass); gate baseline dev recall 92.3%. NOT ticked: waits for the builder to create GEMINI_API_KEY (and XAI_API_KEY), run `make loop-models`, and register the FaultLinesWeeklyReview task; no live labelling has run
