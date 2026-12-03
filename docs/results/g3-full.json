@@ -1,0 +1,264 @@
+{
+  "seed": 20261201,
+  "window_min": 60,
+  "clusters_available": 1262,
+  "clusters_sampled": [
+    {
+      "service": "bitbucket",
+      "start_min": 26688939
+    },
+    {
+      "service": "grafana-cloud",
+      "start_min": 27082607
+    },
+    {
+      "service": "bitbucket",
+      "start_min": 26711141
+    },
+    {
+      "service": "twilio",
+      "start_min": 27033577
+    },
+    {
+      "service": "python-infrastructure",
+      "start_min": 26889274
+    },
+    {
+      "service": "mongodb-cloud",
+      "start_min": 26781998
+    },
+    {
+      "service": "sentry",
+      "start_min": 26334160
+    },
+    {
+      "service": "netlify",
+      "start_min": 26437823
+    },
+    {
+      "service": "bitbucket",
+      "start_min": 27011922
+    },
+    {
+      "service": "twilio",
+      "start_min": 26682136
+    },
+    {
+      "service": "snowflake",
+      "start_min": 27417638
+    },
+    {
+      "service": "grafana-cloud",
+      "start_min": 26136874
+    },
+    {
+      "service": "sentry",
+      "start_min": 27899366
+    },
+    {
+      "service": "render",
+      "start_min": 26819156
+    },
+    {
+      "service": "bitbucket",
+      "start_min": 26487540
+    },
+    {
+      "service": "linode",
+      "start_min": 27326368
+    },
+    {
+      "service": "twilio",
+      "start_min": 26777213
+    },
+    {
+      "service": "twilio",
+      "start_min": 28149977
+    },
+    {
+      "service": "vonage",
+      "start_min": 28335863
+    },
+    {
+      "service": "vercel",
+      "start_min": 28216089
+    }
+  ],
+  "shock_excluded": [
+    {
+      "service": "linode",
+      "start_min": 27326368
+    },
+    {
+      "service": "sentry",
+      "start_min": 27899366
+    }
+  ],
+  "downstreams": [
+    "1password",
+    "acquia",
+    "activecampaign",
+    "adjust",
+    "aftership",
+    "aha",
+    "aircall",
+    "apify",
+    "apigee",
+    "appcues",
+    "aptible",
+    "asana",
+    "atlassian-developer",
+    "aweber",
+    "bandwidth",
+    "bigcommerce",
+    "bird",
+    "bitrise",
+    "box",
+    "branch",
+    "braze",
+    "buildkite",
+    "callrail",
+    "canva",
+    "chargebee",
+    "circleci",
+    "close",
+    "cloudinary",
+    "cloudways",
+    "coda",
+    "codecov",
+    "codefresh",
+    "coinbase",
+    "confluent",
+    "contentful",
+    "copper",
+    "coralogix",
+    "coursera",
+    "coveralls",
+    "cypress-cloud",
+    "dialpad",
+    "discord",
+    "doppler",
+    "drip",
+    "dropbox",
+    "dropbox-sign",
+    "duo",
+    "duolingo",
+    "dwolla",
+    "easypost",
+    "egnyte",
+    "elastic-cloud",
+    "engine-yard",
+    "equinix-metal",
+    "expensify",
+    "expo",
+    "figma",
+    "filestack",
+    "float",
+    "front",
+    "fullstory",
+    "gemini-exchange",
+    "gorgias",
+    "greenhouse",
+    "guru",
+    "gusto",
+    "hackerone",
+    "harness",
+    "harvest",
+    "heap",
+    "help-scout",
+    "hotjar",
+    "hubspot",
+    "imgix",
+    "imperva",
+    "infura",
+    "instructure-canvas",
+    "iterable",
+    "jfrog",
+    "jumpcloud",
+    "kajabi",
+    "kaltura",
+    "kinsta",
+    "klaviyo",
+    "kraken",
+    "kustomer",
+    "launchdarkly",
+    "lever",
+    "lightstep",
+    "liquid-web",
+    "loggly",
+    "logrocket",
+    "logz-io",
+    "mailjet",
+    "mapbox",
+    "medium",
+    "mezmo",
+    "mural",
+    "mux",
+    "olark",
+    "onfido",
+    "opsgenie",
+    "optimizely",
+    "pandadoc",
+    "pantheon",
+    "paperspace",
+    "patreon",
+    "pendo",
+    "percy",
+    "ping-identity",
+    "plivo",
+    "postman",
+    "productboard",
+    "pubnub",
+    "qualys",
+    "quickbooks",
+    "radar",
+    "rapid7",
+    "readme",
+    "reddit",
+    "sanity",
+    "scout-apm",
+    "segment",
+    "shippo",
+    "shipstation",
+    "shopify",
+    "shortcut",
+    "sift",
+    "sinch",
+    "smartrecruiters",
+    "smartsheet",
+    "smarty",
+    "snyk",
+    "sparkpost",
+    "squarespace",
+    "stitch",
+    "stream",
+    "sucuri",
+    "taxjar",
+    "teamwork",
+    "tenable",
+    "thinkific",
+    "tidio",
+    "trackjs",
+    "travis-ci",
+    "trello",
+    "typeform",
+    "upcloud",
+    "uploadcare",
+    "vimeo",
+    "webflow",
+    "workato",
+    "xero",
+    "xmatters",
+    "yotpo",
+    "zuora"
+  ],
+  "n": 2808,
+  "hits": 22,
+  "p_null": 0.007388900105435538,
+  "p_value": 0.42353504164346345,
+  "overdispersed": true,
+  "shifts": 254,
+  "lift": 1.0603415559772298,
+  "excess_hits": 1.2519685039370074,
+  "pass": false
+}

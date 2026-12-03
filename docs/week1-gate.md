@@ -78,6 +78,18 @@ cascade. The map shows the edges that pass, or says that none passed. The full 2
 (step 2.4) will be tested under the same pre-registered rule, and that result is reported
 whichever way it falls.
 
+### G3 on the full load (run 2026-12-03, same pre-registered rule)
+
+`python -m analysis.g3 --full`, output `results/g3-full.json`, seed 20261201, window 60 minutes, unchanged.
+Data: the full load (271 services, 134,837 incidents), 156 downstream services, 20 sampled upstream clusters of 1,262 available (2 excluded as shocks).
+
+| Pairs tested (n) | Hits | Null rate | p (one-sided) | Lift | Excess hits | Dispersion | Pass |
+|---|---|---|---|---|---|---|---|
+| 2,808 | 22 | 0.0074 | **0.424** | 1.06 | +1.3 | overdispersed | **no** |
+
+22 downstream incident starts followed the sampled upstream clusters inside the window, where about 20.7 were expected from the shifted-week null. The pooled test again shows no signal (G3 fails on the full set too). The fallback product stays in force. Nothing was changed after seeing the result. The per-pair dependency map (step 4.3) is a separate pre-registered test and has not been run.
+
+
 ## G2 Keyword prefilter: pass
 
 `python -m tools.labeller.g2` (queue) and `--report` (precision), 2026-12-02, on the 77-service
