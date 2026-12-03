@@ -5,8 +5,8 @@ Recovered means the model answered that same provider. Precision and the populat
 figures are reported beside it (dev = 60 keyword hits + 40 others, drawn from a frame whose real
 mix is in docs/results/samples.json). Called by `make g4` and tests/test_g4.py.
 
-Usage: python -m analysis.g4 extract   (run the model on the dev items first, needs ollama)
-       python -m analysis.g4           (DATABASE_URL; after the dev set is labelled, round 1)
+Usage: python -m analysis.g4 extract [split]   (run the model on a labelled queue, needs ollama)
+       python -m analysis.g4 [score] [split]    (DATABASE_URL; split dev by default, round 1)
 """
 
 import json
@@ -72,12 +72,12 @@ def score(items: Sequence[Item], population_hit_share: float | None = None) -> d
     return out
 
 
-def extract_dev(url: str) -> None:
-    """Run the frozen prompt over the 100 dev items (resumable: finished ones are skipped)."""
+def extract_split(url: str, split: str) -> None:
+    """Run the current prompt over a labelled queue (resumable: finished ones are skipped)."""
     from analysis.distill import tracked_providers
     from analysis.extract import extract_one, ollama_chat
 
-    dev = json.loads((ROOT / "data" / "labelling" / "dev.json").read_text())["items"]
+    dev = json.loads((ROOT / "data" / "labelling" / f"{split}.json").read_text())["items"]
     providers = list(tracked_providers())
     with psycopg.connect(url, autocommit=True) as connection:
         for n, uid in enumerate(dev, 1):
@@ -88,8 +88,9 @@ def extract_dev(url: str) -> None:
 
 def main() -> None:
     url = os.environ.get("DATABASE_URL") or DEFAULT_URL
+    split = sys.argv[2] if len(sys.argv) > 2 else "dev"
     if len(sys.argv) > 1 and sys.argv[1] == "extract":
-        return extract_dev(url)
+        return extract_split(url, split)
     with psycopg.connect(url) as connection:
         rows = connection.execute(
             "select l.fields_jsonb->>'upstream_named', coalesce(e.upstream_named, 'missing'),"
@@ -98,11 +99,11 @@ def main() -> None:
             " join incident i on i.uid = u.incident_uid"
             " left join extraction e on e.update_uid = l.update_uid"
             " and e.model_revision = %s and e.prompt_version = %s"
-            " where l.split = 'dev' and l.round = 1",
-            (MODEL_REVISION, PROMPT_VERSION),
+            " where l.split = %s and l.round = 1",
+            (MODEL_REVISION, PROMPT_VERSION, split),
         ).fetchall()
     if not rows:
-        raise SystemExit("no dev labels (round 1) yet: label the dev set first (H7)")
+        raise SystemExit(f"no {split} labels (round 1) yet: label that set first (H7)")
     summary = json.loads(SAMPLES.read_text()) if SAMPLES.exists() else {}
     hits, total = summary.get("frame_keyword_hits"), summary.get("frame_updates")
     items = [(h, m, bool(named_providers(body, slug))) for h, m, slug, body in rows]

@@ -1,20 +1,19 @@
 {
   "items": 100,
-  "unclear_left_out": 4,
-  "positives": 52,
-  "recovered": 38,
-  "recall": 0.7307692307692307,
-  "model_named": 45,
-  "model_named_correctly": 38,
-  "precision": 0.8444444444444444,
-  "wrong_provider": 2,
+  "unclear_left_out": 0,
+  "positives": 3,
+  "recovered": 1,
+  "recall": 0.3333333333333333,
+  "model_named": 2,
+  "model_named_correctly": 1,
+  "precision": 0.5,
+  "wrong_provider": 0,
   "missed_as": {
-    "unknown": 2,
-    "none": 10
+    "none": 2
   },
   "pass": false,
-  "reweighted_recall": 0.36312048118328855,
-  "reweighted_precision": 0.3891510330974811,
+  "reweighted_recall": 0.3333333333333333,
+  "reweighted_precision": 0.5,
   "model_revision": "500a1f067a9f",
   "prompt_version": "v2"
 }
