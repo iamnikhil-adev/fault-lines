@@ -102,6 +102,12 @@ def later_stage(name: str) -> Callable[[Connection], str]:
     return run
 
 
+def publish_stage(vm: Connection) -> str:
+    from analysis.publish import stage
+
+    return stage(vm)
+
+
 def analysis_stage(vm: Connection) -> str:
     from analysis.score_open import stage  # torch only when the stage runs
 
@@ -113,7 +119,7 @@ STAGES: dict[str, Callable[[Connection], str]] = {
     "extract (3.6)": later_stage("extract"),
     "embed (5.1)": later_stage("embed"),
     "analysis (4.6)": analysis_stage,
-    "publish (4.7)": later_stage("publish"),
+    "publish (4.7)": publish_stage,
 }
 
 

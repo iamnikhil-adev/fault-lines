@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -68,6 +68,11 @@ g3-full:
 # Pull from Neon, run the later stages, write a release (step 2.7). Needs NEON_READONLY_URL.
 sync:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.sync
+
+# Release asset with the models and the edge summary (step 4.7); needs gh logged in.
+publish:
+	mkdir -p data/release && $(UV_RUN) python -m analysis.publish > data/release/files.txt
+	tag=$$(head -1 data/release/files.txt); gh release view "$$tag" >/dev/null 2>&1 || gh release create "$$tag" --title "Models and edges $$tag" --notes "sha256 of every file in manifest.json"; gh release upload "$$tag" $$(tail -1 data/release/files.txt) --clobber
 
 # Nightly dump plus the encrypted offsite copy (step 2.8), and the restore test.
 backup:
