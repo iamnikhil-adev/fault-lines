@@ -1,0 +1,11 @@
+{
+  "n": 21,
+  "coverage_80": 0.667,
+  "below_p10": 0.286,
+  "above_p90": 0.048,
+  "median_abs_error_p50_min": 2399.5,
+  "median_actual_min": 1453.9,
+  "model_version": "hazard-net-1",
+  "predicted_from": "2026-12-03T16:42:20.403263+00:00",
+  "predicted_to": "2026-12-05T21:30:24.568534+00:00"
+}

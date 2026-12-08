@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -68,6 +68,10 @@ g3-full:
 # Pull from Neon, run the later stages, write a release (step 2.7). Needs NEON_READONLY_URL.
 sync:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.sync
+
+# Prospective duration test (step 7.2): live predictions against how the incidents ended.
+prospective:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.prospective
 
 # Release asset with the models and the edge summary (step 4.7); needs gh logged in.
 publish:

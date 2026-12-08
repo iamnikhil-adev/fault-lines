@@ -11,7 +11,7 @@ winuser=$(cmd.exe /c "echo %USERNAME%" 2>/dev/null | tr -d '\r')
 repo="${BACKUP_REPO:-/mnt/c/Users/$winuser/faultlines-backups}"
 db="${BACKUP_DB:-faultlines}"
 keep=14
-recipient="${AGE_RECIPIENT:-$(grep -m1 '^AGE_RECIPIENT=' "$root/.env" | cut -d= -f2-)}"
+recipient="${AGE_RECIPIENT:-$(grep -m1 '^AGE_RECIPIENT=' "$root/.env" | cut -d= -f2- | tr -d '\r')}"
 [ -n "$recipient" ] || { echo "AGE_RECIPIENT is empty" >&2; exit 1; }
 
 mkdir -p "$dumps"
