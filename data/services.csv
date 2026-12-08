@@ -16,7 +16,7 @@ anthropic,Anthropic,upstream,ai,https://status.claude.com,statuspage,45,2023-03,
 api-video,api.video,downstream,dev-tools,https://status.api.video,statuspage,84,2019-12,0.42
 apify,Apify,downstream,dev-tools,https://status.apify.com,statuspage,117,2017-03,0.429
 apigee,Apigee,downstream,dev-tools,https://status.apigee.com,statuspage,153,2014-03,0.358
-appcues,Appcues,downstream,saas,https://status.appcues.com,statuspage,125,2016-07,0.375
+appcues,Appcues,downstream,saas,https://status.appcues.com,statuspage,125,2016-07,0.374
 appsflyer,AppsFlyer,downstream,saas,https://status.appsflyer.com,statuspage,70,2021-02,0.429
 aptible,Aptible,downstream,infra,https://status.aptible.com,statuspage,150,2014-06,0.387
 asana,Asana,downstream,collaboration,https://status.asana.com,statuspage,113,2017-07,0.453
@@ -98,6 +98,7 @@ fullstory,FullStory,downstream,analytics,https://status.fullstory.com,statuspage
 gandi,Gandi,downstream,infra,https://status.gandi.net,statuspage,85,2019-11,0.397
 gemini-exchange,Gemini Exchange,downstream,finance,https://status.gemini.com,statuspage,110,2017-10,0.337
 github,GitHub,upstream,code-hosting,https://www.githubstatus.com,statuspage,202,2010-02,0.283
+google-cloud,Google Cloud,upstream,cloud,https://status.cloud.google.com,gcp,60,2021-12,0.353
 gorgias,Gorgias,downstream,support,https://status.gorgias.com,statuspage,115,2017-05,0.429
 grafana-cloud,Grafana Cloud,upstream,observability,https://status.grafana.com,statuspage,111,2017-09,0.405
 greenhouse,Greenhouse,downstream,hr,https://status.greenhouse.io,statuspage,161,2013-07,0.414
@@ -219,7 +220,7 @@ smartsheet,Smartsheet,downstream,collaboration,https://status.smartsheet.com,sta
 smarty,Smarty,downstream,dev-tools,https://status.smarty.com,statuspage,143,2015-01,0.386
 snowflake,Snowflake,upstream,database,https://status.snowflake.com,statuspage,79,2020-05,0.377
 snyk,Snyk,downstream,security,https://status.snyk.io,statuspage,121,2016-11,0.435
-socket,Socket,downstream,security,https://status.socket.dev,statuspage,34,2024-02,0.41
+socket,Socket,downstream,security,https://status.socket.dev,statuspage,34,2024-02,0.404
 sonatype,Sonatype,downstream,packages,https://status.sonatype.com,statuspage,69,2021-03,0.468
 spacelift,Spacelift,downstream,infra,https://spacelift.statuspage.io,statuspage,84,2019-12,0.378
 sparkpost,SparkPost,downstream,messaging,https://status.sparkpost.com,statuspage,127,2016-05,0.409
@@ -231,7 +232,7 @@ stream,Stream,downstream,messaging,https://status.getstream.io,statuspage,145,20
 substack,Substack,downstream,saas,https://substack.statuspage.io,statuspage,83,2020-01,0.434
 sucuri,Sucuri,downstream,infra,https://status.sucuri.net,statuspage,129,2016-03,0.419
 surveymonkey,SurveyMonkey,downstream,forms,https://status.surveymonkey.com,statuspage,77,2020-07,0.42
-svix,Svix,downstream,dev-tools,https://status.svix.com,statuspage,64,2021-08,0.426
+svix,Svix,downstream,dev-tools,https://status.svix.com,statuspage,64,2021-08,0.424
 taxjar,TaxJar,downstream,saas,https://status.taxjar.com,statuspage,135,2015-09,0.388
 teamwork,Teamwork,downstream,saas,https://status.teamwork.com,statuspage,107,2018-01,0.469
 teleport,Teleport,downstream,infra,https://status.teleport.sh,statuspage,65,2021-07,0.383

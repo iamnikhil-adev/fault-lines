@@ -51,4 +51,15 @@ def test_only_plain_text_aliases_of_included_providers_become_rows() -> None:
 
 def test_ticked_hosts_in_the_review_files_are_the_cleared_ones() -> None:
     cleared = cleared_slugs("docs/terms-review.md", "docs/terms-review-rest.md")
-    assert len(cleared) == 270 and {"github", "twilio", "hubspot"} <= cleared
+    assert len(cleared) == 271 and {"github", "twilio", "hubspot", "google-cloud"} <= cleared
+
+
+def test_google_cloud_counts_as_collected_but_aws_does_not() -> None:
+    rows, left_out = decide(
+        [cand("google-cloud", "upstream", "gcp"), cand("amazon-web-services", "upstream", "aws")],
+        {"google-cloud": depth(60), "amazon-web-services": depth(60)},
+        {"google-cloud", "amazon-web-services"},
+        {},
+    )
+    assert [r["slug"] for r in rows] == ["google-cloud"]
+    assert "platform aws" in left_out[0][1]

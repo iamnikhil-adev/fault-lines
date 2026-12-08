@@ -6,6 +6,8 @@ PLAN 3.5: terms are checked per host. Tick a host once you have read its terms a
 
 Cloud feeds (no terms link collected here): amazon-web-services, google-cloud.
 
+- [x] **google-cloud** https://status.cloud.google.com — cleared 2026-12-08 by the builder in chat ("Yes, clear it"); history from its public incident pages at 1 request per second. AWS and Azure stay uncleared and out.
+
 - [x] **1password** https://status.1password.com
   - [Terms of Service](https://policies.google.com/terms)
   - [Cloud Terms of Service](https://www.atlassian.com/legal/cloud-terms-of-service)

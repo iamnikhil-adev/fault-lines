@@ -21,6 +21,7 @@ from analysis.keywords import ALIASES
 from analysis.language import is_english
 from collector.load import DEFAULT_URL
 from collector.probe_candidates import ROOT
+from collector.probe_history import months_between
 
 MIN_MONTHS = {"upstream": 12, "downstream": 24}
 SAMPLE_TEXTS = 400  # incident titles and first updates read per service for the language check
@@ -28,6 +29,8 @@ FIELDS = [
     "slug", "name", "role", "category", "status_url", "platform", "months_history",
     "earliest_month", "english_share",
 ]  # fmt: skip
+# gcp: no live feed, its history pages are parsed by collector/gcp_html.py (`make gcp-history`)
+COLLECTED = {"statuspage", "gcp"}
 REGEX_CHARS = re.compile(r"[\\^$.|?*+()\[\]{}]")
 
 
@@ -53,7 +56,7 @@ def decide(
     left_out: list[tuple[str, str]] = []
     for c in candidates:
         slug, role = c["slug"], c["role"]
-        if c["platform"] != "statuspage":
+        if c["platform"] not in COLLECTED:
             left_out.append((slug, f"platform {c['platform']} is not collected (PLAN 3.1)"))
             continue
         d = depth.get(slug)
@@ -113,6 +116,22 @@ def main() -> None:
         depth = {r["slug"]: r for r in csv.DictReader(f)}
     cleared = cleared_slugs("docs/terms-review.md", "docs/terms-review-rest.md")
     with psycopg.connect(url) as connection:
+        for (
+            c
+        ) in candidates:  # hosts the Statuspage probe never saw: depth from the loaded incidents
+            if c["platform"] in COLLECTED and c["slug"] not in depth:
+                row = connection.execute(
+                    "select min(created_at), now() from incident where service_slug = %s",
+                    (c["slug"],),
+                ).fetchone()
+                if row and row[0]:
+                    first, now = row
+                    months = months_between((first.year, first.month), (now.year, now.month))
+                    depth[c["slug"]] = {
+                        "months_history": str(months),
+                        "result": "ok",
+                        "earliest_month": f"{first:%Y-%m}",
+                    }
         english = {
             slug: is_english(
                 row[0]
