@@ -19,7 +19,7 @@ cited sources.
   median) but the gain is small, and the XGBoost AFT loses to the baseline on error and interval
   coverage.
 
-All numbers, baselines and losses: [docs/results-draft.md](docs/results-draft.md) and the site's
+All numbers, baselines and losses: [docs/results-draft.md](docs/results-draft.md) (each figure's command, script and output: [docs/results/SOURCES.md](docs/results/SOURCES.md)) and the site's
 Results page (`web/app/results`). Not done: the prospective duration test and the hand check of
 the 100-question set and of answer faithfulness (draft figures: recall@5 43.8%, 20 of 20
 unanswerable questions abstained), `make reproduce`, and the

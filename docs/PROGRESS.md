@@ -74,8 +74,8 @@ Times are IST wall-clock. Finish times come from commit timestamps; start times 
 ## Phase 7. Hardening and release
 - [ ] 7.1 Sealed test scoring. 12-03: the extraction (LLM v5) was scored once on the sealed test (77.1%); the classifier and fallback were not, because the lead froze test after G4 failed; NOT ticked
 - [ ] 7.2 Prospective duration test
-- [ ] 7.3 Results page and README. 12-03 part: README and the Results page state the failed gates and the baselines; not every number is linked to a script yet, and `make reproduce` does not exist; NOT ticked
-- [ ] 7.4 `make reproduce`
+- [ ] 7.3 Results page and README. 12-03 part: README and the Results page state the failed gates and the baselines; 12-08: docs/results/SOURCES.md gives each headline figure's command, script and output, linked from the README; the Results page itself does not link each number, and `make reproduce` does not exist; NOT ticked
+- [ ] 7.4 `make reproduce` — blocked: it must start from the published derived snapshot, which waits for step 4.7 (publishing is the builder's call)
 - [ ] 7.5 Demo video and write-up
 - [ ] 7.6 Feedback (H10)
 - [ ] 7.7 Final audit. 12-03 part: gitleaks over the full history (133 commits): no leaks; the other audit items are open
