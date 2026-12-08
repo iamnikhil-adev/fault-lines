@@ -1,6 +1,6 @@
 # Hand checks of dependency edges (step 4.3)
 
-Map: `docs/results/dependency_map.json` (W = 60 minutes, 5,955 tested pairs, 42 edges at FDR 5%).
+Map: the 12-03 `docs/results/dependency_map.json` (W = 60 minutes, 5,955 tested pairs, 42 edges at FDR 5%). The 12-08 rerun on 270 services (Google Cloud added, plus the incidents synced since) has 65 edges of 6,188 pairs; its new edges are not hand-checked.
 A check asks whether public documentation shows the downstream relying on, or being run by the same
 owner as, the upstream. Searched 2026-12-03; only the first three search results of each query were
 read, so "not documented" means "not found in that look", not "no dependency".

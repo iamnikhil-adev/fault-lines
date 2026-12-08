@@ -167,9 +167,9 @@
         main .tile:nth-child(-n + 8),
         main .dir-link:nth-child(-n + 8),
         main section > .wrap > h2,
-        main .defs > :nth-child(-n + 6),
-        main .prose > :nth-child(-n + 8)
+        main .defs > :nth-child(-n + 6)
       ) {
+      /* not .prose: reading text mid-fade fails WCAG contrast (axe flagged /methods) */
       animation: pour linear backwards;
       animation-timeline: view();
       animation-range: entry 0% entry 60%;

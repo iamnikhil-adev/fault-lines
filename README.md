@@ -9,7 +9,7 @@ cited sources.
 
 - **G3 (is there an upstream-to-downstream signal?):** failed on the full load (p = 0.42, lift
   1.06). The project is therefore incident analytics, duration estimates and a cited assistant.
-  The dependency map (42 edges at a 5% false discovery rate, window 60 minutes) is exploratory,
+  The dependency map (65 edges of 6,188 pairs at a 5% false discovery rate, window 60 minutes) is exploratory,
   and several of its strongest edges join products of one company.
 - **G4 (does the local model name the upstream?):** failed on the sealed test set, 77.1% recall
   against the 80% line (95.5% precision). The extraction used downstream is the model plus a

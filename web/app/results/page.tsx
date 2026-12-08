@@ -104,10 +104,11 @@ export default function Results() {
         <h2>Dependency map (exploratory)</h2>
         <p>
           Window 60 minutes, chosen by the AUC of provider-stated pairs (0.644, against 0.631 at 15
-          minutes and 0.625 at 30). 5,955 pairs tested; 42 pass a 5% false discovery rate. On
-          shifted real series nothing passes (0 of 5,955; 2.5% below p = 0.05, as expected). In
-          2024 to 2026, 27 of the 42 edges are also individually significant, and stated pairs rank
-          above unstated ones with AUC 0.643. Hand check of the top 20 edges against public
+          minutes and 0.625 at 30). 6,188 pairs tested (270 services, Google Cloud included);
+          65 pass a 5% false discovery rate. On shifted real series nothing passes (0 of 6,188; 2.5%
+          below p = 0.05, as expected). In 2024 to 2026, 44 of the 65 edges are also individually
+          significant, and stated pairs rank above unstated ones with AUC 0.632. Hand check of the
+          top 20 edges of the earlier 42-edge map against public
           documentation: 4 are documented technical dependencies, 2 documented but not
           service-critical uses, 6 are products of one owner, and 8 have no documentation found
           ({" "}

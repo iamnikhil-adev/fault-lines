@@ -14,9 +14,10 @@ if [ -f "$stamp" ] && [ $(($(date +%s) - $(stat -c %Y "$stamp"))) -lt $((20 * 36
   exit 0
 fi
 cd "$root"
-# .env values hold & and ?, so read them as text instead of sourcing the file
-NEON_READONLY_URL=$(grep -m1 '^NEON_READONLY_URL=' .env | cut -d= -f2-)
-DATABASE_URL=$(grep -m1 '^DATABASE_URL=' .env | cut -d= -f2-)
+# .env values hold & and ?, so read them as text instead of sourcing the file;
+# tr drops the CR a Windows editor leaves (libpq then rejects channel_binding=require\r)
+NEON_READONLY_URL=$(grep -m1 '^NEON_READONLY_URL=' .env | cut -d= -f2- | tr -d '\r')
+DATABASE_URL=$(grep -m1 '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '\r')
 export NEON_READONLY_URL DATABASE_URL
 echo "$(date -Is) sync started" >>"$log"
 if make sync >>"$log" 2>&1; then

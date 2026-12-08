@@ -15,8 +15,9 @@ Cloudflare Worker as backup, mirrored into a local Postgres for analysis by `mak
   0.610 (the provider's own median), with 80% intervals that hold their coverage (0.74 to 0.79 by
   bin). Open incidents are scored at each sync with the remaining time given how long they have
   already run.
-- *Co-failure map.* A week-shift null with one Benjamini-Hochberg pass over 5,955 service pairs
-  keeps 42 edges; on shifted (null) series it rejects none. Of 20 edges checked by hand, 4 are
+- *Co-failure map.* A week-shift null with one Benjamini-Hochberg pass over 6,188 service pairs
+  keeps 65 edges; on shifted (null) series it rejects none. Of 20 edges checked by hand (on the
+  earlier 42-edge map), 4 are
   documented dependencies and 6 share an owner; 8 have no public explanation.
 
 **What did not.**

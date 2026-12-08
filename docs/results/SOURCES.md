@@ -14,8 +14,8 @@ labels, the sealed test ids or the local model.
 | Distilled classifier, dev | named recall 92.3%, precision 78.7% | `make classifier` (*builder only*: GPU) | `analysis/run_classifier.py` | `docs/results/classifier.json` |
 | Duration models, test C-index | hazard net 0.647, XGBoost AFT 0.635, provider median 0.610 | `make models` | `analysis/run_models.py` | `docs/results-draft.md` ("Duration models") |
 | Co-failure window | W = 60 min (AUC 0.644; 15 min 0.631, 30 min 0.625) | `make window` | `analysis/run_deps.py` | `docs/results/window.json` |
-| Dependency map | 42 edges of 5,955 pairs; calibration 0 rejected | `make map` | `analysis/run_map.py` | `docs/results/dependency_map.json` |
-| Edge hand check | 20 edges: 4 documented, 2 non-critical, 6 same owner, 8 none found | by hand | none | `docs/edge-checks.md` |
+| Dependency map (12-08, 270 services) | 65 edges of 6,188 pairs; calibration 0 rejected; 2024-2026: 44 of 65 also p < 0.05, stated-pair AUC 0.632 | `make map` | `analysis/run_map.py` | `docs/results/dependency_map.json` |
+| Edge hand check (on the 12-03 map of 42 edges) | 20 edges: 4 documented, 2 non-critical, 6 same owner, 8 none found | by hand | none | `docs/edge-checks.md` |
 | Retrieval recall@5 (draft gold, unverified) | 35 of 80 = 43.8% | `make rag-eval` (*builder only*: H8) | `rag/run_eval.py` | `docs/results/rag-recall.json` |
 | Learning-loop gate baseline | dev named recall 92.3% | `make loop-gate` | `analysis/learning/retrain.py` | `docs/results/gate-history.jsonl` |
 | Site performance (mobile) | Lighthouse 100/100/100/100 | Lighthouse in Chrome | none | `docs/results/lighthouse-home.report.html` |
