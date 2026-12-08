@@ -10,9 +10,31 @@ const REPO = "https://github.com/iamnikhil-adev/fault-lines";
 const FILE = (path: string) => `${REPO}/blob/main/${path}`;
 const PREREG = "b4df4fb705ca943a07c3f4c7302c8b37af2ef070";
 
+/** Where a section's numbers come from: the command, the script and the output it wrote. */
+function Source(props: { cmd: string; script: string; outputs: string[] }) {
+  return (
+    <p className="source">
+      Produced by <code>{props.cmd}</code> (
+      <a href={FILE(props.script)}>{props.script}</a>), output{" "}
+      {props.outputs.map((o, i) => (
+        <span key={o}>
+          {i > 0 && ", "}
+          <a href={FILE(o)}>{o}</a>
+        </span>
+      ))}
+      .
+    </p>
+  );
+}
+
 function Table(props: { caption: string; head: string[]; rows: string[][] }) {
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-label={props.caption}>
+    <div
+      className="table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label={props.caption}
+    >
       <table>
         <caption>{props.caption}</caption>
         <thead>
@@ -52,8 +74,8 @@ export default function Results() {
         <p>
           Thresholds were committed before any analysis (commit{" "}
           <a href={`${REPO}/commit/${PREREG}`}>{PREREG.slice(0, 10)}</a>, the{" "}
-          <a href={FILE("docs/preregistration.md")}>pre-registration</a>). Two pre-registered gates
-          failed; both are reported first.
+          <a href={FILE("docs/preregistration.md")}>pre-registration</a>). Two
+          pre-registered gates failed; both are reported first.
         </p>
 
         <h2>Gates that failed</h2>
@@ -76,48 +98,92 @@ export default function Results() {
           ]}
         />
         <p>
-          Prompt history: v1 23.1% on dev; v2 73.1% on dev (tuned on dev, so reported as tuned);
-          then v5, chosen on a second hand-labelled set (92.0% recall) with dev as a single check
-          (90.4%) and the sealed test scored once (77.1%). The sealed test number is the one that
-          counts; it is lower than the two sets used while choosing the prompt. One shell slip ran an interim prompt on
-          dev; it is logged in the{" "}
-          <a href={FILE("docs/decisions.md")}>decisions</a>. Scripts: <code>analysis/g4.py</code>,
-          outputs in <a href={FILE("docs/results/g4-test-v5.json")}>docs/results</a>.
+          Prompt history: v1 23.1% on dev; v2 73.1% on dev (tuned on dev, so
+          reported as tuned); then v5, chosen on a second hand-labelled set
+          (92.0% recall) with dev as a single check (90.4%) and the sealed test
+          scored once (77.1%). The sealed test number is the one that counts; it
+          is lower than the two sets used while choosing the prompt. One shell
+          slip ran an interim prompt on dev; it is logged in the{" "}
+          <a href={FILE("docs/decisions.md")}>decisions</a>.
         </p>
+        <Source
+          cmd="make g3-full"
+          script="analysis/g3.py"
+          outputs={["docs/results/g3-full.json"]}
+        />
+        <Source
+          cmd="make g4"
+          script="analysis/g4.py"
+          outputs={["docs/results/g4-test-v5.json", "docs/results/g4.json"]}
+        />
 
         <h2>Duration of an open incident</h2>
         <Table
-          caption="Test set, incidents from 2025 onward (n = 26,855)"
-          head={["Model", "C-index", "Median abs log error", "80% interval coverage"]}
+          caption="Test set, incidents from 2025 onward (n = 26,877)"
+          head={[
+            "Model",
+            "C-index",
+            "Median abs log error",
+            "80% interval coverage",
+          ]}
           rows={[
             ["Provider median (baseline)", "0.610", "0.897", "0.76 to 0.78"],
-            ["XGBoost AFT", "0.635", "0.904", "0.57 to 0.70 (under-covers)"],
-            ["Hazard net", "0.650", "0.845", "0.74 to 0.77"],
+            ["XGBoost AFT", "0.635", "0.902", "0.57 to 0.70 (under-covers)"],
+            ["Hazard net", "0.647", "0.853", "0.74 to 0.79"],
           ]}
         />
         <p>
-          The hazard net ranks incidents best, but the gain over the provider median is small, and
-          the AFT loses to the baseline on error and on interval coverage. Source:{" "}
-          <a href={FILE("docs/results-draft.md")}>results-draft.md</a>, <code>make models</code>.
+          The hazard net ranks incidents best, but the gain over the provider
+          median is small, and the AFT loses to the baseline on error and on
+          interval coverage.
         </p>
+        <Source
+          cmd="make models"
+          script="analysis/run_models.py"
+          outputs={["docs/results-draft.md"]}
+        />
+        <p>
+          Prospective check on live predictions: of 21 incidents scored while
+          open (3 to 5 December) and resolved since, the 80% interval held 67%
+          (29% ended before its p10), and the p50 overestimated the remaining
+          time (median error 2,400 minutes). A small sample, but live the hazard
+          net runs long.
+        </p>
+        <Source
+          cmd="make prospective"
+          script="analysis/prospective.py"
+          outputs={["docs/results/prospective.json"]}
+        />
 
         <h2>Dependency map (exploratory)</h2>
         <p>
-          Window 60 minutes, chosen by the AUC of provider-stated pairs (0.644, against 0.631 at 15
-          minutes and 0.625 at 30). 6,188 pairs tested (270 services, Google Cloud included);
-          65 pass a 5% false discovery rate. On shifted real series nothing passes (0 of 6,188; 2.5%
-          below p = 0.05, as expected). In 2024 to 2026, 44 of the 65 edges are also individually
-          significant, and stated pairs rank above unstated ones with AUC 0.632. Hand check of the
-          top 20 edges of the earlier 42-edge map against public
-          documentation: 4 are documented technical dependencies, 2 documented but not
-          service-critical uses, 6 are products of one owner, and 8 have no documentation found
-          ({" "}
-          <a href={FILE("docs/edge-checks.md")}>edge-checks.md</a>). Several of the strongest edges
-          join products of one company (Bitbucket, Jira, Confluence), which is shared ownership, not
-          provider dependence. The pooled test (G3) did not support a general upstream link, so
-          treat single edges as leads. Stated pairs come from the local model with the fallback on a
-          10,000-update sample.
+          Window 60 minutes, chosen by the AUC of provider-stated pairs (0.644,
+          against 0.631 at 15 minutes and 0.625 at 30). 6,188 pairs tested (270
+          services, Google Cloud included); 65 pass a 5% false discovery rate.
+          On shifted real series nothing passes (0 of 6,188; 2.5% below p =
+          0.05, as expected). In 2024 to 2026, 44 of the 65 edges are also
+          individually significant, and stated pairs rank above unstated ones
+          with AUC 0.632. Hand check of the top 20 edges of the earlier 42-edge
+          map against public documentation: 4 are documented technical
+          dependencies, 2 documented but not service-critical uses, 6 are
+          products of one owner, and 8 have no documentation found ({" "}
+          <a href={FILE("docs/edge-checks.md")}>edge-checks.md</a>). Several of
+          the strongest edges join products of one company (Bitbucket, Jira,
+          Confluence), which is shared ownership, not provider dependence. The
+          pooled test (G3) did not support a general upstream link, so treat
+          single edges as leads. Stated pairs come from the local model with the
+          fallback on a 10,000-update sample.
         </p>
+        <Source
+          cmd="make window"
+          script="analysis/run_deps.py"
+          outputs={["docs/results/window.json"]}
+        />
+        <Source
+          cmd="make map"
+          script="analysis/run_map.py"
+          outputs={["docs/results/dependency_map.json"]}
+        />
 
         <h2>Upstream-naming classifier</h2>
         <Table
@@ -130,26 +196,40 @@ export default function Results() {
           ]}
         />
         <p>
-          Prefilter recall on dev plus stratum is 75.3%: the classifier mostly misses updates that
-          point at an outside party without naming it. It has no sealed-test score. Model card:{" "}
+          Prefilter recall on dev plus stratum is 75.3%: the classifier mostly
+          misses updates that point at an outside party without naming it. It
+          has no sealed-test score. Model card:{" "}
           <a href={FILE("docs/models.md")}>models.md</a>.
         </p>
+        <Source
+          cmd="make classifier"
+          script="analysis/run_classifier.py"
+          outputs={["docs/results/classifier.json"]}
+        />
 
         <h2>Retrieval and answers (draft, unverified)</h2>
         <p>
-          On the 100 drafted questions (gold ids drafted from the data; the author has not yet
-          checked them): hybrid retrieval puts a gold update in the top 5 for 35 of 80 answerable
-          questions (43.8%; titles 53%, snippets 40%, &quot;is it upstream&quot; 35%). The assistant
-          answered 75 of the 80 and abstained on all 20 unanswerable questions. Only 31 of its 75
-          answers cite a gold update, so citation quality is not shown to be good; the 50-answer
-          faithfulness check is still to be done by hand. Script <code>rag/run_eval.py</code>,
-          output <a href={FILE("docs/results/rag-recall.json")}>rag-recall.json</a>.
+          On the 100 drafted questions (gold ids drafted from the data; the
+          author has not yet checked them): hybrid retrieval puts a gold update
+          in the top 5 for 35 of 80 answerable questions (43.8%; titles 53%,
+          snippets 40%, &quot;is it upstream&quot; 35%). The assistant answered
+          75 of the 80 and abstained on all 20 unanswerable questions. Only 31
+          of its 75 answers cite a gold update, so citation quality is not shown
+          to be good; the 50-answer faithfulness check is still to be done by
+          hand.
         </p>
+        <Source
+          cmd="make rag-eval"
+          script="rag/run_eval.py"
+          outputs={["docs/results/rag-recall.json"]}
+        />
 
         <h2>Not done yet</h2>
         <ul>
-          <li>Prospective duration test on incidents collected since launch (too little time).</li>
-          <li>The hand check of the question set and of 50 answers for faithfulness.</li>
+          <li>
+            The hand check of the question set and of 50 answers for
+            faithfulness.
+          </li>
           <li>Scoring the classifier and the fallback on the sealed test.</li>
         </ul>
         <p>
