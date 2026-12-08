@@ -41,10 +41,12 @@ def test_a_probe_failure_counts_as_no_history() -> None:
 
 
 def test_only_plain_text_aliases_of_included_providers_become_rows() -> None:
-    rows = literal_aliases({"amazon-web-services", "cloudflare"})
-    assert ("AWS", "amazon-web-services") in rows
-    assert all(not any(c in alias for c in r"\^$()?|") for alias, _ in rows)
-    assert not any(slug == "github" for _, slug in rows)  # not in the included set
+    rows = literal_aliases({"amazon-web-services", "cloudflare", "digitalocean"})
+    assert ("AWS", "amazon-web-services", 0) in rows
+    assert ("cloudflare", "cloudflare", 1) in rows  # (?i:cloudflare)
+    assert {("digital ocean", "digitalocean", 1), ("digitalocean", "digitalocean", 1)} <= set(rows)
+    assert all(not any(c in alias for c in r"\^$()?|") for alias, _, _ in rows)
+    assert not any(slug == "github" for _, slug, _ in rows)  # not in the included set
 
 
 def test_ticked_hosts_in_the_review_files_are_the_cleared_ones() -> None:

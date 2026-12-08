@@ -78,6 +78,11 @@ cascade. The map shows the edges that pass, or says that none passed. The full 2
 (step 2.4) will be tested under the same pre-registered rule, and that result is reported
 whichever way it falls.
 
+**G3 on the full load (2026-12-03, `make g3-full`, `docs/results/g3-full.json`):** same seed,
+window and rule; n = 2,808 pairs, 22 hits against a null rate of 0.0074, p = **0.424**, lift
+1.06, overdispersed. **Fail** again; the fallback product stands. (The dependency map's
+week-shift test with a Benjamini-Hochberg pass, step 4.4, is a different test and keeps 42 edges.)
+
 ### G3 on the full load (run 2026-12-03, same pre-registered rule)
 
 `python -m analysis.g3 --full`, output `results/g3-full.json`, seed 20261201, window 60 minutes, unchanged.
@@ -141,11 +146,24 @@ Builder decision (relayed 2026-12-02 12:25 UTC): keep the Cloudflare Worker on t
 
 **G10 status (2026-12-02, corrected): failed as written and OPEN.** The builder had not accepted the Worker (their words, as relayed: "if it fits good, if not then we will think of something else"). Latest 100 runs (12:34 to 14:13 UTC): p50 8.4 ms, p95 22.1 ms, p99 27.0 ms, 42% of runs over 10 ms, all `success`. The Worker keeps running unchanged while the builder chooses between the laptop fallback, further Worker cuts with a re-measure, or a different host. Recorded in docs/deviations.md.
 
-## G4 Extraction recall (week 2): not yet run
+**G10 re-measured (2026-12-08):** latest 100 cron runs (15:22 to 17:02 UTC), same 30-shard setup: p50 9.0 ms, **p95 21.3 ms**, p99 27.6 ms, 41 of 100 runs over 10 ms, all 100 `success`. Still fails the 10 ms line. Since 12-02 the site reads the Appwrite collector (hourly, no card); the Worker is kept because it is the only writer to Neon, which `make sync`, the daily snapshot and the models read.
 
-Needs the hand-labelled dev set (step 3.3, H7). The scoring code is built and tested
-(`make g4`, `analysis/g4.py`). Threshold: at least 80% of dev-set positives recovered; fallback
-(if missed): a second model, or regex plus labels.
+Options for the builder (one reply picks one):
+
+| Option | What happens | Cost | G10 outcome |
+|---|---|---|---|
+| **(a) Appwrite only (recommended)** | The builder adds the Neon collector URL to the Appwrite function as a variable; the collector writes Neon as the Worker does now; once it has fed Neon cleanly for a day, the Worker's cron is retired (builder approves that step) | one console step by the builder; Appwrite then holds a write credential for Neon; Neon updates hourly instead of every 30 minutes | closed by the plan's "different host" fallback, which the builder chose on 12-02; the 10 ms line no longer applies |
+| (b) Keep the Worker as a stated deviation | nothing changes | none now; if Cloudflare starts enforcing 10 ms on Free cron runs, the 41% of runs that process a change fail and Neon stops getting new incidents until noticed (the daily SLO check would flag it) | fail, accepted and stated |
+| (c) Laptop collector (pre-registered fallback) | the Worker cron is retired and the laptop collects while it is on | no accounts or credentials; Neon is fed only while the laptop is awake (gaps overnight) | closed by the pre-registered fallback |
+
+## G4 Extraction recall: dev pass, sealed test fail (scored once)
+
+Local LLM `qwen3:8b`, prompt v5 (`make g4`, `analysis/g4.py`). Dev: 47 of 52 positives recovered
+= **90.4%** (precision 88.7%; `docs/results/g4.json`). Sealed test, scored once (2026-12-03):
+84 of 109 = **77.1%** (precision 95.5%; `docs/results/g4-test-v5.json`), under the 80% line. The
+dev set flattered the model; the test set is now frozen. **G4 decision:** fail on the
+pre-registered test; the project uses the plan's fallback (gazetteer fill-in for the model's
+misses), and every figure that depends on extraction says so.
 
 ## G7 Hosted LLM (stretch): not run
 
@@ -166,14 +184,14 @@ counts and date ranges: `docs/results/pilot_counts.json`.
 |---|---|---|
 | G1 Coverage | pass (270 Statuspage services with at least 2 years; Google Cloud via history pages; AWS about 10 months) | proceed; AWS left out of the map, stated |
 | G2 Keyword prefilter | pass (21 of 30 = 0.70; about 1,300 estimated incidents against 50) | proceed |
-| G3 Signal | **fail** on the pilot set (p = 0.676, lift 0.88) | continue with the fallback product (PLAN 19.1); the full-set test runs under the same pre-registered rule |
-| G4 Extraction recall | not yet run (needs labels) | week 2 |
+| G3 Signal | **fail** on the pilot set (p = 0.676, lift 0.88) and on the full load (p = 0.424, lift 1.06) | continue with the fallback product (PLAN 19.1) |
+| G4 Extraction recall | dev 90.4%; **sealed test 77.1%** against 80% (scored once) | fail: the plan's fallback (gazetteer fill-in), stated on every dependent figure |
 | G5 Toolchain | pass | proceed |
 | G6 Sign-ups | pass, no card requested | proceed |
 | G7 Hosted LLM | stretch, not run | skipped |
 | G8 Prior work | pass with a caveat | state the difference on the site |
 | G9 VM | skipped, WSL2 is the VM | proceed |
-| G10 Live collector | **fail** as written (p95 22.1 ms against 10 ms over the latest 100 runs) | **open**: the builder has not accepted the Worker; options are the laptop fallback, further Worker cuts, or a different host (docs/deviations.md) |
+| G10 Live collector | **fail** as written (p95 21.3 ms against 10 ms, latest 100 runs on 12-08) | **open**: the site already reads Appwrite; the builder picks (a) Appwrite only, (b) keep the Worker as a deviation, or (c) the laptop (options table under G10) |
 
-No gate says stop (G1 is well above 80). G10 is open, not accepted. G3 failing sends the project down the fallback product,
+No gate says stop (G1 is well above 80). G10 is the only gate without a decision: one reply from the builder closes it, and then this table is complete. G3 failing sends the project down the fallback product,
 as the plan prescribes; nothing about the test was changed after seeing it.

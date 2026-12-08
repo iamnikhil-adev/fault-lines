@@ -1,5 +1,40 @@
-alias,service_slug
-Anthropic,anthropic
-Sentry,sentry
-Snowflake,snowflake
-npm registry,npm
+alias,service_slug,ignore_case
+AWS,amazon-web-services,0
+Anthropic,anthropic,0
+Azure,microsoft-azure,0
+BigQuery,google-cloud,0
+CloudFront,amazon-web-services,0
+Docker Hub,docker,0
+EC2,amazon-web-services,0
+GCP,google-cloud,0
+GCS,google-cloud,0
+Okta,okta,0
+Route 53,amazon-web-services,0
+Route53,amazon-web-services,0
+S3,amazon-web-services,0
+Sentry,sentry,0
+Snowflake,snowflake,0
+Stripe,stripe,0
+akamai,akamai,1
+amazon web services,amazon-web-services,1
+auth0,auth0,1
+bitbucket,bitbucket,1
+cloudflare,cloudflare,1
+datadog,datadog,1
+digital ocean,digitalocean,1
+digitalocean,digitalocean,1
+fastly,fastly,1
+github,github,1
+gitlab,gitlab,1
+google cloud,google-cloud,1
+heroku,heroku,1
+mailgun,mailgun,1
+mongodb atlas,mongodb-cloud,1
+netlify,netlify,1
+new relic,new-relic,1
+npm registry,npm,0
+openai,openai,1
+paypal,paypal,1
+sendgrid,sendgrid,1
+twilio,twilio,1
+vercel,vercel,1

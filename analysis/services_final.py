@@ -85,16 +85,24 @@ def decide(
     return sorted(included, key=lambda r: r["slug"]), left_out
 
 
-def literal_aliases(slugs: Collection[str]) -> list[tuple[str, str]]:
-    """(alias, service slug) for each plain-text alias of an included provider; patterns with
+CASELESS = re.compile(r"^\(\?i:(.*)\)$")
+
+
+def literal_aliases(slugs: Collection[str]) -> list[tuple[str, str, int]]:
+    """(alias, service slug, ignore_case) for each plain-text alias of an included provider.
+    `(?i:x)` becomes x matched without case and `a ?b` both spellings; other patterns with
     regular-expression syntax stay in analysis/keywords.py and are not rows of this table."""
-    return sorted(
-        (alias, slug)
-        for slug, aliases in ALIASES.items()
-        if slug in slugs
-        for alias in aliases
-        if not REGEX_CHARS.search(alias)
-    )
+    rows = set()
+    for slug, aliases in ALIASES.items():
+        if slug not in slugs:
+            continue
+        for alias in aliases:
+            caseless = CASELESS.match(alias)
+            text = caseless.group(1) if caseless else alias
+            for variant in {text.replace(" ?", " "), text.replace(" ?", "")}:
+                if not REGEX_CHARS.search(variant):
+                    rows.add((variant, slug, int(bool(caseless))))
+    return sorted(rows)
 
 
 def main() -> None:
@@ -124,8 +132,8 @@ def main() -> None:
         writer.writerows(rows)
     with (ROOT / "data" / "provider_alias.csv").open("w", encoding="utf-8", newline="") as f:
         writer2 = csv.writer(f)
-        writer2.writerow(["alias", "service_slug"])
-        writer2.writerows(literal_aliases({r["slug"] for r in rows}))
+        writer2.writerow(["alias", "service_slug", "ignore_case"])
+        writer2.writerows(literal_aliases(ALIASES))  # every upstream named, collected or not
     reasons: dict[str, int] = {}
     for _, reason in left_out:
         key = re.sub(r"\d+", "N", reason).split(" (")[0]
