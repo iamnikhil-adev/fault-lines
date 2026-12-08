@@ -177,3 +177,8 @@ Groq answers HTTP 401 for every key the builder created (eleven keys), so the ca
 ## 2026-12-08 (later): Groq re-enabled as the fallback; keys may come from .env
 
 The builder's new Groq key works and is in `.env`. The stale, rejected `GROQ_API_KEY` export was removed from the WSL `~/.profile` (`GROQ_DAILY_CAP` stays there). Make does not load `.env`, so on the builder's approval the loop now reads a key it needs from the repo `.env` when the environment does not set it (`providers.dotenv_value`: only the named key is read, nothing is printed; the environment still wins). Groq is again the fallback after Gemini 3.5 and 3.1 Flash-Lite, capped by `GROQ_DAILY_CAP` (default 100). Groq no longer lists `llama-3.3-70b-versatile`, so the Groq model is now `openai/gpt-oss-120b` (override with `GROQ_MODEL`).
+
+## 2026-12-08: G10 closed by moving the collector to Appwrite only
+
+Worker re-measured over the latest 100 runs: p95 21.3 ms against the 10 ms line (41 runs over, all `success`). The builder chose option (a): the Appwrite collector becomes the only collector. Its Neon writer (appwrite/collector/neon.py, deployed since 12-03) stays off until the builder fills the secret function variable `NEON_COLLECTOR_URL` (the collector role's URL from `.env`) and redeploys; the agent does not copy credentials between services. Neon then updates hourly instead of every 30 minutes. Once Appwrite has fed Neon cleanly for a day (each run's log shows "neon wrote N incidents", no failed runs), the Cloudflare Worker's cron is retired; that step is confirmed with the builder before it is done.
+

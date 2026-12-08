@@ -148,7 +148,7 @@ Builder decision (relayed 2026-12-02 12:25 UTC): keep the Cloudflare Worker on t
 
 **G10 re-measured (2026-12-08):** latest 100 cron runs (15:22 to 17:02 UTC), same 30-shard setup: p50 9.0 ms, **p95 21.3 ms**, p99 27.6 ms, 41 of 100 runs over 10 ms, all 100 `success`. Still fails the 10 ms line. Since 12-02 the site reads the Appwrite collector (hourly, no card); the Worker is kept because it is the only writer to Neon, which `make sync`, the daily snapshot and the models read.
 
-Options for the builder (one reply picks one):
+**G10 decision (builder, 2026-12-08): (a) Appwrite only.** Options as they were put:
 
 | Option | What happens | Cost | G10 outcome |
 |---|---|---|---|
@@ -191,7 +191,7 @@ counts and date ranges: `docs/results/pilot_counts.json`.
 | G7 Hosted LLM | stretch, not run | skipped |
 | G8 Prior work | pass with a caveat | state the difference on the site |
 | G9 VM | skipped, WSL2 is the VM | proceed |
-| G10 Live collector | **fail** as written (p95 21.3 ms against 10 ms, latest 100 runs on 12-08) | **open**: the site already reads Appwrite; the builder picks (a) Appwrite only, (b) keep the Worker as a deviation, or (c) the laptop (options table under G10) |
+| G10 Live collector | **fail** as written (p95 21.3 ms against 10 ms, latest 100 runs on 12-08) | builder chose (a) Appwrite only (12-08): the plan's different-host fallback; the Worker cron is retired after Appwrite has fed Neon cleanly for a day |
 
-No gate says stop (G1 is well above 80). G10 is the only gate without a decision: one reply from the builder closes it, and then this table is complete. G3 failing sends the project down the fallback product,
+No gate says stop (G1 is well above 80). Every gate has a number and a decision (G10 decided by the builder on 12-08). G3 failing sends the project down the fallback product,
 as the plan prescribes; nothing about the test was changed after seeing it.
