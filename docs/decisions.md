@@ -169,3 +169,7 @@ The builder allowed AI pre-labelling in chat ("allow AI labelling") and said Gro
 ## 2026-12-04: learning loop, Groq replaces Grok as the fallback
 
 The builder's second key is from console.groq.com (Groq, keys start `gsk_`), not xAI's Grok. Groq is now the fallback after the two Gemini models (`GROQ_API_KEY`, model `llama-3.3-70b-versatile` unless `GROQ_MODEL` says otherwise, `GROQ_DAILY_CAP` default 100 until the builder reads the free limit in the Groq console). Grok stays in the chain but is skipped while `XAI_API_KEY` is unset. Every request now sends the User-Agent `FaultLinesResearch/0.1`: Groq answered urllib's default agent with HTTP 403. `make loop-models` prints what the API reported when a model is not found. Gemini 3.5 and 3.1 Flash-Lite were confirmed against the live model list (2026-12-04); Groq is not yet confirmed.
+
+## 2026-12-08: daily labels run on Gemini alone; Groq deferred
+
+Groq answers HTTP 401 for every key the builder created (eleven keys), so the cause is on the Groq account side. The daily pre-labels run on Gemini 3.5 Flash-Lite with 3.1 Flash-Lite as the fallback. Groq needed no code change to step aside: a missing or rejected key marks the provider unavailable for the run, it is skipped with a log line (`provider_stopped`), and labelling carries on. Groq returns once its account accepts a key; nothing else changes.

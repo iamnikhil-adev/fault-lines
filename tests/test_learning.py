@@ -66,6 +66,33 @@ def test_a_missing_key_is_named_and_a_present_key_never_appears_in_errors(
     assert "sk-secret-value" not in str(why.value)
 
 
+def test_a_busy_server_is_retried_and_then_given_up_on(monkeypatch: pytest.MonkeyPatch) -> None:
+    import io
+    import urllib.error
+
+    calls = []
+
+    def opener(replies: list[int]) -> Any:
+        def urlopen(request: Any, timeout: float) -> Any:
+            calls.append(1)
+            code = replies.pop(0)
+            if code != 200:
+                raise urllib.error.HTTPError("u", code, "busy", {}, None)  # type: ignore[arg-type]
+            return io.BytesIO(b'{"ok": true}')
+
+        return urlopen
+
+    monkeypatch.setattr(providers, "RETRY_WAIT", 0)
+    monkeypatch.setattr(providers.urllib.request, "urlopen", opener([503, 503, 200]))
+    assert providers.send("https://x.test", {}) == {"ok": True} and len(calls) == 3
+    monkeypatch.setattr(providers.urllib.request, "urlopen", opener([503, 503, 503]))
+    with pytest.raises(providers.Unavailable, match="503"):
+        providers.send("https://x.test", {})
+    monkeypatch.setattr(providers.urllib.request, "urlopen", opener([401]))
+    with pytest.raises(providers.Unavailable, match="401"):  # a rejected key is not retried
+        providers.send("https://x.test", {})
+
+
 def test_site_ready_writes_the_flag_only_when_every_check_passes(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

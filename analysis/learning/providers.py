@@ -6,6 +6,7 @@ an error message. No billing is ever set up; a 429 means "wait for tomorrow", ne
 
 import json
 import os
+import time
 import urllib.error
 import urllib.request
 from collections.abc import Callable
@@ -26,6 +27,7 @@ XAI_URL = "https://api.x.ai/v1/chat/completions"
 XAI_MODELS_URL = "https://api.x.ai/v1/models"
 PROMPT_VERSION = "pl1"  # batch wrapper around the v5 extractor rules
 TIMEOUT = 90
+RETRIES, RETRY_WAIT = 2, 20.0  # a 5xx is retried after 20 s, then 40 s
 
 BATCH_RULES = (
     RULES + "\n\nYou get several updates, each with an id. Answer one JSON object"
@@ -70,17 +72,22 @@ def send(url: str, headers: dict[str, str], body: dict[str, Any] | None = None) 
     request = urllib.request.Request(
         url, data=data, headers={"User-Agent": "FaultLinesResearch/0.1", **headers}
     )
-    try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
-            return json.loads(reply.read())
-    except urllib.error.HTTPError as err:
-        if err.code == 429:
-            raise RateLimited("HTTP 429") from None
-        if err.code in (401, 403, 404, 500, 502, 503, 504):
-            raise Unavailable(f"HTTP {err.code}") from None
-        raise RuntimeError(f"HTTP {err.code}") from None
-    except (urllib.error.URLError, TimeoutError, ValueError) as err:
-        raise Unavailable(type(err).__name__) from None
+    for attempt in range(RETRIES + 1):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as reply:
+                return json.loads(reply.read())
+        except urllib.error.HTTPError as err:
+            if err.code in (500, 502, 503, 504) and attempt < RETRIES:
+                time.sleep(RETRY_WAIT * (attempt + 1))  # a busy server is usually back soon
+                continue
+            if err.code == 429:
+                raise RateLimited("HTTP 429") from None
+            if err.code in (401, 403, 404, 500, 502, 503, 504):
+                raise Unavailable(f"HTTP {err.code}") from None
+            raise RuntimeError(f"HTTP {err.code}") from None
+        except (urllib.error.URLError, TimeoutError, ValueError) as err:
+            raise Unavailable(type(err).__name__) from None
+    raise AssertionError("unreachable")
 
 
 def gemini(model: str) -> Call:
