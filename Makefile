@@ -133,7 +133,7 @@ map:
 rag-eval:
 	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.run_eval
 
-# Learning loop (docs/decisions.md 2026-12-03). Keys: GEMINI_API_KEY and XAI_API_KEY, environment only.
+# Learning loop (docs/decisions.md 2026-12-03). Keys: GEMINI_API_KEY, GROQ_API_KEY, XAI_API_KEY from the environment, else .env.
 loop-ready:
 	$(UV_RUN) python -m analysis.learning ready
 loop-prelabel:

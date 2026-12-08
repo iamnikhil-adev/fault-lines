@@ -1,7 +1,8 @@
 """Free-tier LLM pre-labellers: Gemini (primary, with a second Gemini model as fallback) and Grok.
 
-Keys come from the environment only (GEMINI_API_KEY, XAI_API_KEY) and are never printed or put in
-an error message. No billing is ever set up; a 429 means "wait for tomorrow", never "pay".
+Keys come from the environment, else the repo .env (GEMINI_API_KEY, GROQ_API_KEY, XAI_API_KEY),
+and are never printed or put in an error message. No billing is ever set up; a 429 means
+"wait for tomorrow", never "pay".
 """
 
 import json
@@ -12,6 +13,7 @@ import urllib.request
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from analysis.extract import RULES, parse
@@ -20,7 +22,7 @@ GEMINI_KEY, XAI_KEY = "GEMINI_API_KEY", "XAI_API_KEY"
 GEMINI_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite")  # primary, then fallback
 GROK_MODEL = os.environ.get("XAI_MODEL", "grok-4.3")
 GROQ_KEY = "GROQ_API_KEY"  # Groq (groq.com), not xAI's Grok; its keys start with gsk_
-GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-120b")  # llama-3.3 retired
 GROQ_URL = "https://api.groq.com/openai/v1/chat/completions"
 GROQ_MODELS_URL = "https://api.groq.com/openai/v1/models"
 XAI_URL = "https://api.x.ai/v1/chat/completions"
@@ -59,8 +61,24 @@ class Provider:
         return f"{self.name}:{self.model}"
 
 
+ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
+
+
+def dotenv_value(name: str, path: Path | None = None) -> str | None:
+    """One key from the repo's .env (make does not load it); nothing else is read out of it."""
+    try:
+        lines = (path or ENV_FILE).read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return None
+    for line in lines:
+        key, _, value = line.partition("=")
+        if key.strip().removeprefix("export ").strip() == name:
+            return value.strip().strip("'\"") or None
+    return None
+
+
 def secret(env: str) -> str:
-    value = os.environ.get(env)
+    value = os.environ.get(env) or dotenv_value(env)
     if not value:
         raise Unavailable(f"{env} is not set")
     return value

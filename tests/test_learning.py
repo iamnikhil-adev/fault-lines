@@ -66,9 +66,21 @@ def test_a_missing_key_is_named_and_a_present_key_never_appears_in_errors(
     assert "sk-secret-value" not in str(why.value)
 
 
+def test_a_key_falls_back_to_the_env_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    env = tmp_path / ".env"
+    env.write_text("OTHER=x\nGROQ_API_KEY='gsk_file'\n", encoding="utf-8")
+    monkeypatch.setattr(providers, "ENV_FILE", env)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    assert providers.secret("GROQ_API_KEY") == "gsk_file", "read the wrong file"
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_env")
+    assert providers.secret("GROQ_API_KEY") == "gsk_env"  # the environment wins
+    assert providers.dotenv_value("MISSING", env) is None
+
+
 def test_a_busy_server_is_retried_and_then_given_up_on(monkeypatch: pytest.MonkeyPatch) -> None:
     import io
     import urllib.error
+    import urllib.request
 
     calls = []
 
@@ -83,12 +95,12 @@ def test_a_busy_server_is_retried_and_then_given_up_on(monkeypatch: pytest.Monke
         return urlopen
 
     monkeypatch.setattr(providers, "RETRY_WAIT", 0)
-    monkeypatch.setattr(providers.urllib.request, "urlopen", opener([503, 503, 200]))
+    monkeypatch.setattr(urllib.request, "urlopen", opener([503, 503, 200]))
     assert providers.send("https://x.test", {}) == {"ok": True} and len(calls) == 3
-    monkeypatch.setattr(providers.urllib.request, "urlopen", opener([503, 503, 503]))
+    monkeypatch.setattr(urllib.request, "urlopen", opener([503, 503, 503]))
     with pytest.raises(providers.Unavailable, match="503"):
         providers.send("https://x.test", {})
-    monkeypatch.setattr(providers.urllib.request, "urlopen", opener([401]))
+    monkeypatch.setattr(urllib.request, "urlopen", opener([401]))
     with pytest.raises(providers.Unavailable, match="401"):  # a rejected key is not retried
         providers.send("https://x.test", {})
 

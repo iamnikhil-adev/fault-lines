@@ -173,3 +173,7 @@ The builder's second key is from console.groq.com (Groq, keys start `gsk_`), not
 ## 2026-12-08: daily labels run on Gemini alone; Groq deferred
 
 Groq answers HTTP 401 for every key the builder created (eleven keys), so the cause is on the Groq account side. The daily pre-labels run on Gemini 3.5 Flash-Lite with 3.1 Flash-Lite as the fallback. Groq needed no code change to step aside: a missing or rejected key marks the provider unavailable for the run, it is skipped with a log line (`provider_stopped`), and labelling carries on. Groq returns once its account accepts a key; nothing else changes.
+
+## 2026-12-08 (later): Groq re-enabled as the fallback; keys may come from .env
+
+The builder's new Groq key works and is in `.env`. The stale, rejected `GROQ_API_KEY` export was removed from the WSL `~/.profile` (`GROQ_DAILY_CAP` stays there). Make does not load `.env`, so on the builder's approval the loop now reads a key it needs from the repo `.env` when the environment does not set it (`providers.dotenv_value`: only the named key is read, nothing is printed; the environment still wins). Groq is again the fallback after Gemini 3.5 and 3.1 Flash-Lite, capped by `GROQ_DAILY_CAP` (default 100). Groq no longer lists `llama-3.3-70b-versatile`, so the Groq model is now `openai/gpt-oss-120b` (override with `GROQ_MODEL`).
