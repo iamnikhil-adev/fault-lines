@@ -26,8 +26,10 @@ Cloudflare Worker as backup, mirrored into a local Postgres for analysis by `mak
   (precision 95.5%), after scoring 90.4% on dev: the dev set flattered it. The test set was scored
   once and is now frozen. The project ships on the plan's fallback (gazetteer fill-in for the
   model's misses), and every downstream figure that uses extraction says so.
-- *Retrieval (draft).* Recall@5 of 43.8% on a drafted 100-question set whose gold answers are not
-  yet verified by hand; the assistant abstained on all 20 unanswerable questions.
+- *Retrieval is weak.* Recall@5 of 35.3% (24 of 68) on the checked question set, with 18 of 64
+  answers citing a gold update; the assistant abstained on all 20 unanswerable questions, and 32 of
+  36 sampled answers were marked faithful. 12 of 80 answerable questions were dropped at checking.
+  The question check and the faithfulness marks were AI-assisted, not independent human checks.
 
 **Since then.** A weekly learning loop: Gemini (free tier) pre-labels new updates, with Groq as a
 fallback; the builder labels 20 of them blind each week; the loop halts itself if the error rate

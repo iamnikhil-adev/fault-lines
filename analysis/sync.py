@@ -143,6 +143,20 @@ def write_release(vm: Connection, cutoff: datetime) -> str:
     return release_id
 
 
+def publish_release(vm: Connection, neon_write: Connection, release_id: str) -> None:
+    """Copy the release row to Neon, where the Worker reads it."""
+    row = vm.execute(
+        "select release_id, created_at, data_cutoff, git_commit from release where release_id = %s",
+        (release_id,),
+    ).fetchone()
+    assert row is not None
+    neon_write.execute(
+        "insert into release (release_id, created_at, data_cutoff, git_commit)"
+        " values (%s, %s, %s, %s) on conflict do nothing",
+        row,
+    )
+
+
 def run(neon: Connection, vm: Connection) -> dict[str, Any]:
     counts = pull(neon, vm)
     notes = [stage(vm) for stage in STAGES.values()]
@@ -160,7 +174,11 @@ def main() -> None:
         psycopg.connect(neon_url, autocommit=True) as neon,
         psycopg.connect(url, autocommit=True) as vm,
     ):
-        print(json.dumps(run(neon, vm), indent=2))
+        result = run(neon, vm)
+        if write_url := os.environ.get("NEON_COLLECTOR_URL"):
+            with psycopg.connect(write_url, autocommit=True) as neon_write:
+                publish_release(vm, neon_write, result["release"])
+        print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

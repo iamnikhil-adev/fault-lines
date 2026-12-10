@@ -20,10 +20,10 @@ cited sources.
   coverage.
 
 All numbers, baselines and losses: [docs/results-draft.md](docs/results-draft.md) (each figure's command, script and output: [docs/results/SOURCES.md](docs/results/SOURCES.md)) and the site's
-Results page (`web/app/results`). Not done: the prospective duration test and the hand check of
-the 100-question set and of answer faithfulness (draft figures: recall@5 43.8%, 20 of 20
-unanswerable questions abstained), `make reproduce`, and the
-demo video. Scoring the classifier and fallback on the sealed test was ruled out after G4 failed.
+Results page (`web/app/results`). Retrieval is weak: recall@5 35.3% (24 of 68 checked questions),
+with 20 of 20 unanswerable questions abstained and 32 of 36 sampled answers marked faithful
+(question checks and marks were AI-assisted).
+Not done: `make reproduce` and a published demo video. Scoring the classifier and fallback on the sealed test was ruled out after G4 failed.
 The plan is in [docs/PLAN.md](docs/PLAN.md), decisions and open problems in
 [docs/decisions.md](docs/decisions.md), deviations in [docs/deviations.md](docs/deviations.md),
 per-step progress in [docs/PROGRESS.md](docs/PROGRESS.md), model cards in

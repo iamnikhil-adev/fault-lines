@@ -18,7 +18,8 @@ cd "$root"
 # tr drops the CR a Windows editor leaves (libpq then rejects channel_binding=require\r)
 NEON_READONLY_URL=$(grep -m1 '^NEON_READONLY_URL=' .env | cut -d= -f2- | tr -d '\r')
 DATABASE_URL=$(grep -m1 '^DATABASE_URL=' .env | cut -d= -f2- | tr -d '\r')
-export NEON_READONLY_URL DATABASE_URL
+NEON_COLLECTOR_URL=$(grep -m1 '^NEON_COLLECTOR_URL=' .env | cut -d= -f2- | tr -d '\r')
+export NEON_READONLY_URL NEON_COLLECTOR_URL DATABASE_URL
 echo "$(date -Is) sync started" >>"$log"
 if make sync >>"$log" 2>&1; then
   touch "$stamp"

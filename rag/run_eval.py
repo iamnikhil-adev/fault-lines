@@ -1,9 +1,9 @@
 """Step 5.2 and 5.3: retrieval and answer figures on the drafted eval set.
 
-The gold ids in docs/eval/rag-eval-draft.jsonl were drafted from the data and are not yet verified
-by the builder (H8), so every figure is a draft figure. Measured: recall@5 of hybrid retrieval,
-abstention on answerable and unanswerable questions, and the share of answers that cite a gold
-update (a proxy for citation validity; the human check of 50 answers is H9). Needs the ml group
+The gold ids in docs/eval/rag-eval-verified.jsonl were checked by the builder with help from an
+AI tool (H8). Measured: recall@5 of hybrid retrieval, abstention on answerable and unanswerable
+questions, and the share of answers that cite a gold update (a proxy for citation validity; the
+faithfulness sample is H9, also AI-assisted). Needs the ml group
 and `ollama serve`. Writes docs/results/rag-recall.json. Usage: make rag-eval
 """
 
@@ -22,7 +22,7 @@ from rag.embed import Embedder
 from rag.evalset import recall_at_5
 from rag.search import search
 
-DRAFT = Path("docs/eval/rag-eval-draft.jsonl")
+DRAFT = Path("docs/eval/rag-eval-verified.jsonl")  # H8-checked set (docs/decisions.md 2026-12-10)
 OUT = Path("docs/results/rag-recall.json")
 
 
@@ -55,7 +55,7 @@ def main() -> None:
             else:
                 gen["unanswerable"] += 1
                 gen["unanswerable_abstained"] += result.abstained
-    out = {"verified_by_builder": False, "recall_at_5": recall, "generation": dict(gen)}
+    out = {"verified_by_builder": True, "recall_at_5": recall, "generation": dict(gen)}
     OUT.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     print(OUT.read_text())
 

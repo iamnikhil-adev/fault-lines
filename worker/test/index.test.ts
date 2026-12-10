@@ -40,6 +40,14 @@ test("freshness reports age and flags stale data; no sweep yet counts as stale",
   expect(await old.json()).toMatchObject({ stale: true });
 });
 
+test("freshness carries the cached release, and null when Neon cannot be reached", async () => {
+  const release = { id: "sync-1", dataCutoff: "2026-12-10T00:00:00Z" };
+  const cached = await handle(new Request("https://x.test/v1/freshness"), env({ release: JSON.stringify(release) }));
+  expect(await cached.json()).toMatchObject({ release });
+  const none = await handle(new Request("https://x.test/v1/freshness"), env());
+  expect(await none.json()).toMatchObject({ release: null });
+});
+
 test("open incidents come from the shard state; other paths and methods are refused", async () => {
   const state = JSON.stringify({
     hosts: {

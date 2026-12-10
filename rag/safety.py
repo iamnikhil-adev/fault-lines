@@ -48,7 +48,7 @@ def render_safe(text: str, allowed_hosts: Collection[str] = ()) -> str:
 
 def redact_names(text: str) -> str:
     """Remove emails, phone numbers, handles, titled names and names after a role word.
-    A regex pass, not NER: it errs towards over-removal and is checked by hand (H9)."""
+    A regex pass, not NER: it errs towards over-removal and is reviewed in H9 (AI-assisted)."""
     text = EMAIL.sub("[email removed]", text)
     text = PHONE.sub("[phone removed]", text)
     text = HANDLE.sub("[handle removed]", text)

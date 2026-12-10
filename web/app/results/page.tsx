@@ -207,16 +207,20 @@ export default function Results() {
           outputs={["docs/results/classifier.json"]}
         />
 
-        <h2>Retrieval and answers (draft, unverified)</h2>
+        <h2>Retrieval and answers: weak retrieval</h2>
         <p>
-          On the 100 drafted questions (gold ids drafted from the data; the
-          author has not yet checked them): hybrid retrieval puts a gold update
-          in the top 5 for 35 of 80 answerable questions (43.8%; titles 53%,
-          snippets 40%, &quot;is it upstream&quot; 35%). The assistant answered
-          75 of the 80 and abstained on all 20 unanswerable questions. Only 31
-          of its 75 answers cite a gold update, so citation quality is not shown
-          to be good; the 50-answer faithfulness check is still to be done by
-          hand.
+          100 questions were drafted from the data and then checked by the
+          author with help from an AI tool, so this is not an independent human
+          check: 88 of 240 gold ids were wrong and removed, and 12 answerable
+          questions with no correct update left were dropped. On the remaining
+          68 answerable questions, hybrid retrieval puts a gold update in the
+          top 5 for 24 (35.3%; titles 50%, snippets 14%, &quot;is it
+          upstream&quot; 37%), down from 43.8% on the unchecked draft. The
+          assistant answered 64 of the 68 and abstained on all 20 unanswerable
+          questions. Only 18 of its 64 answers cite a gold update. In a separate
+          faithfulness sample, drawn from the unchecked draft questions, 32 of
+          36 answers were marked fully supported by their sources (marked with AI
+          help).
         </p>
         <Source
           cmd="make rag-eval"
@@ -226,10 +230,6 @@ export default function Results() {
 
         <h2>Not done yet</h2>
         <ul>
-          <li>
-            The hand check of the question set and of 50 answers for
-            faithfulness.
-          </li>
           <li>Scoring the classifier and the fallback on the sealed test.</li>
         </ul>
         <p>

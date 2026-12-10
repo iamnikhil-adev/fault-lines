@@ -50,8 +50,10 @@ def write(root: Path = ROOT, out: Path = OUT) -> dict[str, Any]:
     return data
 
 
-def stage(_: Any) -> str:
-    """Sync stage: refresh the manifest; the upload itself is `make publish`."""
+def stage(vm: Any) -> str:
+    """Sync stage: refresh the views and the manifest; the upload itself is `make publish`."""
+    for view in ("service_stats", "edge_summary"):
+        vm.execute(f"refresh materialized view {view}")
     data = write()
     return f"publish: {len(data['files'])} files in {data['tag']}, missing {data['missing']}"
 

@@ -92,6 +92,25 @@ const reply = (body: unknown, status = 200): Response =>
     headers: JSON_HEADERS,
   });
 
+const RELEASE_KEY = "release";
+
+/** Cached in KV for an hour so page polls do not keep Neon's compute awake. */
+async function latestRelease(env: Env): Promise<object | null> {
+  const cached = await env.KV.get(RELEASE_KEY);
+  if (cached) return JSON.parse(cached) as object;
+  try {
+    const rows = await neon(env.NEON_COLLECTOR_URL).query(
+      'select release_id as id, data_cutoff as "dataCutoff" from release order by created_at desc limit 1',
+    );
+    const release = (rows as object[])[0] ?? null;
+    if (release) await env.KV.put(RELEASE_KEY, JSON.stringify(release), { expirationTtl: 3600 });
+    return release;
+  } catch (error) {
+    console.error("release lookup failed", error);
+    return null; // freshness must answer even when Neon does not
+  }
+}
+
 export async function handle(request: Request, env: Env): Promise<Response> {
   const { pathname } = new URL(request.url);
   if (request.method !== "GET") return reply({ error: "method not allowed" }, 405);
@@ -102,6 +121,7 @@ export async function handle(request: Request, env: Env): Promise<Response> {
       lastSweepAt: sweep ? new Date(sweep).toISOString() : null,
       ageMinutes,
       stale: ageMinutes === null || ageMinutes > STALE_AFTER_MIN,
+      release: await latestRelease(env),
     });
   }
   if (pathname === "/v1/open-incidents") {

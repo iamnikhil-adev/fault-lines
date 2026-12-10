@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load neon-seed jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -41,6 +41,9 @@ backfill:
 
 load:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m collector.load
+
+neon-seed:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) --env-file .env python -m infra.neon_seed $(ARGS)
 
 # Older Google Cloud incidents from the public incident pages (step 2.4); then `make load`.
 gcp-history:

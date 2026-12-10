@@ -22,7 +22,9 @@ from rag.embed import Embedder
 from rag.run_eval import DRAFT
 from rag.search import search
 
-OUT = Path("docs/eval/faithfulness-1.jsonl")
+OUT = Path(
+    "docs/eval/faithfulness-rag-1.jsonl"
+)  # separate from the curated faithfulness-1.jsonl marks
 SEED = 20261209
 
 

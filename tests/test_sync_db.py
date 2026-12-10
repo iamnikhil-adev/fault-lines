@@ -88,3 +88,11 @@ def test_release_is_written_last_so_a_failed_stage_leaves_none(
     with pytest.raises(RuntimeError):
         sync.run(neon, vm)
     assert vm.execute("select count(*) from release").fetchone() == (0,)
+
+
+def test_release_is_copied_to_neon_once(dbs: Pair) -> None:
+    neon, vm = dbs
+    release_id = sync.run(neon, vm)["release"]
+    sync.publish_release(vm, neon, release_id)
+    sync.publish_release(vm, neon, release_id)
+    assert neon.execute("select release_id from release").fetchall() == [(release_id,)]
