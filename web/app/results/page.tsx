@@ -93,7 +93,7 @@ export default function Results() {
               "G4 extraction: does the local model name the upstream?",
               "Sealed test: 77.1% recall (84 of 109), 95.5% precision",
               "80% recall",
-              "Shipped on a fallback: the gazetteer fills the model's gaps. The fallback was not scored on the sealed test.",
+              "Shipped on a fallback: the gazetteer fills the model's gaps. Scored later on the sealed test: 80.7% recall, 87.1% precision.",
             ],
           ]}
         />
@@ -143,10 +143,10 @@ export default function Results() {
           outputs={["docs/results-draft.md"]}
         />
         <p>
-          Prospective check on live predictions: of 21 incidents scored while
-          open (3 to 5 December) and resolved since, the 80% interval held 67%
-          (29% ended before its p10), and the p50 overestimated the remaining
-          time (median error 2,400 minutes). A small sample, but live the hazard
+          Prospective check on live predictions: of 20 incidents scored while
+          open (3 to 5 December) and resolved since, the 80% interval held 65%
+          (30% ended before its p10), and the p50 overestimated the remaining
+          time (median error 2,300 minutes). A small sample, but live the hazard
           net runs long.
         </p>
         <Source
@@ -198,7 +198,9 @@ export default function Results() {
         <p>
           Prefilter recall on dev plus stratum is 75.3%: the classifier mostly
           misses updates that point at an outside party without naming it. It
-          has no sealed-test score. Model card:{" "}
+          scored 82.6% recall and 86.5% precision on the sealed test (a keyword
+          regex: 80.7% and 88.0%); the gate was set on the LLM, so it stays
+          failed. Model card:{" "}
           <a href={FILE("docs/models.md")}>models.md</a>.
         </p>
         <Source
@@ -230,7 +232,7 @@ export default function Results() {
 
         <h2>Not done yet</h2>
         <ul>
-          <li>Scoring the classifier and the fallback on the sealed test.</li>
+          <li>Publishing the research snapshot that make reproduce starts from.</li>
         </ul>
         <p>
           Every deviation from the plan is in the{" "}

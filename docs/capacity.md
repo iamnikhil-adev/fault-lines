@@ -32,3 +32,12 @@ The corpus will be larger after the full backfill; sizes are re-measured then.
 | Incidents loaded | 134,837 from 271 services; the last 12 months hold 15,864 incidents and 58,626 updates, so the Neon seed (step 2.6) is small |
 
 The VM figure is for the whole history with text and embeddings; Neon holds only the live subset.
+
+## Neon against free limits (step 5.6, 2026-12-10)
+
+| Resource | Measured | Free limit |
+|---|---|---|
+| Compute | 14.3 CU-h from 12-01 to 12-10 (51,493 compute seconds), about 46 CU-h a month at that rate | 100 CU-h/month |
+| Storage | database 85 MB (84,656,128 bytes) | 1 GB |
+
+Still unmeasured: Vercel invocations and transfer, and Worker requests per day (both read from the providers' dashboards). The Worker's cron is stopped, so it runs only for API requests.

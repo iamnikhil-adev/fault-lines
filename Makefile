@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load neon-seed jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load neon-seed snapshot-research reproduce reproduce-here jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -44,6 +44,36 @@ load:
 
 neon-seed:
 	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) --env-file .env python -m infra.neon_seed $(ARGS)
+
+# Step 7.4. SNAPSHOT is the folder holding the downloaded research snapshot.
+SNAPSHOT ?= data/research
+REPRO_URL = postgres:///faultlines_repro?host=/var/run/postgresql
+
+snapshot-research:
+	DATABASE_URL="$(DATABASE_URL)" $(UV_RUN) python -m analysis.research_snapshot export $(SNAPSHOT)
+
+# Runs in a throwaway clone (committed code) so your results and hazard.pt are never overwritten.
+reproduce:
+	test -f $(SNAPSHOT)/manifest.json
+	d=$$(mktemp -d) && git clone -q . "$$d" && echo "working in $$d" && \
+	  $(MAKE) -C "$$d" reproduce-here SNAPSHOT="$(abspath $(SNAPSHOT))"
+
+# Overwrites docs/results and data/models, and recreates the faultlines_repro database.
+reproduce-here:
+	dbmate --url "$(REPRO_URL)" drop
+	dbmate --url "$(REPRO_URL)" --no-dump-schema $(MIGRATIONS) up
+	DATABASE_URL="$(REPRO_URL)" $(UV_RUN) python -m analysis.research_snapshot load $(SNAPSHOT)
+	DATABASE_URL="$(REPRO_URL)" $(UV_RUN) python -m analysis.run_map
+	DATABASE_URL="$(REPRO_URL)" $(UV_RUN) --group ml python -m analysis.run_models
+	psql "$(REPRO_URL)" -qc "delete from duration_prediction p using incident i where i.uid = p.incident_uid and i.resolved_at > '2026-12-08T18:00Z'"
+	DATABASE_URL="$(REPRO_URL)" $(UV_RUN) python -m analysis.prospective
+# G3 and the window were run once, on the service list (and extractions) of 12-03.
+	git show 13da442:data/services.csv > data/services.csv
+	DATABASE_URL="$(REPRO_URL)" $(UV_RUN) python -m analysis.g3 --full
+	psql "$(REPRO_URL)" -qc "delete from extraction where created_at > '2026-12-03T15:31:34Z'"
+	git show 9a0c18a:data/services.csv > data/services.csv
+	DATABASE_URL="$(REPRO_URL)" $(UV_RUN) python -m analysis.run_deps
+	$(UV_RUN) python -m analysis.research_snapshot check
 
 # Older Google Cloud incidents from the public incident pages (step 2.4); then `make load`.
 gcp-history:

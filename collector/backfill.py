@@ -118,6 +118,20 @@ def backfill_statuspage(
         report["listed"] = len(codes)
         for outcome in pool.map(detail, codes):
             report[outcome] += 1
+    if report["bad_pages"] == pages:
+        # pages moved off Statuspage keep only this API: recent incidents, with their updates
+        reply = fetcher.get(f"{url}/api/v2/incidents.json")
+        try:
+            found = json.loads(reply.body)["incidents"] if reply.ok else None
+        except (ValueError, KeyError, TypeError):
+            found = None
+        report["failed"] += found is None
+        for incident in found or []:
+            code = str(incident.get("id", ""))
+            if code.isalnum() and incident.get("impact") != "maintenance":
+                save(raw / slug / "incidents" / f"{code}.json.gz", json.dumps(incident).encode())
+                report["listed"] += 1
+                report["saved"] += 1
     print(report, flush=True)
     return report
 

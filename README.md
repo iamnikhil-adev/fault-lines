@@ -23,7 +23,7 @@ All numbers, baselines and losses: [docs/results-draft.md](docs/results-draft.md
 Results page (`web/app/results`). Retrieval is weak: recall@5 35.3% (24 of 68 checked questions),
 with 20 of 20 unanswerable questions abstained and 32 of 36 sampled answers marked faithful
 (question checks and marks were AI-assisted).
-Not done: `make reproduce` and a published demo video. Scoring the classifier and fallback on the sealed test was ruled out after G4 failed.
+Not done: a published demo video, and publishing the snapshot `make reproduce` starts from. On the sealed test the classifier (82.6% recall), fallback and regex (80.7%) were scored once, after the model G4 was set on had failed at 77.1%.
 The plan is in [docs/PLAN.md](docs/PLAN.md), decisions and open problems in
 [docs/decisions.md](docs/decisions.md), deviations in [docs/deviations.md](docs/deviations.md),
 per-step progress in [docs/PROGRESS.md](docs/PROGRESS.md), model cards in

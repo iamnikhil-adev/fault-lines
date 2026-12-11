@@ -21,5 +21,9 @@ labels, the sealed test ids or the local model.
 | Learning-loop gate baseline | dev named recall 92.3% | `make loop-gate` | `analysis/learning/retrain.py` | `docs/results/gate-history.jsonl` |
 | Site performance (mobile) | Lighthouse 100/100/100/100 | Lighthouse in Chrome | none | `docs/results/lighthouse-home.report.html` |
 
-`make reproduce` (step 7.4) does not exist yet: it must start from the published derived
-snapshot, and no snapshot is published until step 4.7.
+Sealed test, other methods (12-11, `python -m analysis.sealed test`, *builder only*,
+`docs/results/sealed-test-methods.json`): classifier 82.6% recall, LLM with fallback 80.7%,
+regex 80.7%. The gate was set on the LLM, so G4 stays failed.
+
+`make reproduce` rebuilds the map, window, signal test, duration table and prospective figures
+from the research snapshot (`make snapshot-research`), which is not published yet.

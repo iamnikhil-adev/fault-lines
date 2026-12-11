@@ -38,5 +38,5 @@ scores at least as well on the frozen gate (currently 92.3% dev recall).
 
 **Limits.** Status pages describe what providers choose to say; a missing upstream mention is not
 evidence of independence. Co-failure is not dependency. The prospective duration test is small and
-weak: of 21 incidents scored live (12-03 to 12-05) and resolved since, the 80% interval held 67%,
-and the p50 overestimated the remaining time (median error 2,400 minutes). Every figure, with its command and output: [results/SOURCES.md](results/SOURCES.md).
+weak: of 20 incidents scored live (12-03 to 12-05) and resolved since, the 80% interval held 65%,
+and the p50 overestimated the remaining time (median error 2,300 minutes). Every figure, with its command and output: [results/SOURCES.md](results/SOURCES.md).

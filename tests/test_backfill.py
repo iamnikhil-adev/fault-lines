@@ -58,3 +58,20 @@ def test_pilot_selection_is_seeded_and_applies_the_history_rules() -> None:
     assert pilot == select_pilot(list(reversed(candidates)), depth)
     assert pilot["upstream"] == ["up"] and len(pilot["downstream"]) == 50
     assert all(slug < "d70" for slug in pilot["downstream"])
+
+
+def test_a_moved_page_falls_back_to_the_v2_api(tmp_path: Path) -> None:
+    body = (
+        b'{"incidents": [{"id": "A1", "impact": "minor"}, {"id": "M2", "impact": "maintenance"}]}'
+    )
+    report = backfill_statuspage(
+        Stub({"https://s.test/api/v2/incidents.json": body}), "s", "https://s.test", 2, tmp_path
+    )
+    assert (report["saved"], report["bad_pages"]) == (1, 2)
+    assert load_saved(tmp_path / "s" / "incidents" / "A1.json.gz")["id"] == "A1"
+
+
+def test_a_moved_page_with_a_web_page_for_an_api_is_a_failure(tmp_path: Path) -> None:
+    stub = Stub({"https://s.test/api/v2/incidents.json": b"<html>"})
+    report = backfill_statuspage(stub, "s", "https://s.test", 1, tmp_path)
+    assert (report["failed"], report["saved"]) == (1, 0)

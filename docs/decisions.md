@@ -200,6 +200,13 @@ The builder cleared Google Cloud's terms in this session ("Yes, clear it"; recor
 - (a) fails: temporal-cloud is in the list (61 months probed) but has no incidents in the database. 2.4 stays unticked until it is backfilled, or removed from the list with a recorded reason.
 - This tolerance was picked after the numbers were seen, so it is a restatement of an unrunnable check, not a pre-registered threshold; the 14 later starts are listed here so a reader can judge it: 1password, api-video, bandwidth, cloud-66, compass, confluence, crates-io, drip, gandi, instructure-canvas, jira-service-management, twingate, workato (2+ months and over 2% of their history) and one more 2-month case inside 2%.
 
+## 2026-12-10: temporal-cloud backfilled with what is still published
+
+- status.temporal.io moved off Statuspage: `history.json` no longer exists. `make backfill` now falls back to `api/v2/incidents.json` (robots.txt rules unchanged) when every history page fails.
+- It returns 25 incidents, 2026-08-13 to 2026-12-02; all loaded into the VM. Earlier history is no longer published there, so check (c) of the 12-09 restatement fails for this one service (probe saw 2021-11).
+- The hourly collector reads `history.json`, so temporal-cloud is not collected live.
+- These 25 came after the 12-08 figures were computed; none of those are rerun.
+
 ## 2026-12-10: H8 eval-set verification and removals
 
 - The draft (`docs/eval/rag-eval-draft.jsonl`, 100 questions, 240 gold update IDs) was checked against the VM database. All 240 IDs exist.
@@ -224,3 +231,19 @@ The builder cleared Google Cloud's terms in this session ("Yes, clear it"; recor
 - A plan made here with `-target` on the cron trigger (from state, no refresh) shows the intended change: schedule `* * * * *` removed, 0 added, 0 destroyed. But the target pulls in the Worker script it depends on, and because I may not read the Neon collector URL from `.env`, the placeholder value showed up as a change to the script's `NEON_COLLECTOR_URL` binding. That plan file was deleted at once. The builder must make the plan with the real `TF_VAR_*` values and the Cloudflare token in the environment, and apply only if the script shows no change.
 - 12-09 later: on hold while the Neon passwords are rotated. `infra/tf-plan-cron-stop.sh` (run in WSL) makes the plan from the real `.env` values without showing them and prints only the changed resources and the Plan line. After the rotation the plan will also update the Worker script's `NEON_COLLECTOR_URL` binding to the new value; that change is expected then. Nothing is applied without the builder's yes.
 - 12-09 applied with the builder's own yes in chat: `terraform apply tfplan-cron-stop` changed 2 (Worker script updated in place, cron trigger now `schedules = []`), 0 added, 0 destroyed. The plan file was deleted after the apply. The Worker is still deployed and no longer runs on a schedule; Appwrite is the only collector (G10 (a)).
+
+## 2026-12-11: 7.1 classifier, fallback and regex scored once on the sealed test
+
+The builder said to go ahead. Answers already stored from 12-03 were scored (nothing run or trained; `python -m analysis.sealed test`, docs/results/sealed-test-methods.json). This supersedes the 12-09 "not scored" line; the G4 miss stands.
+
+| method | recall (of 109) | precision | reweighted recall |
+|---|---|---|---|
+| LLM v5 (the gated method) | 77.1% | 95.5% | 14.5% |
+| LLM with fallback | 80.7% | 87.1% | 15.0% |
+| classifier | 82.6% | 86.5% | 23.9% |
+| regex | 80.7% | 88.0% | 10.7% |
+
+- Three methods are above 80%, but G4 was set on the LLM, so this is not a pass and no method is switched on the strength of it.
+- Reweighted recall counts keyword and non-keyword updates in their corpus proportions. It is low for every method: providers named in words the keyword list does not know are mostly missed.
+- The `pass` field in the JSON only means "at or above 80%".
+- The reweighted columns were added from the same stored answers just after the first run; the other figures were checked unchanged.
