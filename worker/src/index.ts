@@ -3,6 +3,7 @@ import { neon } from "@neondatabase/serverless";
 import { type Deps, type KV, type Service, runShard, stateKey, type State } from "./collect";
 import { addPending, flush, SHARDS, type Sql } from "./flush";
 import services from "./services.json";
+import { liveAnswer } from "./upstream";
 
 export interface Env {
   KV: KVNamespace;
@@ -134,6 +135,10 @@ export async function handle(request: Request, env: Env): Promise<Response> {
       }
     }
     return reply({ incidents: open });
+  }
+  if (pathname === "/v1/upstream-now") {
+    const answer = await liveAnswer();
+    return answer ? reply(answer) : reply({ error: "live feed unavailable" }, 503);
   }
   return reply({ error: "not found" }, 404);
 }

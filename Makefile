@@ -5,7 +5,7 @@ export UV_PROJECT_ENVIRONMENT ?= $(HOME)/.venvs/faultlines
 export PATH := $(HOME)/.local/bin:$(PATH)
 UV_RUN = uv run --locked
 
-.PHONY: prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load neon-seed snapshot-research reproduce reproduce-here jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
+.PHONY: assistant-data prospective publish loop-ready loop-prelabel loop-sample loop-report loop-gate loop-retrain loop-models loop-resume rag-eval map classifier window events g3-full services g4 distill distill-work setup check lint types test migrate test-db backfill load neon-seed snapshot-research reproduce reproduce-here jobs-status g2 label g3 sync backup restore-test chunks embed assistant samples
 
 setup:
 	uv sync --locked
@@ -158,6 +158,11 @@ distill-work:
 QUESTION ?=
 assistant:
 	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m rag.ask $(QUESTION)
+
+# Step 5.5: keyword index and draft curated answers (git-ignored; answers need `ollama serve`).
+assistant-data:
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked python -m analysis.assistant_data index data/search-index.json
+	DATABASE_URL="$(DATABASE_URL)" uv run --locked --group ml python -m analysis.assistant_data curated data/curated-answers.json
 
 # Seeded label samples (step 3.2). Run once, after the service list and data are final.
 samples:

@@ -17,6 +17,7 @@ REMOVED = "[link removed]"
 
 EMAIL = re.compile(r"\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b")
 PHONE = re.compile(r"(?<!\w)\+?\d[\d\s().-]{7,}\d(?!\w)")
+ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
 HANDLE = re.compile(r"(?<![\w@])@[A-Za-z_]\w{2,}")
 NAME = r"[A-Z][a-z]+(?:\s+[A-Z][a-z]+){1,2}"
 HONORIFIC = r"\b(?:Mr|Mrs|Ms|Dr|Prof)\.?\s+"
@@ -50,7 +51,8 @@ def redact_names(text: str) -> str:
     """Remove emails, phone numbers, handles, titled names and names after a role word.
     A regex pass, not NER: it errs towards over-removal and is reviewed in H9 (AI-assisted)."""
     text = EMAIL.sub("[email removed]", text)
-    text = PHONE.sub("[phone removed]", text)
+    # status updates are full of timestamps; an ISO date marks the match as one, not a phone number
+    text = PHONE.sub(lambda m: m[0] if ISO_DATE.search(m[0]) else "[phone removed]", text)
     text = HANDLE.sub("[handle removed]", text)
     text = TITLED.sub("[name removed]", text)
     return ROLE.sub(lambda m: f"{m.group('role')} [name removed]", text)

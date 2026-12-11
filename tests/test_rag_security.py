@@ -124,5 +124,5 @@ def test_names_and_contacts_are_removed(text: str, gone: str) -> None:
 
 
 def test_names_filter_leaves_ordinary_incident_text_alone() -> None:
-    text = "Elevated API error rates in us-east-1. We are investigating."
+    text = "Elevated API error rates in us-east-1 since 2026-11-12 10:01 UTC. We are investigating."
     assert redact_names(text) == text
