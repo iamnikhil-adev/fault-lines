@@ -26,4 +26,4 @@ Sealed test, other methods (12-11, `python -m analysis.sealed test`, *builder on
 regex 80.7%. The gate was set on the LLM, so G4 stays failed.
 
 `make reproduce` rebuilds the map, window, signal test, duration table and prospective figures
-from the research snapshot (`make snapshot-research`), which is not published yet.
+from the research snapshot (`make snapshot-research`), published as release `research-20261211`.

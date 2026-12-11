@@ -40,4 +40,14 @@ The VM figure is for the whole history with text and embeddings; Neon holds only
 | Compute | 14.3 CU-h from 12-01 to 12-10 (51,493 compute seconds), about 46 CU-h a month at that rate | 100 CU-h/month |
 | Storage | database 85 MB (84,656,128 bytes) | 1 GB |
 
-Still unmeasured: Vercel invocations and transfer, and Worker requests per day (both read from the providers' dashboards). The Worker's cron is stopped, so it runs only for API requests.
+## The other rows of PLAN 11.8 (read 2026-12-11)
+
+| Resource | Measured | Free limit |
+|---|---|---|
+| Worker requests | 1,416 to 1,442 a day while the minute cron ran (12-05 to 12-08); 2 to 10 a day since it stopped; no errors | 100,000/day |
+| Worker CPU p95 | 14 to 17 ms a day while collecting (12-05 to 12-08): over the limit the plan named, though no run failed | 10 ms |
+| KV writes | 966 to 1,080 a day while collecting: **over the limit on 12-07 and 12-08**; 1 or 2 a day since | 1,000/day |
+| Vercel (Nov 11 to Dec 11) | 34 function invocations, 0.14 GB transfer, 4,176 CDN requests | 1M invocations, 100 GB |
+| Actions | CI and the daily job on a public repository | free |
+
+Sources: Cloudflare GraphQL analytics, `vercel billing usage`. The two overruns belonged to the Worker's own collector, now stopped; they would return if its cron were restored.

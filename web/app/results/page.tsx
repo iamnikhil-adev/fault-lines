@@ -232,7 +232,7 @@ export default function Results() {
 
         <h2>Not done yet</h2>
         <ul>
-          <li>Publishing the research snapshot that make reproduce starts from.</li>
+          <li>A published demo video.</li>
         </ul>
         <p>
           Every deviation from the plan is in the{" "}
