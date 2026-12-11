@@ -40,6 +40,16 @@ The VM figure is for the whole history with text and embeddings; Neon holds only
 | Compute | 14.3 CU-h from 12-01 to 12-10 (51,493 compute seconds), about 46 CU-h a month at that rate | 100 CU-h/month |
 | Storage | database 85 MB (84,656,128 bytes) | 1 GB |
 
+## Collector runs (read 2026-12-11)
+
+| Item | Value |
+|---|---|
+| Host reads that succeeded, 519 runs from 12-02 11:00 to 12-11 03:50 UTC | 60,510 of 61,107 (99.0%); 478 failed, 119 skipped by the circuit breaker |
+| Hourly runs completed since 12-09 12:00 UTC | 40 of 40 hours |
+| Share of reads answered 304 | not recorded |
+
+Query: `select count(*), sum(hosts_ok), sum(hosts_failed), sum(hosts_skipped_breaker) from ingest_run` on Neon.
+
 ## The other rows of PLAN 11.8 (read 2026-12-11)
 
 | Resource | Measured | Free limit |

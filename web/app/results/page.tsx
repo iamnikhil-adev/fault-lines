@@ -117,6 +117,28 @@ export default function Results() {
           outputs={["docs/results/g4-test-v5.json", "docs/results/g4.json"]}
         />
 
+        <h2>Naming the upstream, all methods on the sealed test</h2>
+        <Table
+          caption="Sealed test, 200 updates, 109 naming an outside provider"
+          head={["Method", "Recall", "Precision", "F1"]}
+          rows={[
+            ["Local language model (the gate)", "77.1%", "95.5%", "0.853"],
+            ["PyTorch classifier", "82.6%", "86.5%", "0.845"],
+            ["Keyword regex (baseline)", "80.7%", "88.0%", "0.842"],
+            ["Model with gazetteer fallback", "80.7%", "87.1%", "0.838"],
+          ]}
+        />
+        <p>
+          The test set is rich in updates that name a provider. Weighted back to
+          the real mix, recall falls to 14.5% (model), 23.9% (classifier), 10.7%
+          (regex) and 15.0% (fallback): most mentions are missed.
+        </p>
+        <Source
+          cmd="python -m analysis.sealed test"
+          script="analysis/sealed.py"
+          outputs={["docs/results/sealed-test-methods.json"]}
+        />
+
         <h2>Duration of an open incident</h2>
         <Table
           caption="Test set, incidents from 2025 onward (n = 26,877)"
@@ -174,6 +196,10 @@ export default function Results() {
           single edges as leads. Stated pairs come from the local model with the
           fallback on a 10,000-update sample.
         </p>
+        <p>
+          Edges found when each year is tested alone: 2018: 10, 2019: 12, 2020:
+          28, 2021: 8, 2022: 27, 2023: 39, 2024: 18, 2025: 29.
+        </p>
         <Source
           cmd="make window"
           script="analysis/run_deps.py"
@@ -229,6 +255,69 @@ export default function Results() {
           script="rag/run_eval.py"
           outputs={["docs/results/rag-recall.json"]}
         />
+
+        <p>
+          Citations: an answer that cites a source it was not given is rejected
+          before it is shown. That does not show the cited text supports the
+          claim.
+        </p>
+
+        <h2>Running the site</h2>
+        <Table
+          caption="Backend"
+          head={["Measure", "Value"]}
+          rows={[
+            [
+              "Freshness, 95th percentile",
+              "48.3 minutes on 11 December (target 60)",
+            ],
+            ["Hourly runs completed", "40 of 40, 9 to 11 December"],
+            ["Status page reads that succeeded", "99.0% of 61,107"],
+            ["Reads answered from cache (304)", "not recorded"],
+            [
+              "Old Worker collector, CPU 95th percentile",
+              "14 to 17 ms, over the 10 ms planned",
+            ],
+            [
+              "Job queue",
+              "10,000 extraction jobs, none failed, 1.15 GPU-hours",
+            ],
+          ]}
+        />
+        <p className="source">
+          Measurements and queries:{" "}
+          <a href={FILE("docs/capacity.md")}>capacity.md</a>; queue run:{" "}
+          <a href={FILE("docs/results/distill.json")}>distill.json</a>; freshness:{" "}
+          <a href={FILE("analysis/daily.py")}>analysis/daily.py</a> (
+          <a href="/status">current value</a>).
+        </p>
+        <Table
+          caption="Web"
+          head={["Measure", "Value"]}
+          rows={[
+            [
+              "Largest contentful paint, home page",
+              "0.8 s (Lighthouse mobile, local build, 2 December)",
+            ],
+            [
+              "Lighthouse accessibility",
+              "100 on home, map and results; 100 on methods after a fix (8 December)",
+            ],
+            [
+              "Scroll test frames per second",
+              "59 to 60 on an RTX 5070; not recorded on the integrated GPU",
+            ],
+          ]}
+        />
+        <p className="source">
+          Reports:{" "}
+          <a href={FILE("docs/results/lighthouse-home.report.json")}>
+            home
+          </a>
+          , <a href={`${REPO}/tree/main/docs/results/a11y`}>accessibility</a>;
+          frame rates are the author&apos;s reading, in{" "}
+          <a href={FILE("docs/PROGRESS.md")}>PROGRESS.md</a>.
+        </p>
 
         <h2>Not done yet</h2>
         <ul>
