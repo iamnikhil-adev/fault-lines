@@ -253,7 +253,10 @@ export default function Results() {
         <Source
           cmd="make rag-eval"
           script="rag/run_eval.py"
-          outputs={["docs/results/rag-recall.json"]}
+          outputs={[
+            "docs/results/rag-recall.json",
+            "docs/eval/faithfulness-rag-1.jsonl",
+          ]}
         />
 
         <p>
