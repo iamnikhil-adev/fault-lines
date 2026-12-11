@@ -94,6 +94,11 @@ const reply = (body: unknown, status = 200): Response =>
   });
 
 const RELEASE_KEY = "release";
+const RELEASE_DOWNLOAD = "https://github.com/iamnikhil-adev/fault-lines/releases/latest/download/";
+const ASSETS: Record<string, string> = {
+  "/v1/search-index": "search-index.json",
+  "/v1/slo": "slo.json",
+};
 
 /** Cached in KV for an hour so page polls do not keep Neon's compute awake. */
 async function latestRelease(env: Env): Promise<object | null> {
@@ -139,6 +144,15 @@ export async function handle(request: Request, env: Env): Promise<Response> {
   if (pathname === "/v1/upstream-now") {
     const answer = await liveAnswer();
     return answer ? reply(answer) : reply({ error: "live feed unavailable" }, 503);
+  }
+  const asset = ASSETS[pathname];
+  if (asset) {
+    // the daily release assets, re-served because GitHub sends no CORS header
+    const file = await fetch(RELEASE_DOWNLOAD + asset);
+    if (!file.ok) return reply({ error: "not published yet" }, 503);
+    return new Response(file.body, {
+      headers: { ...JSON_HEADERS, "cache-control": "public, max-age=3600" },
+    });
   }
   return reply({ error: "not found" }, 404);
 }

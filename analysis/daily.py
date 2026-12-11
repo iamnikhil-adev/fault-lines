@@ -2,7 +2,8 @@
 
 Reads Neon with the read-only role. The snapshot holds natural keys, timestamps, impact and
 hashes, never update text. Usage: python -m analysis.daily OUT_DIR   (NEON_READONLY_URL)
-Writes OUT_DIR/snapshot.json.gz, OUT_DIR/snapshot.sha256 and OUT_DIR/slo.json.
+Writes snapshot.json.gz, snapshot.sha256, slo.json and search-index.json (short excerpts, the
+one file with text) into OUT_DIR.
 """
 
 import gzip
@@ -18,6 +19,9 @@ import numpy as np
 import psycopg
 
 from analysis import service_stats
+from analysis.assistant_data import ROWS, entries
+from analysis.research_snapshot import REVIEWS
+from analysis.services_final import cleared_slugs
 
 SLO_MINUTES = 60
 WINDOW_DAYS = 30
@@ -81,6 +85,11 @@ def main() -> None:
         runs = connection.execute(
             "select finished_at from ingest_run where finished_at is not null"
         ).fetchall()
+        # PLAN 9: the one published file with text, short excerpts of cleared services only
+        index = entries(connection.execute(ROWS, (sorted(cleared_slugs(*REVIEWS)),)))
+    (out / "search-index.json").write_text(
+        json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8"
+    )
     raw = json.dumps(data, default=str, sort_keys=True, separators=(",", ":")).encode()
     (out / "snapshot.json.gz").write_bytes(gzip.compress(raw, mtime=0))
     (out / "snapshot.sha256").write_text(hashlib.sha256(raw).hexdigest() + "\n")

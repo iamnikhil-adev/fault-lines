@@ -68,6 +68,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/results" prefetch={false}>
                 Results
               </Link>
+              <Link href="/assistant" prefetch={false}>
+                Assistant
+              </Link>
             </nav>
             <SkyControls />
           </div>
@@ -80,7 +83,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               only; raw pages are never republished.
             </p>
             <p>
-              <a href={REPO}>Source and plan on GitHub</a>
+              <Link href="/status" prefetch={false}>
+                Status
+              </Link>{" "}
+              · <a href={REPO}>Source and plan on GitHub</a>
             </p>
           </div>
         </footer>

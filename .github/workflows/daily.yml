@@ -32,7 +32,7 @@ jobs:
           tag="data-$(date -u +%Y%m%d)"
           sha=$(cat out/snapshot.sha256)
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "Derived snapshot $tag" --notes "sha256 of the uncompressed JSON: $sha"
-          gh release upload "$tag" out/snapshot.json.gz out/snapshot.sha256 out/slo.json --clobber
+          gh release upload "$tag" out/snapshot.json.gz out/snapshot.sha256 out/slo.json out/search-index.json --clobber
       - name: Open an issue on an SLO breach
         env:
           GH_TOKEN: ${{ github.token }}

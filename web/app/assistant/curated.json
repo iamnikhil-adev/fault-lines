@@ -1,0 +1,290 @@
+[
+ {
+  "question": "What did Qualtrics report about \"Live Support issues\"?",
+  "answer": "Qualtrics reported \"Live Support issues\" which have been resolved. [1]",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Qualtrics",
+    "date": "2023-01-26",
+    "title": "Live Support issues"
+   }
+  ]
+ },
+ {
+  "question": "What did Sinch report about \"Delivery Issue US - AT&T\"?",
+  "answer": "Sinch reported a \"Delivery Issue - United States - AT&T\" [investigating] on 2026-11-12 02:01 UTC. They stated they are continuing to investigate the issue.",
+  "sources": [
+   {
+    "n": "5",
+    "service": "Sinch",
+    "date": "2026-11-12",
+    "title": "Delivery Issue - United States - AT&T"
+   }
+  ]
+ },
+ {
+  "question": "What did Shopify report about \"Unexpected problem\"?",
+  "answer": "Shopify reported that an \"Unexpected problem\" was identified, and a fix is being implemented. This incident was noted on 2017-09-18, 2017-04-17, and 2016-10-28.",
+  "sources": [
+   {
+    "n": "2",
+    "service": "Shopify",
+    "date": "2017-09-18",
+    "title": "Unexpected problem"
+   },
+   {
+    "n": "3",
+    "service": "Shopify",
+    "date": "2017-04-17",
+    "title": "Unexpected problem"
+   },
+   {
+    "n": "5",
+    "service": "Shopify",
+    "date": "2016-10-28",
+    "title": "Unexpected problem"
+   }
+  ]
+ },
+ {
+  "question": "What did Twilio report about \"SMS Delivery Delays to Beeline Network in Tajikistan\"?",
+  "answer": "Twilio reported SMS delivery delays to the Beeline network in Tajikistan. The incident was initially reported on 2023-01-02 and again on 2024-12-08, with the latter indicating that the issue was still being monitored for any further problems.",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Twilio",
+    "date": "2023-01-02",
+    "title": "SMS Delivery Delays to Beeline Tajikistan"
+   },
+   {
+    "n": "3",
+    "service": "Twilio",
+    "date": "2024-12-08",
+    "title": "SMS Delivery Delays To Beeline Network in Tajikistan"
+   }
+  ]
+ },
+ {
+  "question": "What did Instructure Canvas report about \"Slow load times impacting some Canvas users.\"?",
+  "answer": "Instructure Canvas reported slow load times impacting some users on 2021-09-15. The incident was resolved.",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Instructure Canvas",
+    "date": "2021-09-15",
+    "title": "Slow load times impacting some Canvas users."
+   }
+  ]
+ },
+ {
+  "question": "What did Buildkite report about \"Artifact Upload Errors\"?",
+  "answer": "Buildkite reported multiple incidents related to \"Artifact Upload Errors.\" On 2023-06-07, they stated they were investigating errors with artifact uploads [2]. They continued investigating on 2023-06-07 [4] and again on 2024-11-15, stating they were continuing to investigate the issue [5].",
+  "sources": [
+   {
+    "n": "2",
+    "service": "Buildkite",
+    "date": "2023-06-07",
+    "title": "Artifact upload errors"
+   },
+   {
+    "n": "4",
+    "service": "Buildkite",
+    "date": "2023-06-07",
+    "title": "Artifact upload errors"
+   },
+   {
+    "n": "5",
+    "service": "Buildkite",
+    "date": "2024-11-15",
+    "title": "Issue uploading artifacts"
+   }
+  ]
+ },
+ {
+  "question": "What did Twilio report about \"Automated Alert: No Customer Impact\"?",
+  "answer": "Twilio reported two incidents under \"Automated Alert: No Customer Impact.\" On 2025-07-15, they were investigating an issue with no customer impact [1]. Similarly, on 2021-02-03, they resolved an incident where an automated alert indicated no customer impact [5].",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Twilio",
+    "date": "2025-07-15",
+    "title": "Automated Alert: No Customer Impact"
+   },
+   {
+    "n": "5",
+    "service": "Twilio",
+    "date": "2021-02-03",
+    "title": "Automated Alert: No Customer Impact"
+   }
+  ]
+ },
+ {
+  "question": "What did Twilio report about \"SMS Delivery Delays to Chile Claro Network\"?",
+  "answer": "Twilio reported SMS delivery delays to the Claro Network in Chile on 2024-10-02 [1], and the issue was resolved by 2026-03-09 [4].",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Twilio",
+    "date": "2024-10-02",
+    "title": "SMS Delivery Delays to Claro Network in Chile"
+   },
+   {
+    "n": "4",
+    "service": "Twilio",
+    "date": "2026-03-09",
+    "title": "SMS Delivery Delays from Twilio to Claro Chile"
+   }
+  ]
+ },
+ {
+  "question": "What did Egnyte report about \"Intermittent issue with RED application in European region.\"?",
+  "answer": "Egnyte reported an intermittent issue with the RED application in the European region, affecting customers' ability to receive events. The issue was initially under investigation, then resolved, and they advised customers to contact support if problems persisted [3], [2], [5].",
+  "sources": [
+   {
+    "n": "2",
+    "service": "Egnyte",
+    "date": "2017-04-19",
+    "title": "Intermittent issue with RED application in European region."
+   },
+   {
+    "n": "3",
+    "service": "Egnyte",
+    "date": "2017-04-19",
+    "title": "Intermittent issue with RED application in European region."
+   },
+   {
+    "n": "5",
+    "service": "Egnyte",
+    "date": "2017-04-19",
+    "title": "Intermittent issue with RED application in European region."
+   }
+  ]
+ },
+ {
+  "question": "What did Scaleway report about \"[COCKPIT] [FR-PAR] - Ingestion and queries on all Cockpit datasources unavailable\"?",
+  "answer": "Scaleway reported that ingestion and queries on all Cockpit datasources were unavailable in the FR-PAR region since 2:30pm UTC on 2026-11-24. The issue was identified and teams were working on mitigating it. Metrics and logs ingestion were restored, but data was lost during the outage from 2:30pm to 3:00pm. The incident was resolved by 15:10 UTC.",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Scaleway",
+    "date": "2026-11-24",
+    "title": "[COCKPIT] [FR-PAR] - Ingestion and queries on all Cockpit datasources unavailable"
+   },
+   {
+    "n": "2",
+    "service": "Scaleway",
+    "date": "2026-11-24",
+    "title": "[COCKPIT] [FR-PAR] - Ingestion and queries on all Cockpit datasources unavailable"
+   },
+   {
+    "n": "4",
+    "service": "Scaleway",
+    "date": "2026-11-24",
+    "title": "[COCKPIT] [FR-PAR] - Ingestion and queries on all Cockpit datasources unavailable"
+   }
+  ]
+ },
+ {
+  "question": "What did Frontegg report about \"Degraded Service on the Frontegg Management Portal\"?",
+  "answer": "Frontegg reported a degraded service on the Frontegg Management Portal, stating they are currently investigating the issue. [2] and [3]",
+  "sources": [
+   {
+    "n": "2",
+    "service": "Frontegg",
+    "date": "2025-10-27",
+    "title": "Degraded Service on the Frontegg Management Portal"
+   },
+   {
+    "n": "3",
+    "service": "Frontegg",
+    "date": "2025-10-27",
+    "title": "Degraded Service on the Frontegg Management Portal"
+   }
+  ]
+ },
+ {
+  "question": "What did LaunchDarkly report about \"Event Processing Delays - Experiment Results Utilizing Attribute Filtering affected\"?",
+  "answer": "LaunchDarkly reported an issue with delays in experimentation results that are sliced by attributes. No data has been lost. The incident was investigated and resolved.",
+  "sources": [
+   {
+    "n": "1",
+    "service": "LaunchDarkly",
+    "date": "2025-12-04",
+    "title": "Event Processing Delays - Experiment Results Utilizing Attribute Filtering affected"
+   },
+   {
+    "n": "3",
+    "service": "LaunchDarkly",
+    "date": "2025-12-05",
+    "title": "Event Processing Delays - Experiment Results Utilizing Attribute Filtering affected"
+   }
+  ]
+ },
+ {
+  "question": "What did Gemini Exchange report about \"LUNA / LUNC Price Discrepancies.\"?",
+  "answer": "Gemini Exchange reported price discrepancies between LUNA and LUNC, stating they were investigating the issue and ensuring customer funds remained secure. The incident was later resolved.",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Gemini Exchange",
+    "date": "2024-09-21",
+    "title": "LUNA / LUNC Price Discrepancies."
+   },
+   {
+    "n": "5",
+    "service": "Gemini Exchange",
+    "date": "2024-09-21",
+    "title": "LUNA / LUNC Price Discrepancies."
+   }
+  ]
+ },
+ {
+  "question": "What did Census report about \"Sync Executions Delayed\"?",
+  "answer": "Census reported that sync executions were delayed, and the team was investigating the issue. This incident was noted on 2023-06-21 [3].",
+  "sources": [
+   {
+    "n": "3",
+    "service": "Census",
+    "date": "2023-06-21",
+    "title": "Sync Executions Delayed"
+   }
+  ]
+ },
+ {
+  "question": "What did Octopus Deploy report about \"Issues with some Octopus Cloud instances in US West 2\"?",
+  "answer": "Octopus Deploy reported issues with some Octopus Cloud instances in US West 2. Instances were initially experiencing problems but later came back to healthy status.",
+  "sources": [
+   {
+    "n": "2",
+    "service": "Octopus Deploy",
+    "date": "2020-11-03",
+    "title": "Issues with some Octopus Cloud instances in US West 2"
+   },
+   {
+    "n": "3",
+    "service": "Octopus Deploy",
+    "date": "2020-11-03",
+    "title": "Issues with some Octopus Cloud instances in US West 2"
+   }
+  ]
+ },
+ {
+  "question": "What did Fireblocks report about \"FB295U: Authentication Issues with Fireblocks Console\"?",
+  "answer": "Fireblocks reported that the incident FB295U: Authentication Issues with Fireblocks Console was under investigation, causing login failures for Console users. The issue was later resolved.",
+  "sources": [
+   {
+    "n": "1",
+    "service": "Fireblocks",
+    "date": "2024-03-11",
+    "title": "FB295U: Authentication Issues with Fireblocks Console"
+   },
+   {
+    "n": "5",
+    "service": "Fireblocks",
+    "date": "2024-03-11",
+    "title": "FB295U: Authentication Issues with Fireblocks Console"
+   }
+  ]
+ }
+]
